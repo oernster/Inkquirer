@@ -8,28 +8,53 @@ import (
 	"remarkablepro-common/domain/news"
 )
 
-// Merge makes one section of the stories of every feed given (FR-005):
-// newest first, stories published together keeping their feeds' order. A
-// story whose link has already appeared is counted once (the newest copy kept).
-// Stories without a link are never taken for one another.
+// Merge makes one section of the stories of every feed given (FR-005,
+// amendment 7): the feeds take turns, so a page shows every publisher with
+// stories rather than whichever posted last. Each feed's stories go newest
+// first; the feeds go in the order of their newest story, those published
+// together keeping their given order; then each turn takes the next story of
+// every feed in that order. A story whose link has already been taken is
+// counted once. Stories without a link are never taken for one another.
 func Merge(feeds ...[]Story) []Story {
-	var all []Story
+	published := func(s Story) time.Time { return s.Published }
+	var queues [][]Story
 	for _, f := range feeds {
-		all = append(all, f...)
-	}
-	all = news.NewestFirstBy(all, func(s Story) time.Time { return s.Published }, len(all))
-	seen := map[string]bool{}
-	out := make([]Story, 0, len(all))
-	for _, s := range all {
-		if link := strings.TrimSpace(s.Link); link != "" {
-			if seen[link] {
-				continue
-			}
-			seen[link] = true
+		if len(f) > 0 {
+			queues = append(queues, news.NewestFirstBy(f, published, len(f)))
 		}
-		out = append(out, s)
 	}
-	return out
+	slices.SortStableFunc(queues, func(a, b []Story) int { return b[0].Published.Compare(a[0].Published) })
+	seen := map[string]bool{}
+	taken := func(s Story) bool {
+		link := strings.TrimSpace(s.Link)
+		if link == "" {
+			return false
+		}
+		if seen[link] {
+			return true
+		}
+		seen[link] = true
+		return false
+	}
+	next := make([]int, len(queues))
+	var out []Story
+	for {
+		took := false
+		for i, q := range queues {
+			// A story already taken does not spend the feed's turn.
+			for next[i] < len(q) && taken(q[next[i]]) {
+				next[i]++
+			}
+			if next[i] < len(q) {
+				out = append(out, q[next[i]])
+				next[i]++
+				took = true
+			}
+		}
+		if !took {
+			return out
+		}
+	}
 }
 
 // Page is one section page's stories: the lead and those after it.

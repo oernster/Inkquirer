@@ -44,7 +44,7 @@ passed.
 ## What each suite proves
 
 `internal/domain` holds each requirement's acceptance example: a section
-newest first with a repeated link once (FR-005); stories with no link
+the feeds taking turns, newest first within each, with a repeated link once (FR-005); stories with no link
 never taken for one another; the first story with a picture leading, the
 first story leading when none has one, at most the room given after it
 (FR-006, FR-007, FR-011); each publisher credited once, in order (FR-018);

@@ -1,9 +1,11 @@
 # Inkquirer - a reMarkablePro newspaper
 
-![The newspaper's section page in landscape, a mock-up with sample text](LAYOUT-MOCKUP.svg)
+![The newspaper's front page in landscape, drawn from a live edition](docs/inkquirer-landscape.png)
 
-*The approved layout mock-up, with sample text. Held the other way round,
-the tablet shows the portrait page in [PORTRAIT-MOCKUP.svg](PORTRAIT-MOCKUP.svg).*
+*A live edition's front page, drawn by the app's own painter with
+`cmd/screenshot`. The photos belong to their publishers, so here they are
+blurred and marked; on the tablet they show in full. Held the other way
+round, the tablet shows the [portrait page](docs/inkquirer-portrait.png).*
 
 An RSS based newspaper for the reMarkable Paper Pro: stories from several
 news feeds laid out as a printed front page, a page per section, with
@@ -26,14 +28,20 @@ menu, turns each publisher on or off; the choice is kept on the tablet.
 ## Install
 
 Build it and copy it to the tablet over SSH; then start The Inkquirer from
-AppLoad. It builds against the shared module,
-[reMarkablePro-common](https://github.com/oernster/reMarkablePro-common),
-which is not fetched for you: clone it into the same folder as the paper.
-[DEVELOPMENT.md](DEVELOPMENT.md) has every step:
+AppLoad. In outline:
 
-```powershell
-git clone https://github.com/oernster/reMarkablePro-common.git
-```
+1. Turn on developer mode on the tablet (**this erases it**), connect over
+   USB at `10.11.99.1` with the root password from its settings, add an SSH
+   key and turn on SSH over Wi-Fi with `rm-ssh-over-wlan on`.
+2. Install xovi and AppLoad.
+3. Clone this repository and run its build and deploy scripts. The shared
+   module, [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common),
+   is fetched beside it automatically the first time.
+
+The shared module's
+[SETUP.md](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md)
+gives every step and menu; [DEVELOPMENT.md](DEVELOPMENT.md) covers the
+paper's own. With Go 1.26 installed and the tablet prepared:
 
 ```powershell
 git clone https://github.com/oernster/Inkquirer.git

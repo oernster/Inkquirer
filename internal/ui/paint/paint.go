@@ -28,7 +28,8 @@ const (
 
 // menuLabels are the menu's buttons in their places.
 var menuLabels = []string{
-	layout.MenuSources: application.SourcesTitle, layout.MenuClose: CloseLabel, layout.MenuBack: screens.BackLabel,
+	layout.MenuSources: application.SourcesTitle, layout.MenuAbout: screens.AboutLabel, layout.MenuLicence: screens.LicenceLabel,
+	layout.MenuClose: CloseLabel, layout.MenuBack: screens.BackLabel,
 }
 
 // Painter draws frames in one layout's geometry. It parses the embedded fonts
@@ -58,6 +59,9 @@ func (p *Painter) Shared() screens.Geometry { return p.g.Geometry }
 
 // Menu draws the corner menu (FR-017).
 func (p *Painter) Menu() *image.RGBA { return p.screens.Menu(menuLabels) }
+
+// About draws the About screen (FR-017 amendment 8).
+func (p *Painter) About(a screens.About) *image.RGBA { return p.screens.About(a) }
 
 // Choices draws a list screen. The newspaper shows none; the shared
 // screens' drawer offers it all the same.

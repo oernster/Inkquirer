@@ -19,7 +19,9 @@ import (
 	"remarkablepro-common/infrastructure/picture"
 	"remarkablepro-common/infrastructure/qtfb"
 	"remarkablepro-common/infrastructure/runtime"
+	"remarkablepro-common/ui/screens"
 
+	"inkquirer"
 	"inkquirer/internal/application"
 	"inkquirer/internal/infrastructure/keep"
 	"inkquirer/internal/infrastructure/settings"
@@ -92,6 +94,10 @@ func run() int {
 	client := &http.Client{Timeout: application.FetchTimeout}
 	store := keep.New(filepath.Join(cacheDir, editionDir))
 	clock := runtime.SystemClock{}
+	info, err := screens.NewInfo(inkquirer.Manifest, inkquirer.Logo, inkquirer.Licence, inkquirer.LicenceAddress)
+	if err != nil {
+		log.Printf("about: %v", err)
+	}
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
 	app.New(app.Deps{
@@ -108,6 +114,7 @@ func run() int {
 		Painters:      app.Painters{Landscape: landscape, Portrait: portrait},
 		Screen:        screen,
 		After:         time.After,
+		Info:          info,
 	}).Run(ctx)
 	log.Printf("%s stopping", appName)
 	return 0

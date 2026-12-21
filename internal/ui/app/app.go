@@ -70,6 +70,8 @@ type Deps struct {
 	Screen    Screen
 	// After waits; time.After in production.
 	After func(time.Duration) <-chan time.Time
+	// Info is what the menu's About and Licence show (FR-017 amendment 8).
+	Info screens.Info
 }
 
 // App runs one session of the newspaper. src is the owner's choice of
@@ -141,9 +143,14 @@ func (a *App) Run(ctx context.Context) {
 func (a *App) tap(ctx context.Context, p image.Point, next <-chan time.Time, refresh func() <-chan time.Time) (gone bool, _ <-chan time.Time) {
 	painter := a.painter()
 	if screens.MenuHit(painter.Geometry().MenuControl, p) {
-		switch a.session().Menu(ctx) {
+		switch c := a.session().Menu(ctx); c {
 		case screens.Gone:
 			return true, next
+		case layout.MenuAbout, layout.MenuLicence:
+			var gone bool
+			if gone, next = a.session().Info(ctx, a.d.Info, c == layout.MenuLicence, next, refresh); gone {
+				return true, next
+			}
 		case layout.MenuClose:
 			a.d.Log.Printf("closed from the menu")
 			return true, next
@@ -223,8 +230,14 @@ func (a *App) faulted(ctx context.Context, detail string) {
 			if !screens.MenuHit(a.painter().Geometry().MenuControl, p) {
 				continue
 			}
-			if c := a.session().Menu(ctx); c == screens.Gone || c == layout.MenuClose {
+			c := a.session().Menu(ctx)
+			if c == screens.Gone || c == layout.MenuClose {
 				return
+			}
+			if c == layout.MenuAbout || c == layout.MenuLicence {
+				if gone, _ := a.session().Info(ctx, a.d.Info, c == layout.MenuLicence, nil, nil); gone {
+					return
+				}
 			}
 			draw()
 		}

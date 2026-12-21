@@ -7,6 +7,7 @@ import (
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/surface"
 	"remarkablepro-common/testkit"
+	"remarkablepro-common/ui/screens"
 
 	"inkquirer/internal/application"
 	"inkquirer/internal/domain"
@@ -173,4 +174,50 @@ func TestTheRunEndsWithTheWindowOrTheContext(t *testing.T) {
 	inMenu.screen.Close()
 	inMenu.ended(t)
 	_ = testkit.WaitLimit
+}
+
+// sampleInfo is what the tests' About and Licence show.
+var sampleInfo = screens.Info{About: screens.About{Title: "Sample App"}, Licence: story.View{Title: "Sample Licence"}}
+
+// FR-017 amendment 8: About shows the app's About until Back; Licence shows
+// its licence read like a story; Back on either shows the page again.
+func TestTheMenuShowsAboutAndLicence(t *testing.T) {
+	r := start(t, func(d *Deps) { d.Info = sampleInfo })
+	r.expect(t, "page:Top stories::0:0")
+	r.screen.Tap(centre(geo.MenuControl))
+	r.expect(t, "menu")
+	r.screen.Tap(centre(geo.Menu[layout.MenuAbout]))
+	r.expect(t, "about:Sample App")
+	r.screen.Tap(centre(geo.AboutBack))
+	r.expect(t, "page:Top stories::0:0")
+	r.screen.Tap(centre(geo.MenuControl))
+	r.expect(t, "menu")
+	r.screen.Tap(centre(geo.Menu[layout.MenuLicence]))
+	r.expect(t, "story:Sample Licence:0:")
+	r.screen.Tap(centre(geo.StoryBack))
+	r.expect(t, "page:Top stories::0:0")
+	r.screen.Tap(centre(geo.MenuControl))
+	r.expect(t, "menu")
+	r.screen.Tap(centre(geo.Menu[layout.MenuAbout]))
+	r.expect(t, "about:Sample App")
+	r.screen.Close()
+	r.ended(t)
+}
+
+// The fault screen's menu offers About and Licence too.
+func TestTheFaultScreenMenuShowsAboutAndLicence(t *testing.T) {
+	r := start(t, func(d *Deps) { d.Settings = settings{err: errDown}; d.Info = sampleInfo })
+	r.expect(t, "fault:"+SettingsFault+":down")
+	r.screen.Tap(centre(geo.MenuControl))
+	r.expect(t, "menu")
+	r.screen.Tap(centre(geo.Menu[layout.MenuLicence]))
+	r.expect(t, "story:Sample Licence:0:")
+	r.screen.Tap(centre(geo.StoryBack))
+	r.expect(t, "fault:"+SettingsFault+":down")
+	r.screen.Tap(centre(geo.MenuControl))
+	r.expect(t, "menu")
+	r.screen.Tap(centre(geo.Menu[layout.MenuAbout]))
+	r.expect(t, "about:Sample App")
+	r.screen.Close()
+	r.ended(t)
 }

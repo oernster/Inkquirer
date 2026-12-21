@@ -4,8 +4,10 @@ Status: baselined 2026-12-21, version 1, with amendment 1 (2026-12-21;
 Appendix D), amendment 2 (choosing sources, approved by the owner
 2026-12-21), amendment 3 (more feeds, approved by the owner 2026-12-21),
 amendment 4 (new publishers, asked for by the owner 2026-12-21),
-amendment 5 (an Environment section, chosen by the owner 2026-12-21) and
-amendment 6 (each story's publisher, approved by the owner 2026-12-21).
+amendment 5 (an Environment section, chosen by the owner 2026-12-21),
+amendment 6 (each story's publisher, approved by the owner 2026-12-21),
+amendment 7 (feeds take turns, asked for by the owner 2026-12-21) and
+amendment 8 (About and Licence, asked for by the owner 2026-12-21).
 A change from here on arrives as a numbered amendment with its reason.
 
 ## 1. Introduction
@@ -198,6 +200,11 @@ once.
 Acceptance: given Science feeds holding stories published at 09:00, 08:00
 and 07:00 across two feeds, the page lists them in that order; the same link
 in both feeds appears once.
+Amendment 7: the feeds take turns rather than one list newest first. Each
+feed's stories go newest first; the feeds go in the order of their newest
+story; each turn takes every feed's next story not already taken.
+Acceptance: given a feed with stories at 10:00, 09:00 and 08:00 and another
+at 02:00 and 01:00, the page lists 10:00, 02:00, 09:00, 01:00, 08:00.
 
 **FR-006 Lead story** (Must)
 The newspaper shall draw the first story with a picture as the lead story:
@@ -303,6 +310,14 @@ the newspaper, Back.
 Acceptance: Close the newspaper ends the app and returns to the tablet's
 interface; Back shows the page as it was, as does a minute with no choice;
 Choose sources shows the sources screen (FR-025).
+Amendment 8: the menu shall offer About and Licence between Choose sources
+and Close the newspaper. About shall show the app's name, its logo
+(`assets/app-icon.png`), "by Oliver Ernster", "© Oliver Ernster 2026" and
+the open source projects the build ships, with Back. Licence shall show the
+licence the app is released under, page by page, with its web address.
+Acceptance: About shows "The Inkquirer" above the logo; Licence opens on page
+1 of the GNU General Public License, version 3; Back on either shows the page
+as it was, as does a minute with no tap on About.
 
 **FR-018 Credits** (Must)
 Each section page shall name the publishers whose stories it shows.
@@ -574,3 +589,19 @@ seeing it drawn.
 
 - FR-032 added.
 - NFR-LEGIBLE-001: publisher labels join the credits as text below 52 px.
+
+### Amendment 7: feeds take turns (asked for by the owner 2026-12-21)
+
+Reason: newest first across a whole section let the publisher posting most
+often fill the page; on the day measured, every Top stories slot went to
+The Independent while BBC News, The Guardian and NPR were on. The owner asked
+for the page not to come from one source alone.
+
+- FR-005: the feeds take turns; its first acceptance example keeps its order.
+
+### Amendment 8: About and Licence (asked for by the owner 2026-12-21)
+
+Reason: the owner asked for an About screen naming the app, its author and
+the open source projects it is built on, plus a way to read its licence.
+
+- FR-017: the menu gains About and Licence.

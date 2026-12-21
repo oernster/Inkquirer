@@ -40,6 +40,19 @@ func TestASectionIsNewestFirstWithEachLinkOnce(t *testing.T) {
 	}
 }
 
+// FR-005 amendment 7: the feeds take turns, so a publisher posting often
+// cannot fill the page; the feed with the newest story goes first.
+func TestFeedsTakeTurns(t *testing.T) {
+	t.Parallel()
+	busy := []Story{story("busy 1", 10, "https://example.com/b1"), story("busy 2", 9, "https://example.com/b2"), story("busy 3", 8, "https://example.com/b3")}
+	quiet := []Story{story("quiet 2", 1, "https://example.com/q2"), story("quiet 1", 2, "https://example.com/q1")}
+	none := []Story{}
+	got := titles(Merge(quiet, none, busy))
+	if want := []string{"busy 1", "quiet 1", "busy 2", "quiet 2", "busy 3"}; !reflect.DeepEqual(got, want) {
+		t.Fatalf("section %q, want %q", got, want)
+	}
+}
+
 func TestStoriesWithoutALinkAreNeverTakenForOneAnother(t *testing.T) {
 	t.Parallel()
 	got := Merge([]Story{story("a", 1, ""), story("b", 0, " ")})

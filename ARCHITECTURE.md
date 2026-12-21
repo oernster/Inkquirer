@@ -70,6 +70,10 @@ internal/ui/
   app                       the run loop: draws, refreshes every 30 minutes,
                             loads the pictures, answers taps and turns
 cmd/inkquirer               the composition root
+files.go                    the files built in from the repository's root for About
+                            and Licence: the manifest, assets/app-icon.png and LICENSE
+                            (a package can embed only files at or below its folder;
+                            only the composition root imports it)
 cmd/genicon                 writes the launcher icon the painter draws
 appload/                    the AppLoad manifest: "The Inkquirer" (C-1)
 tests/structural            the shared guards over this tree
@@ -163,7 +167,7 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | `infrastructure/article` | a story page's text (FR-012) |
 | `infrastructure/qtfb`, `infrastructure/runtime` | the screen, the log and the clock |
 | `ui/canvas` | drawing, with DejaVu Sans and DejaVu Serif (bold, italic) |
-| `ui/screens` | the menu, the toggle screen (`Toggles`, `Session.Toggle`), the story page, the menu control and its tap margin (`MenuHit`) |
+| `ui/screens` | the menu, the toggle screen (`Toggles`, `Session.Toggle`), the story page, About and Licence (`Session.Info`, FR-017 amendment 8), the menu control and its tap margin (`MenuHit`) |
 | `testkit` | the golden image check and the fake screen |
 | `infrastructure/genicon`, `ui/screens.IconSize` | writing the launcher icon at AppLoad's size |
 | `build-app.ps1`, `deploy-app.ps1` | the steps `build.ps1` and `deploy.ps1` run |
@@ -181,7 +185,7 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | Telling feeds apart | `Feed.Same`, by name and address | comparing whole feeds | the dashboard saves a choice by name and address; with the publisher added, a whole comparison would no longer find it |
 | A kept picture | the bytes as sent, read again through the same limits | the decoded picture encoded again | no quality lost; a file grown or damaged on disk is refused like a bad download |
 | The lead | the first story with a picture, else the first story | always the newest story | FR-006; a page with no pictures still has a lead, its text taking the picture's space (FR-011) |
-| A repeated link | the newest copy kept | the first feed's copy | the section is newest first, so the copy kept is the one shown first |
+| A repeated link | the copy taken first kept | every copy shown | the feeds take turns (FR-005 amendment 7), so the copy kept is the one shown first; a copy already taken does not spend its feed's turn |
 | A failed feed | keeps its last stories; a feed no section holds is dropped | the whole edition refused | FR-015; one broken feed must not blank a section |
 | Drawing and pictures | the page drawn at once, pictures loaded after on one goroutine, in memory | fetching a page's pictures before drawing it | a slow publisher must not hold the page; the kept files make the second load quick |
 | The subtitle | 52 px like all reading text, the masthead's baselines moved up to make room (shared by both layouts) | the mock-ups' 38 px | NFR-LEGIBLE-001 exempts only credits and captions; the owner ruled for 52 px on 2026-12-21 and the mock-ups were brought in line |

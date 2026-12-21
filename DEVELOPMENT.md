@@ -14,22 +14,42 @@ otherwise.
 
 `staticcheck` needs no install: the gate fetches it through `go run` the first
 time, so that first run needs the network. Deploying needs the tablet in
-developer mode with xovi and AppLoad 0.6.0, reachable over SSH by key.
+developer mode with xovi and AppLoad 0.6.0, reachable over SSH by key. The
+shared module's
+[SETUP.md](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md)
+covers it step by step:
+
+1. developer mode, which erases the tablet;
+2. the root password in its settings;
+3. the first SSH over USB at `10.11.99.1`;
+4. an SSH key (so the scripts never ask for a password) and how to keep it;
+5. SSH over Wi-Fi with `rm-ssh-over-wlan on` and a fixed address;
+6. xovi and AppLoad.
 
 ## Getting the source
-
-The newspaper builds against the shared module, `remarkablepro-common`,
-which `go.mod` reaches through a `replace` directive pointing at
-`../reMarkablePro-common`; its gate, build and deploy scripts live there
-too. Clone both into the same folder:
-
-```powershell
-git clone https://github.com/oernster/reMarkablePro-common.git
-```
 
 ```powershell
 git clone https://github.com/oernster/Inkquirer.git
 ```
+
+```powershell
+Set-Location Inkquirer
+```
+
+The newspaper builds against the shared module, `remarkablepro-common`,
+which `go.mod` reaches through a `replace` directive pointing at
+`../reMarkablePro-common`. Its gate, build and deploy scripts live there
+too. Nothing needs cloning by hand: `build.ps1`, `test.ps1` and `deploy.ps1`
+each run `common.ps1` first. When the folder is missing, it clones the
+module there from the same GitHub account as this repository's `origin`.
+A copy already there is used as it is; update it yourself:
+
+```powershell
+git -C ..\reMarkablePro-common pull
+```
+
+`.\common.ps1 -Check` prints the address it would clone from and asks the
+server whether it exists, without cloning.
 
 ## Testing
 
@@ -192,6 +212,20 @@ ssh root@<tablet address> "rm -r /home/root/.config/inkquirer /home/root/.cache/
 | "Nothing built yet: run .\build.ps1 first." | `build\inkquirer` is empty | build first |
 | A test passes having run nothing | the anti-virus quarantined the test binary | see the top of [TESTING.md](TESTING.md) |
 | "Settings need attention" | the settings file is not JSON or lists a feed that cannot be used | the screen names the file and the fault; fix it and deploy with `-SettingsFile` |
+
+## The README pictures
+
+`cmd/screenshot` fetches a live edition and the front page's pictures once
+(with the app's own adapters), then draws the front page in both layouts with
+the app's own painter into `docs\inkquirer-landscape.png` and
+`docs\inkquirer-portrait.png`. The photos belong to their publishers, so
+each is blurred past recognition and marked REDACTED:
+
+```powershell
+go run ./cmd/screenshot -out docs
+```
+
+Look at every headline before committing a picture: it is live news.
 
 ## The icon and the fonts
 
