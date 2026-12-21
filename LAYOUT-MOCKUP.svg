@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1620" viewBox="0 0 2160 1620">
+  <!-- Proposed section page, landscape 2160 x 1620, the qtfb surface size.
+       Sample text only. Masthead name is open question OQ-1. -->
+  <style>
+    .sans { font-family: 'DejaVu Sans', Verdana, sans-serif; }
+    .serif { font-family: 'DejaVu Serif', Georgia, serif; }
+    .rule { stroke: #000; stroke-width: 3; }
+    .thin { stroke: #000; stroke-width: 2; }
+    .pic { fill: #b9cfe4; stroke: #000; stroke-width: 2; }
+    .piclabel { fill: #4a6380; font-size: 40px; }
+  </style>
+  <rect width="2160" height="1620" fill="#fff"/>
+
+  <!-- Masthead -->
+  <text x="1080" y="150" text-anchor="middle" class="serif" font-size="110" font-weight="bold">[Masthead name]</text>
+  <line x1="40" y1="190" x2="2120" y2="190" class="thin"/>
+  <text x="40" y="250" class="sans" font-size="52">Monday 21 December 2026</text>
+  <text x="2120" y="250" text-anchor="end" class="sans" font-size="52">Updated 07:15</text>
+  <line x1="40" y1="272" x2="2120" y2="272" class="rule"/>
+  <line x1="40" y1="280" x2="2120" y2="280" class="thin"/>
+
+  <!-- Section tabs: each sized to its name, the one shown filled -->
+  <rect x="40" y="295" width="384" height="80" fill="#000"/>
+  <text x="232" y="353" text-anchor="middle" class="sans" font-size="52" font-weight="bold" fill="#fff">Top stories</text>
+  <text x="515" y="353" text-anchor="middle" class="sans" font-size="52">UK</text>
+  <text x="732" y="353" text-anchor="middle" class="sans" font-size="52">World</text>
+  <text x="1057" y="353" text-anchor="middle" class="sans" font-size="52">Technology</text>
+  <text x="1407" y="353" text-anchor="middle" class="sans" font-size="52">Science</text>
+  <text x="1679" y="353" text-anchor="middle" class="sans" font-size="52">Sport</text>
+  <text x="1958" y="353" text-anchor="middle" class="sans" font-size="52">Business</text>
+  <line x1="40" y1="385" x2="2120" y2="385" class="rule"/>
+
+  <!-- Lead story: large picture, headline, summary -->
+  <rect x="40" y="405" width="1240" height="520" class="pic"/>
+  <text x="660" y="680" text-anchor="middle" class="sans piclabel">Lead picture</text>
+  <text x="40" y="1000" class="serif" font-size="68" font-weight="bold">The lead headline is set in the largest</text>
+  <text x="40" y="1078" class="serif" font-size="68" font-weight="bold">type on the page, two lines at most</text>
+  <text x="40" y="1145" class="sans" font-size="52">Its summary sits beneath in reading type and runs</text>
+  <text x="40" y="1207" class="sans" font-size="52">to two lines before it is cut short with an…</text>
+  <line x1="40" y1="1235" x2="1280" y2="1235" class="thin"/>
+
+  <!-- Two further stories under the lead -->
+  <text x="40" y="1300" class="serif" font-size="56" font-weight="bold">A further story's</text>
+  <text x="40" y="1367" class="serif" font-size="56" font-weight="bold">headline in two lines</text>
+  <text x="40" y="1440" class="sans" font-size="52">And one line of summary…</text>
+  <line x1="660" y1="1255" x2="660" y2="1475" class="thin"/>
+  <text x="680" y="1300" class="serif" font-size="56" font-weight="bold">Another story, its</text>
+  <text x="680" y="1367" class="serif" font-size="56" font-weight="bold">headline also in two</text>
+  <text x="680" y="1440" class="sans" font-size="52">Then its summary line…</text>
+
+  <!-- Column rule -->
+  <line x1="1310" y1="405" x2="1310" y2="1475" class="thin"/>
+
+  <!-- Four stories in the right-hand column, each with a small picture -->
+  <rect x="1920" y="410" width="200" height="150" class="pic"/>
+  <text x="1340" y="460" class="serif" font-size="56" font-weight="bold">A column story's</text>
+  <text x="1340" y="527" class="serif" font-size="56" font-weight="bold">headline wraps beside</text>
+  <text x="1340" y="594" class="serif" font-size="56" font-weight="bold">its small picture</text>
+  <text x="1340" y="652" class="sans" font-size="52">One line of summary…</text>
+  <line x1="1340" y1="672" x2="2120" y2="672" class="thin"/>
+
+  <rect x="1920" y="680" width="200" height="150" class="pic"/>
+  <text x="1340" y="730" class="serif" font-size="56" font-weight="bold">Second column story</text>
+  <text x="1340" y="797" class="serif" font-size="56" font-weight="bold">in at most three</text>
+  <text x="1340" y="864" class="serif" font-size="56" font-weight="bold">lines of headline</text>
+  <text x="1340" y="922" class="sans" font-size="52">One line of summary…</text>
+  <line x1="1340" y1="942" x2="2120" y2="942" class="thin"/>
+
+  <text x="1340" y="1000" class="serif" font-size="56" font-weight="bold">A story with no</text>
+  <text x="1340" y="1067" class="serif" font-size="56" font-weight="bold">picture takes the</text>
+  <text x="1340" y="1134" class="serif" font-size="56" font-weight="bold">full column width</text>
+  <text x="1340" y="1192" class="sans" font-size="52">One line of summary…</text>
+  <line x1="1340" y1="1212" x2="2120" y2="1212" class="thin"/>
+
+  <rect x="1920" y="1220" width="200" height="150" class="pic"/>
+  <text x="1340" y="1270" class="serif" font-size="56" font-weight="bold">Fourth column story</text>
+  <text x="1340" y="1337" class="serif" font-size="56" font-weight="bold">closes the page</text>
+  <text x="1340" y="1404" class="serif" font-size="56" font-weight="bold">before the footer</text>
+  <text x="1340" y="1462" class="sans" font-size="52">One line of summary…</text>
+
+  <!-- Footer: credits and the corner menu button -->
+  <line x1="40" y1="1500" x2="2000" y2="1500" class="thin"/>
+  <text x="40" y="1575" class="sans" font-size="30">Stories: BBC News, The Guardian. Pictures belong to their publishers.</text>
+  <rect x="2056" y="1515" width="64" height="8" fill="#000"/>
+  <rect x="2056" y="1535" width="64" height="8" fill="#000"/>
+  <rect x="2056" y="1555" width="64" height="8" fill="#000"/>
+</svg>
