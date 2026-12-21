@@ -1,4 +1,4 @@
-# reMarkablePro-newspaper
+# Inkquiry - a reMarkablePro newspaper
 
 ![The newspaper's section page in landscape, a mock-up with sample text](LAYOUT-MOCKUP.svg)
 
