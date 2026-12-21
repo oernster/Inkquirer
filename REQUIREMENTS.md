@@ -102,8 +102,12 @@ does not document that address form.
 - C-4: No user-specific data in source code, documentation or tests.
 - C-5: Code the dashboard already has (the feed reader, the article reader,
   the qtfb screen, the text drawing, the corner menu, the story page) is
-  shared through one Go module in a third folder, never copied (house DRY
-  rule). The dashboard moves to it in the same piece of work.
+  shared through one Go module, never copied (house DRY rule). It lives in
+  the owner's `reMarkablePro-common` repository, a sibling folder of both
+  apps (settled 2026-12-21). Each app reaches it through a `replace`
+  directive pointing at that sibling, so a build needs both clones side by
+  side; the module path names no account. The dashboard moves to it in the
+  same piece of work.
 - C-6: Clean architecture as in the dashboard: ui → application → domain ←
   infrastructure, held by structural tests; domain and application at 100%
   coverage.
@@ -141,8 +145,8 @@ When the owner taps a section tab, the newspaper shall show that section's
 page.
 Acceptance: a tap on Science shows the Science page with its tab marked.
 
-**FR-004 Front page** (Must)
-When the newspaper starts, it shall show the Top stories section page (OQ-2).
+**FR-004 Front page** (Must; settled by the owner 2026-12-21)
+When the newspaper starts, it shall show the Top stories section page.
 Acceptance: starting the app shows the Top stories page.
 
 **FR-005 Section stories** (Must)
@@ -201,11 +205,10 @@ When the owner taps "Back to the paper" on a story page, the newspaper shall
 show the section page the story was opened from, unchanged.
 Acceptance: from a Sport story, Back shows the Sport page with Sport marked.
 
-**FR-014 Refresh** (Must)
-The newspaper shall fetch a new edition at start and then every refresh
-interval (OQ-4), drawing it once every section is fetched.
-Acceptance: with a 15 minute interval, a run of an hour fetches four
-editions after the first.
+**FR-014 Refresh** (Must; interval settled by the owner 2026-12-21)
+The newspaper shall fetch a new edition at start and then every 30 minutes,
+drawing it once every section is fetched.
+Acceptance: a run of two hours fetches four editions after the first.
 
 **FR-015 Failed feed** (Must)
 If a feed cannot be fetched, then the newspaper shall keep that feed's
@@ -263,8 +266,8 @@ the owner may change them.
 
 ### 3.4 Data requirements
 
-- The settings file holds the refresh interval, the rotation and the owner's
-  own feeds; no location.
+- The settings file holds the rotation and the owner's own feeds; no
+  location. The refresh interval is fixed at 30 minutes (FR-014).
 - The kept edition holds, per feed, its stories and the time fetched, plus
   each picture used; it is replaced whole by the next edition.
 
@@ -289,13 +292,14 @@ rather than a failure.
 
 ## Appendix B: Open questions
 
+Settled by the owner on 2026-12-21 and written into the requirements: the
+front page is Top stories (FR-004); the refresh is every 30 minutes
+(FR-014); the shared module is the `reMarkablePro-common` repository (C-5).
+
 | ID | Question | Proposal | Owner |
 |---|---|---|---|
 | OQ-1 | What is the paper called on its masthead? | A name of your choosing; none is assumed | Owner |
-| OQ-2 | Is the front page simply the Top stories section? The alternative is a mix: the lead from Top stories plus the newest story of each other section. | Top stories, as FR-004 states | Owner |
 | OQ-3 | How many stories per section page beside the lead? | Six, drawn after a layout mock-up you approve | Owner |
-| OQ-4 | The refresh interval: every 15 minutes as the dashboard? Pictures cost more data, which argues for longer. | 30 minutes | Owner |
-| OQ-5 | Where does the shared module live? How do the two apps reach it: a third folder and repository (for example `reMarkablePro-common`) built locally through a Go workspace, else published and fetched by path? A module path naming the GitHub account conflicts with the house rule against account names in code. | A third folder and repository, reached through `go.work` locally and a `replace` directive in each app | Owner |
 | OQ-6 | Should the BBC's 240 px pictures be asked for larger through the undocumented address form measured in 2.3? The alternative is drawing them at the size the feed names. | Drawn as named; the BBC pictures then suit the columns more than the lead | Owner |
 
 ## Appendix C: Traceability
