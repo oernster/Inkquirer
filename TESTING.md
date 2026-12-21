@@ -104,7 +104,9 @@ hand, with none and with pictures still coming; the portrait page stale
 with "My feeds"; an empty section; the menu, the sources screen in both
 layouts, a story page and the fault screen; the launcher icon, its corners transparent. Each frame must match its golden image in `testdata` pixel for
 pixel (the shared `testkit.Golden`); the goldens were inspected against
-LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg when written. It also checks a
+LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg when written. Each story's
+publisher is drawn on the rule above it (FR-032); the page goldens failed
+when those names were first drawn. It also checks a
 picture cropped about its centre and a page drawn the same twice.
 
 `internal/ui/app` runs the paper on the shared fake screen with a painter

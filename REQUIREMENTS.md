@@ -3,8 +3,9 @@
 Status: baselined 2026-12-21, version 1, with amendment 1 (2026-12-21;
 Appendix D), amendment 2 (choosing sources, approved by the owner
 2026-12-21), amendment 3 (more feeds, approved by the owner 2026-12-21),
-amendment 4 (new publishers, asked for by the owner 2026-12-21) and
-amendment 5 (an Environment section, chosen by the owner 2026-12-21).
+amendment 4 (new publishers, asked for by the owner 2026-12-21),
+amendment 5 (an Environment section, chosen by the owner 2026-12-21) and
+amendment 6 (each story's publisher, approved by the owner 2026-12-21).
 A change from here on arrives as a numbered amendment with its reason.
 
 ## 1. Introduction
@@ -359,6 +360,13 @@ and log the reason.
 Acceptance: with the settings folder read-only, a tap on NPR unmarks it,
 the screen says the choice was not saved and the log names the file.
 
+**FR-032 Story publisher** (Must; added by amendment 6)
+The newspaper shall name each story's publisher on the rule above it, the
+lead's above its picture, at the credits' size.
+Acceptance: inspection of the section page goldens: every story with a
+publisher shows its name in bold on the rule above it, the rule broken
+around it; no story loses a line.
+
 **FR-031 Unusable saved choice** (Must; added by amendment 2)
 If the settings file turns off every source, then the newspaper shall
 treat every source as chosen and log that it did; a source the catalogue
@@ -392,7 +400,7 @@ the margins.
 
 | ID | Requirement | Measured by |
 |---|---|---|
-| NFR-LEGIBLE-001 | No text on a section page smaller than the dashboard's 52 px reading size, credits and picture captions aside | The painter's size table and a test over it |
+| NFR-LEGIBLE-001 | No text on a section page smaller than the dashboard's 52 px reading size, credits, publisher labels (FR-032) and picture captions aside | The painter's size table and a test over it |
 | NFR-PIC-001 | No picture download over 4 MiB is read; it is treated as missing (FR-011). Raised from 2 MiB by amendment 1 | A test with an oversize body |
 | NFR-PIC-002 | No picture is decoded whose header states more than 4000 × 4000 pixels | A test with a forged header |
 | NFR-STORE-001 | The kept edition, pictures included, stays under 50 MiB on `/home` | A test summing the files after a full edition |
@@ -554,3 +562,15 @@ chose a section of its own for it over dropping it.
   picture gives up that height; the right-hand column holds three stories
   of up to three headline lines rather than four, the owner's choice over
   four with two lines.
+
+### Amendment 6: each story's publisher (approved by the owner 2026-12-21)
+
+Reason: the owner found the dashboard misleading, one source named on its
+headlines beside several in its credits; they asked for the same to be put
+right in the paper, whose page mixes publishers. A 52 px line per story
+would cost each story a headline or summary line, so the name sits on the
+rule above the story at the credits' 30 px; the owner chose that after
+seeing it drawn.
+
+- FR-032 added.
+- NFR-LEGIBLE-001: publisher labels join the credits as text below 52 px.

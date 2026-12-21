@@ -35,6 +35,9 @@ const (
 	SummaryPx   = ReadingPx
 	SummaryStep = 62
 	CreditsPx   = 30
+	// PublisherPx names a story's publisher on the rule above it, the size
+	// of the credits it repeats (amendment 6).
+	PublisherPx = CreditsPx
 	FaultPx     = 64
 )
 

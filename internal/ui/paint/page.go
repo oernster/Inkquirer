@@ -103,6 +103,22 @@ func (p *Painter) lead(c canvas.Canvas, s domain.Story, pics Pictures) {
 		box = p.g.Lead()
 	}
 	p.text(c, s, box, layout.LeadLines, layout.LeadPx, layout.LeadStep, layout.LeadTop, image.Rectangle{})
+	p.publisher(c, s.Publisher, p.g.LeadPicture.Min)
+}
+
+// publisherMargin is the white either side of a publisher's name where it
+// breaks the rule above its story.
+const publisherMargin = 10
+
+// publisher names where a story comes from at at, the top left of its space,
+// on a white strip that breaks the rule above it (amendment 6).
+func (p *Painter) publisher(c canvas.Canvas, name string, at image.Point) {
+	if name == "" {
+		return
+	}
+	w := c.TextWidth(name, layout.PublisherPx, true)
+	c.Fill(image.Rect(at.X-publisherMargin, at.Y-layout.PublisherPx, at.X+w+publisherMargin, at.Y), theme.White)
+	c.Text(name, at.X, at.Y, layout.PublisherPx, true, theme.Black, canvas.Start)
 }
 
 // further draws a story in its slot: its headline beside its picture where
@@ -119,6 +135,7 @@ func (p *Painter) further(c canvas.Canvas, s domain.Story, slot layout.Slot, pic
 		}
 	}
 	p.text(c, s, slot.Box, slot.Lines, layout.HeadPx, layout.HeadStep, layout.HeadTop, beside)
+	p.publisher(c, s.Publisher, slot.Box.Min)
 }
 
 // text draws a headline of at most lines lines in serif, its first baseline
