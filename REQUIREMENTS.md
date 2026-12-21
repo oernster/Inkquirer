@@ -105,7 +105,9 @@ does not document that address form.
 ### 2.4 Constraints
 
 - C-1: The application runs under AppLoad 0.6.0 on xovi, as the dashboard
-  does.
+  does. Its AppLoad launcher is named "The Inkquirer" to match the masthead;
+  its folder on the tablet is `/home/root/xovi/exthome/appload/inkquirer`
+  (settled by the owner 2026-12-21).
 - C-2: All application files live under `/home`.
 - C-3: No API keys; every source is free and keyless.
 - C-4: No user-specific data in source code, documentation or tests.
@@ -135,13 +137,14 @@ a proposal until the owner settles Appendix B.
 
 ### 3.1 Functional requirements
 
-**FR-001 Masthead** (Must; the name settled by the owner 2026-12-21)
+**FR-001 Masthead** (Must; the name and subtitle settled by the owner 2026-12-21)
 The newspaper shall show a masthead across the top of every section page
-holding the paper's name, "The Inkquirer", today's date and the time the
-edition was fetched.
+holding the paper's name, "The Inkquirer", its subtitle beneath the name,
+"An independent perspective", today's date and the time the edition was
+fetched.
 Acceptance: an edition fetched at 07:15 on Monday 21 December 2026 shows
-"The Inkquirer", "Monday 21 December 2026" and "Updated 07:15" in the
-masthead.
+"The Inkquirer", "An independent perspective", "Monday 21 December 2026"
+and "Updated 07:15" in the masthead.
 
 **FR-002 Section tabs** (Must)
 The newspaper shall show one tab per section beneath the masthead, the

@@ -16,8 +16,9 @@
   <rect width="1620" height="2160" fill="#fff"/>
 
   <!-- Masthead -->
-  <text x="810" y="150" text-anchor="middle" class="serif" font-size="110" font-weight="bold">The Inkquirer</text>
-  <line x1="40" y1="190" x2="1580" y2="190" class="thin"/>
+  <text x="810" y="121" text-anchor="middle" class="serif" font-size="110" font-weight="bold">The Inkquirer</text>
+  <text x="810" y="186" text-anchor="middle" class="serif" font-size="38" font-style="italic">An independent perspective</text>
+  <line x1="40" y1="198" x2="1580" y2="198" class="thin"/>
   <text x="40" y="250" class="sans" font-size="52">Monday 21 December 2026</text>
   <text x="1580" y="250" text-anchor="end" class="sans" font-size="52">Updated 07:15</text>
   <line x1="40" y1="272" x2="1580" y2="272" class="rule"/>
