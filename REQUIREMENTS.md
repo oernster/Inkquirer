@@ -2,7 +2,8 @@
 
 Status: baselined 2026-12-21, version 1, with amendment 1 (2026-12-21;
 Appendix D), amendment 2 (choosing sources, approved by the owner
-2026-12-21) and amendment 3 (more feeds, approved by the owner 2026-12-21).
+2026-12-21), amendment 3 (more feeds, approved by the owner 2026-12-21)
+and amendment 4 (new publishers, asked for by the owner 2026-12-21).
 A change from here on arrives as a numbered amendment with its reason.
 
 ## 1. Introduction
@@ -511,3 +512,20 @@ the catalogue's six publishers with My feeds take seven.
 
 - FR-028: acceptance restated for the wider catalogue.
 - OQ-7 closed.
+
+### Amendment 4: new publishers (asked for by the owner 2026-12-21)
+
+Reason: the owner asked for every new feed measured under amendment 3 to
+join the paper. Five publishers were added: The i Paper, Metro, The Mirror
+and The Standard to UK; Wired to Technology. That makes eleven publishers,
+twelve sources with My feeds, more than the eight one list screen held.
+
+- FR-025: the sources screen shows up to 15 sources. Past eight, its
+  buttons sit three to a row in landscape and two in portrait, shorter,
+  with labels at the 52 px reading size; up to eight it is as before.
+  Acceptance: the catalogue's eleven publishers with My feeds each have a
+  button, named whole, in both layouts, with Back and the note inside the
+  frame.
+- A story page leaves out a paragraph whose words are all links, such as
+  The Standard's "News | UK" above its headline (measured 2026-12-21); no
+  paragraph of the other sites measured that day was lost by it.

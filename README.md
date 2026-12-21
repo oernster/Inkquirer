@@ -26,7 +26,22 @@ menu, turns each publisher on or off; the choice is kept on the tablet.
 ## Install
 
 Build it and copy it to the tablet over SSH; then start The Inkquirer from
-AppLoad. [DEVELOPMENT.md](DEVELOPMENT.md) has every step:
+AppLoad. It builds against the shared module,
+[reMarkablePro-common](https://github.com/oernster/reMarkablePro-common),
+which is not fetched for you: clone it into the same folder as the paper.
+[DEVELOPMENT.md](DEVELOPMENT.md) has every step:
+
+```powershell
+git clone https://github.com/oernster/reMarkablePro-common.git
+```
+
+```powershell
+git clone https://github.com/oernster/Inkquirer.git
+```
+
+```powershell
+Set-Location Inkquirer
+```
 
 ```powershell
 .\build.ps1

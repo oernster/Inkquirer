@@ -126,7 +126,9 @@ window, the context or the menu.
 
 `tests/tabs` lays the real catalogue's section names, with "My feeds" and
 without, into the tabs of both layouts: each fits whole, landscape on one
-row (FR-002, FR-021).
+row (FR-002, FR-021). It also lays the real catalogue's sources with "My
+feeds" on the sources screen of both layouts: each has a button and its
+name fits whole beside the box (FR-025).
 
 `internal/infrastructure/keep` keeps an edition and reads the same edition
 back; starts empty without a fault when nothing is kept; refuses another

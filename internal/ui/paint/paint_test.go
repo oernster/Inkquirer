@@ -159,8 +159,13 @@ func TestTheMenuStoryAndFaultMatchTheirGoldens(t *testing.T) {
 // FR-025, FR-027: the sources screen in both layouts, the catalogue's
 // publishers then the owner's feeds, one turned off and the refusal said.
 func TestTheSourcesScreenMatchesItsGoldens(t *testing.T) {
-	labels := []string{"BBC", "The Guardian", "The Independent", "NPR", "New Scientist", "NASA", catalogue.OwnFeeds}
-	on := []bool{true, false, true, true, true, true, true}
+	// The catalogue's sources with My feeds: more than the large grid holds.
+	labels := []string{"BBC", "The Guardian", "The Independent", "The i Paper", "Metro", "The Mirror",
+		"The Standard", "NPR", "Wired", "New Scientist", "NASA", catalogue.OwnFeeds}
+	on := make([]bool, len(labels))
+	for i := range on {
+		on[i] = i != 1
+	}
 	for name, g := range layouts {
 		testkit.Golden(t, "sources-"+name, painterIn(t, g).Toggles(application.SourcesTitle, labels, on, application.KeepOneNote))
 	}
