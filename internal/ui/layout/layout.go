@@ -109,8 +109,8 @@ type Geometry struct {
 	// The masthead's baselines: the name and subtitle, centred, then the
 	// date and the time updated on one line.
 	NameY, SubtitleY, DateY int
-	// Tabs holds the section tabs in TabRows rows: one row sizes each tab to
-	// its name; more rows divide the space into equal cells.
+	// Tabs holds the section tabs in TabRows rows, each tab sized to its
+	// name within its row.
 	Tabs    image.Rectangle
 	TabRows int
 	// The lead's picture and its text beneath it; without a picture the text
@@ -129,39 +129,39 @@ type Geometry struct {
 // opens (FR-012).
 func (g Geometry) Lead() image.Rectangle { return g.LeadPicture.Union(g.LeadText) }
 
-// TabCells places tabs of the given widths in the tab area. With one row each
-// takes its width plus an equal share of the space left. With more rows
-// (also when the widths do not fit one row) the cells are equal, filling each
-// row in turn.
+// TabCells places tabs of the given widths in the tab area's TabRows rows,
+// the first rows taking one tab more where they do not divide evenly. In each
+// row a tab takes its width plus an equal share of the row's space left over
+// (FR-002, amendment 5).
 func (g Geometry) TabCells(widths []int) []image.Rectangle {
 	n := len(widths)
 	if n == 0 {
 		return nil
 	}
+	rows := min(g.TabRows, n)
+	h := (g.Tabs.Dy() - (rows-1)*TabGap) / rows
+	out := make([]image.Rectangle, 0, n)
+	start := 0
+	for row := range rows {
+		count := (n - start + rows - row - 1) / (rows - row)
+		out = append(out, g.tabRow(widths[start:start+count], g.Tabs.Min.Y+row*(h+TabGap), h)...)
+		start += count
+	}
+	return out
+}
+
+// tabRow lays one row of tabs across the tab area at y, h high.
+func (g Geometry) tabRow(widths []int, y, h int) []image.Rectangle {
 	total := 0
 	for _, w := range widths {
 		total += w
 	}
-	rows := g.TabRows
-	if rows == 1 && total > g.Tabs.Dx() {
-		rows = 2
-	}
-	out := make([]image.Rectangle, n)
-	if rows == 1 {
-		share := (g.Tabs.Dx() - total) / n
-		x := g.Tabs.Min.X
-		for i, w := range widths {
-			out[i] = screens.Rect(x, g.Tabs.Min.Y, w+share, g.Tabs.Dy())
-			x += w + share
-		}
-		return out
-	}
-	cols := (n + rows - 1) / rows
-	cw := (g.Tabs.Dx() - (cols-1)*TabGap) / cols
-	ch := (g.Tabs.Dy() - (rows-1)*TabGap) / rows
-	for i := range out {
-		col, row := i%cols, i/cols
-		out[i] = screens.Rect(g.Tabs.Min.X+col*(cw+TabGap), g.Tabs.Min.Y+row*(ch+TabGap), cw, ch)
+	share := (g.Tabs.Dx() - total) / len(widths)
+	out := make([]image.Rectangle, len(widths))
+	x := g.Tabs.Min.X
+	for i, w := range widths {
+		out[i] = screens.Rect(x, y, w+share, h)
+		x += w + share
 	}
 	return out
 }

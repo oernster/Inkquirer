@@ -62,7 +62,7 @@ func TestEachLayoutHoldsTheStoriesItsMockUpDraws(t *testing.T) {
 		}
 		return n
 	}
-	if len(Landscape.Slots) != 6 || pictures(Landscape) != 4 {
+	if len(Landscape.Slots) != 5 || pictures(Landscape) != 3 {
 		t.Errorf("landscape: %d slots, %d with pictures", len(Landscape.Slots), pictures(Landscape))
 	}
 	if len(Portrait.Slots) != 4 || pictures(Portrait) != 4 {
@@ -83,28 +83,34 @@ func TestNoReadingTextIsSmallerThanTheReadingSize(t *testing.T) {
 
 // FR-002: one row sizes each tab to its name, sharing the space left; names
 // too wide for one row take equal cells in rows, as a layout of two rows does.
-func TestTabsAreSizedToTheirNamesOrSetInRows(t *testing.T) {
+func TestTabsAreSizedToTheirNamesInEachRow(t *testing.T) {
 	t.Parallel()
-	cells := Landscape.TabCells([]int{300, 100, 200})
-	share := (Landscape.Tabs.Dx() - 600) / 3
-	if cells[0].Dx() != 300+share || cells[1].Min.X != cells[0].Max.X || cells[2].Dx() != 200+share {
-		t.Errorf("one row: %v", cells)
-	}
-	wide := Landscape.TabCells([]int{900, 900, 900})
-	if wide[2].Min.Y == wide[0].Min.Y || wide[0].Dx() != wide[1].Dx() {
-		t.Errorf("too wide for one row: %v", wide)
-	}
-	seven := make([]int, 7)
-	rows := Portrait.TabCells(seven)
-	if rows[3].Min.Y != rows[0].Min.Y || rows[4].Min.Y == rows[0].Min.Y || rows[4].Min.X != rows[0].Min.X {
-		t.Errorf("portrait: %v", rows)
-	}
-	for _, r := range rows {
-		if !r.In(Portrait.Tabs) {
-			t.Errorf("portrait cell %v is outside the tab area", r)
+	for name, g := range map[string]Geometry{"landscape": Landscape, "portrait": Portrait} {
+		widths := []int{300, 100, 200, 400, 150, 250, 120}
+		cells := g.TabCells(widths)
+		// Seven tabs in two rows: four in the first, three in the second.
+		first, second := cells[:4], cells[4:]
+		for _, row := range [][]image.Rectangle{first, second} {
+			for i := 1; i < len(row); i++ {
+				if row[i].Min.X != row[i-1].Max.X || row[i].Min.Y != row[0].Min.Y {
+					t.Errorf("%s: the row's cells do not sit side by side: %v", name, row)
+				}
+			}
 		}
-	}
-	if Portrait.TabCells(nil) != nil {
-		t.Error("no sections gave tabs")
+		if second[0].Min.Y <= first[0].Max.Y || second[0].Min.X != g.Tabs.Min.X {
+			t.Errorf("%s: the second row is not beneath the first: %v", name, cells)
+		}
+		share := (g.Tabs.Dx() - 300 - 100 - 200 - 400) / 4
+		if first[0].Dx() != 300+share || first[1].Dx() != 100+share {
+			t.Errorf("%s: a tab is not its width plus the row's share: %v", name, first)
+		}
+		for _, r := range cells {
+			if !r.In(g.Tabs) {
+				t.Errorf("%s: cell %v is outside the tab area", name, r)
+			}
+		}
+		if g.TabCells(nil) != nil {
+			t.Errorf("%s: no sections gave tabs", name)
+		}
 	}
 }

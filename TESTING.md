@@ -95,9 +95,9 @@ read, every source on as an empty list, making the file and its folder
 when there is none (FR-026).
 
 `internal/ui/layout` checks both geometries: every box inside the page and
-none overlapping, six story slots in landscape (four with a picture) and
-four in portrait, the size table against NFR-LEGIBLE-001, the tabs sized to
-their names on one row and equal across two.
+none overlapping, five story slots in landscape (three with a picture) and
+four in portrait, the size table against NFR-LEGIBLE-001, the tabs in two
+rows, each tab sized to its name within its row.
 
 `internal/ui/paint` draws the section page in each layout with pictures at
 hand, with none and with pictures still coming; the portrait page stale

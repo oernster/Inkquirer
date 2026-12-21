@@ -2,8 +2,9 @@
 
 Status: baselined 2026-12-21, version 1, with amendment 1 (2026-12-21;
 Appendix D), amendment 2 (choosing sources, approved by the owner
-2026-12-21), amendment 3 (more feeds, approved by the owner 2026-12-21)
-and amendment 4 (new publishers, asked for by the owner 2026-12-21).
+2026-12-21), amendment 3 (more feeds, approved by the owner 2026-12-21),
+amendment 4 (new publishers, asked for by the owner 2026-12-21) and
+amendment 5 (an Environment section, chosen by the owner 2026-12-21).
 A change from here on arrives as a numbered amendment with its reason.
 
 ## 1. Introduction
@@ -172,9 +173,9 @@ and "Updated 07:15" in the masthead.
 **FR-002 Section tabs** (Must)
 The newspaper shall show one tab per section beneath the masthead, the
 section on screen marked.
-Acceptance: with no feeds of the owner's, seven tabs read Top stories, UK,
-World, Technology, Science, Sport and Business; Top stories is marked at
-start.
+Acceptance: with no feeds of the owner's, eight tabs read Top stories, UK,
+World, Technology, Science, Environment, Sport and Business; Top stories is
+marked at start (amendment 5).
 
 **FR-003 Changing section** (Must)
 When the owner taps a section tab, the newspaper shall show that section's
@@ -205,10 +206,10 @@ one, the second is the lead and the first follows in the columns.
 
 **FR-007 Further stories** (Must)
 The newspaper shall draw the stories after the lead in columns beside and
-beneath it, each with its headline and as much of its summary as fits: six
-in landscape (two under the lead, four in the right-hand column) and four in
-portrait (two columns of two), as the approved mock-ups draw them.
-Acceptance: a section with 30 stories shows the lead plus six in landscape
+beneath it, each with its headline and as much of its summary as fits: five
+in landscape (two under the lead, three in the right-hand column; amendment
+5) and four in portrait (two columns of two).
+Acceptance: a section with 30 stories shows the lead plus five in landscape
 and the lead plus four in portrait, none cut through the middle of a line.
 
 **FR-008 Pictures in the columns** (Should)
@@ -362,7 +363,7 @@ the screen says the choice was not saved and the log names the file.
 If the settings file turns off every source, then the newspaper shall
 treat every source as chosen and log that it did; a source the catalogue
 no longer holds is ignored.
-Acceptance: a file turning off all six publishers shows all seven sections
+Acceptance: a file turning off all eleven publishers shows all eight sections
 and logs it; a file turning off "Example Times" changes nothing.
 
 **FR-020 Layout follows the tablet** (Must; added 2026-12-21 by the owner)
@@ -379,7 +380,7 @@ upright held each of the four ways.
 mock-up approved the same day)
 While the layout is portrait, the newspaper shall lay out a section page for
 a surface 1620 wide by 2160 high: the masthead, the section tabs in two rows
-of four, the lead story with its picture across the full width, then the
+(each tab sized to its name in its row; amendment 5), the lead story with its picture across the full width, then the
 further stories in two columns.
 Acceptance: inspection of the portrait golden image against
 PORTRAIT-MOCKUP.svg; nothing overlapping and
@@ -449,8 +450,9 @@ front page is Top stories (FR-004); the refresh is every 30 minutes
 (FR-014); the shared module is the `reMarkablePro-common` repository (C-5);
 the newspaper turns with the tablet (FR-020); the portrait section page is
 PORTRAIT-MOCKUP.svg (FR-021); the landscape section page is
-LAYOUT-MOCKUP.svg; a page holds six further stories in landscape and four in
-portrait, as those two mock-ups draw them (FR-007, formerly OQ-3); the paper
+LAYOUT-MOCKUP.svg, its tabs in two rows and three stories in its right-hand
+column since amendment 5; a page holds five further stories in landscape and
+four in portrait (FR-007, formerly OQ-3); the paper
 is called "The Inkquirer" (FR-001, formerly OQ-1); BBC pictures are asked
 for at the width they fill, falling back to the width the feed names
 (FR-022, FR-023, formerly OQ-6); New Scientist's pictures are taken up
@@ -529,3 +531,26 @@ twelve sources with My feeds, more than the eight one list screen held.
 - A story page leaves out a paragraph whose words are all links, such as
   The Standard's "News | UK" above its headline (measured 2026-12-21); no
   paragraph of the other sites measured that day was lost by it.
+
+### Amendment 5: an Environment section (chosen by the owner 2026-12-21)
+
+Reason: the Science page led with a flood in Ecuador. Its BBC feed,
+"science_and_environment", measured that day as mostly disasters, weather
+and nature, with about eight science stories in its first thirty. The owner
+chose a section of its own for it over dropping it.
+
+- The catalogue gains Environment, after Science: the BBC's science and
+  environment feed (moved from Science), The Guardian's environment feed and
+  NPR's climate feed, each measured through the paper's readers that day.
+  Science keeps The Guardian, New Scientist and NASA. The Independent's
+  environment and climate addresses gave no stories; NPR's environment feed
+  was three days stale.
+- FR-002: eight sections. With My feeds the nine tab names measure 2196 px
+  at 52 px, more than landscape's 2080 px row, so landscape takes two rows
+  of tabs as portrait does. In both, a row's tabs are sized to their
+  names: nine equal cells in portrait are 298 px, less than "Environment"
+  at 375 px.
+- FR-007: the two tab rows push the landscape page down 92 px. The lead's
+  picture gives up that height; the right-hand column holds three stories
+  of up to three headline lines rather than four, the owner's choice over
+  four with two lines.
