@@ -28,7 +28,8 @@ Out of scope (decided, not deferred):
 - Weather, air quality, warnings and the battery: the dashboard's job.
 - Searching for stories or feeds by typing; any online feed directory.
 - Feeds beyond the dashboard's catalogue plus the owner's own list (FR-019).
-- Portrait layout (the owner chose landscape on 2026-12-21).
+- Choosing the layout or the picture's angle by hand: both follow the way the
+  tablet is held (FR-020, FR-021), as the dashboard's do.
 - Keeping past editions: only the latest edition is kept.
 - Comments, sharing, bookmarks or anything sent back to a publisher.
 - Any change to the reMarkable root partition made by this application.
@@ -57,6 +58,10 @@ Out of scope (decided, not deferred):
 - The layout the owner sent on 2026-12-21: a newspaper front page on an
   e-reader, with a masthead, a row of section tabs, a lead story with a large
   photograph and further stories in columns beside it
+- PORTRAIT-MOCKUP.svg, the portrait section page, approved by the owner on
+  2026-12-21
+- LAYOUT-MOCKUP.svg, the landscape section page, a proposal until the owner
+  approves it
 
 ## 2. Overall description
 
@@ -73,8 +78,12 @@ One: the owner, who reads the paper and edits the settings file over SSH.
 ### 2.3 Operating environment
 
 The same tablet and host as the dashboard, measured there on 2026-12-21:
-aarch64, xovi with AppLoad 0.6.0, a qtfb surface asked for at 2160 × 1620
-landscape in RGB565, taps in surface pixels, Wi-Fi, SSH by key.
+aarch64, xovi with AppLoad 0.6.0, a qtfb surface in RGB565, taps in surface
+pixels, Wi-Fi, SSH by key. With `supportsRotation` in its manifest, AppLoad
+reports a rotation code on connecting and on every turn and turns the surface
+by it; the dashboard keeps one 1620 × 2160 surface and turns each frame
+against the code, which the owner confirmed fills the screen upright every
+way round (dashboard FR-030, FR-043, 2026-12-21).
 
 Measured on 2026-12-21 for this document, with the user agent the app sends
 (`Go-http-client/1.1`):
@@ -101,7 +110,7 @@ does not document that address form.
 - C-3: No API keys; every source is free and keyless.
 - C-4: No user-specific data in source code, documentation or tests.
 - C-5: Code the dashboard already has (the feed reader, the article reader,
-  the qtfb screen, the text drawing, the corner menu, the story page) is
+  the qtfb screen with its rotation, the text drawing, the corner menu, the story page) is
   shared through one Go module, never copied (house DRY rule). It lives in
   the owner's `reMarkablePro-common` repository, a sibling folder of both
   apps (settled 2026-12-21). Each app reaches it through a `replace`
@@ -166,9 +175,9 @@ one, the second is the lead and the first follows in the columns.
 **FR-007 Further stories** (Must)
 The newspaper shall draw the stories after the lead in columns beside and
 beneath it, each with its headline and as much of its summary as fits, up to
-the number one landscape page holds (OQ-3).
+the number one page holds in the layout it is drawn in (OQ-3).
 Acceptance: a section with 30 stories shows the lead plus the number set by
-OQ-3, none cut through the middle of a line.
+OQ-3 for each layout, none cut through the middle of a line.
 
 **FR-008 Pictures in the columns** (Should)
 Where a further story has a picture and its column has room, the newspaper
@@ -222,11 +231,12 @@ pictures included, before the first fetch completes.
 Acceptance: started with the network off, the newspaper shows the previous
 edition with its "Updated" time in red.
 
-**FR-017 Corner menu** (Must)
-The newspaper shall offer the dashboard's corner menu: Turn the screen,
-Close the newspaper, Back.
+**FR-017 Corner menu** (Must; amended 2026-12-21: "Turn the screen" removed,
+since a half turn by hand on top of AppLoad's own turn reads upside down)
+The newspaper shall offer the dashboard's corner menu: Close the newspaper,
+Back.
 Acceptance: Close the newspaper ends the app and returns to the tablet's
-interface; Turn the screen turns it half a turn and keeps it after restart.
+interface; Back shows the page as it was, as does a minute with no choice.
 
 **FR-018 Credits** (Must)
 Each section page shall name the publishers whose stories it shows.
@@ -239,6 +249,28 @@ Where the settings file lists feeds of the owner's (as the dashboard's
 tabs.
 Acceptance: a settings file listing two feeds shows eight tabs, My feeds
 first.
+
+**FR-020 Layout follows the tablet** (Must; added 2026-12-21 by the owner)
+When AppLoad reports a rotation, the newspaper shall draw whatever is showing
+(a section page, a story page or the menu) again in the landscape layout for
+codes 1 and 2 and in the portrait layout for codes 0 and 3, as the dashboard
+does (dashboard FR-030, FR-043). Taps from then on are read against that
+layout; a story page keeps its page, else shows its last.
+Acceptance: a test per screen turning a fake screen and then tapping a
+control of the new layout; on the tablet, each screen fills the screen
+upright held each of the four ways.
+
+**FR-021 Portrait section page** (Must; added 2026-12-21 by the owner, its
+mock-up approved the same day)
+While the layout is portrait, the newspaper shall lay out a section page for
+a surface 1620 wide by 2160 high: the masthead, the section tabs in two rows
+of four, the lead story with its picture across the full width, then the
+further stories in two columns.
+Acceptance: inspection of the portrait golden image against
+PORTRAIT-MOCKUP.svg; nothing overlapping and
+nothing outside the surface. The tabs take two rows because the seven labels
+measure 1556 px in DejaVu Sans Bold at 52 px, more than the 1540 px between
+the margins.
 
 ### 3.2 Non-functional requirements
 
@@ -266,8 +298,8 @@ the owner may change them.
 
 ### 3.4 Data requirements
 
-- The settings file holds the rotation and the owner's own feeds; no
-  location. The refresh interval is fixed at 30 minutes (FR-014).
+- The settings file holds the owner's own feeds; no rotation (FR-020) and
+  no location. The refresh interval is fixed at 30 minutes (FR-014).
 - The kept edition holds, per feed, its stories and the time fetched, plus
   each picture used; it is replaced whole by the next edition.
 
@@ -294,12 +326,14 @@ rather than a failure.
 
 Settled by the owner on 2026-12-21 and written into the requirements: the
 front page is Top stories (FR-004); the refresh is every 30 minutes
-(FR-014); the shared module is the `reMarkablePro-common` repository (C-5).
+(FR-014); the shared module is the `reMarkablePro-common` repository (C-5);
+the newspaper turns with the tablet (FR-020); the portrait section page is
+PORTRAIT-MOCKUP.svg (FR-021).
 
 | ID | Question | Proposal | Owner |
 |---|---|---|---|
 | OQ-1 | What is the paper called on its masthead? | A name of your choosing; none is assumed | Owner |
-| OQ-3 | How many stories per section page beside the lead? | Six, drawn after a layout mock-up you approve | Owner |
+| OQ-3 | How many stories per section page beside the lead, in each layout? | As the mock-ups draw them: six in landscape (two under the lead, four in the column), four in portrait (two columns of two), since the portrait lead takes the full width | Owner |
 | OQ-6 | Should the BBC's 240 px pictures be asked for larger through the undocumented address form measured in 2.3? The alternative is drawing them at the size the feed names. | Drawn as named; the BBC pictures then suit the columns more than the lead | Owner |
 
 ## Appendix C: Traceability
