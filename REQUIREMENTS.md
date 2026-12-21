@@ -6,8 +6,10 @@ Appendix D), amendment 2 (choosing sources, approved by the owner
 amendment 4 (new publishers, asked for by the owner 2026-12-21),
 amendment 5 (an Environment section, chosen by the owner 2026-12-21),
 amendment 6 (each story's publisher, approved by the owner 2026-12-21),
-amendment 7 (feeds take turns, asked for by the owner 2026-12-21) and
-amendment 8 (About and Licence, asked for by the owner 2026-12-21).
+amendment 7 (feeds take turns, asked for by the owner 2026-12-21),
+amendment 8 (About and Licence, asked for by the owner 2026-12-21) and
+amendment 9 (the logo as the launcher icon, asked for by the owner
+2026-12-21).
 A change from here on arrives as a numbered amendment with its reason.
 
 ## 1. Introduction
@@ -16,7 +18,7 @@ A change from here on arrives as a numbered amendment with its reason.
 
 A newspaper for the reMarkable Paper Pro: stories from several RSS feeds laid
 out as a printed front page, a page per section, with pictures in colour and
-the full text of any story a tap away. The dashboard (reMarkablePro-dashboard)
+the full text of any story a tap away. The dashboard (InkBoard)
 shows a few headlines among the weather; this reads like a paper.
 
 ### 1.2 Intended audience
@@ -60,7 +62,7 @@ Out of scope (decided, not deferred):
 ### 1.5 References
 
 - ISO/IEC/IEEE 29148:2018 (requirement quality characteristics)
-- reMarkablePro-dashboard: REQUIREMENTS.md (FR-034 to FR-042) and its feed
+- InkBoard: REQUIREMENTS.md (FR-034 to FR-042) and its feed
   catalogue, whose measurements this document reuses
 - The RSS 2.0 specification and the Media RSS extension (`media:content`,
   `media:thumbnail`)
@@ -606,3 +608,11 @@ Reason: the owner asked for an About screen naming the app, its author and
 the open source projects it is built on, plus a way to read its licence.
 
 - FR-017: the menu gains About and Licence.
+
+### Amendment 9: the logo as the launcher icon
+
+Reason: the owner asked for each app's own logo as its icon in AppLoad.
+
+- C-1: AppLoad shall show the logo (`assets/app-icon.png`) as The
+  Inkquirer's icon, in place of the small front page drawn in code.
+  Acceptance: AppLoad lists The Inkquirer with the logo as its icon.

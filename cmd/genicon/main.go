@@ -1,24 +1,16 @@
-// Command genicon writes the AppLoad launcher icon, drawn by the newspaper's
-// own painter so it never drifts; build.ps1 runs it.
+// Command genicon writes the AppLoad launcher icon: the app's logo,
+// assets/app-icon.png, scaled to AppLoad's size; build.ps1 runs it.
 package main
 
 import (
-	"image"
 	"os"
 
 	"remarkablepro-common/infrastructure/genicon"
 	"remarkablepro-common/ui/screens"
 
-	"inkquirer/internal/ui/layout"
-	"inkquirer/internal/ui/paint"
+	"inkquirer"
 )
 
 func main() {
-	os.Exit(genicon.Run(os.Args[1:], func() (image.Image, error) {
-		p, err := paint.New(layout.Landscape)
-		if err != nil {
-			return nil, err
-		}
-		return p.Icon(screens.IconSize), nil
-	}, os.Stderr))
+	os.Exit(genicon.Run(os.Args[1:], genicon.FromLogo(inkquirer.Logo, screens.IconSize), os.Stderr))
 }

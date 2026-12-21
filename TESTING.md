@@ -102,7 +102,7 @@ rows, each tab sized to its name within its row.
 `internal/ui/paint` draws the section page in each layout with pictures at
 hand, with none and with pictures still coming; the portrait page stale
 with "My feeds"; an empty section; the menu, the sources screen in both
-layouts, a story page and the fault screen; the launcher icon, its corners transparent. Each frame must match its golden image in `testdata` pixel for
+layouts, a story page and the fault screen. Each frame must match its golden image in `testdata` pixel for
 pixel (the shared `testkit.Golden`); the goldens were inspected against
 LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg when written. Each story's
 publisher is drawn on the rule above it (FR-032); the page goldens failed

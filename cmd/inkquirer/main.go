@@ -94,7 +94,7 @@ func run() int {
 	client := &http.Client{Timeout: application.FetchTimeout}
 	store := keep.New(filepath.Join(cacheDir, editionDir))
 	clock := runtime.SystemClock{}
-	info, err := screens.NewInfo(inkquirer.Manifest, inkquirer.Logo, inkquirer.Licence, inkquirer.LicenceAddress)
+	info, err := screens.NewInfo(inkquirer.Manifest, inkquirer.Logo, "", inkquirer.Licence, inkquirer.LicenceAddress)
 	if err != nil {
 		log.Printf("about: %v", err)
 	}

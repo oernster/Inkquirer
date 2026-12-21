@@ -92,7 +92,8 @@ reMarkablePro app runs. In order, it:
 4. Builds `cmd/inkquirer` for `linux/arm64` with `CGO_ENABLED=0`,
    `-trimpath` and `-ldflags "-s -w -X main.version=<VERSION>"` into
    `build\inkquirer\inkquirer`.
-5. Draws the launcher icon with `cmd/genicon` into `build\inkquirer\icon.png`.
+5. Scales the logo into the launcher icon with `cmd/genicon`, writing
+   `build\inkquirer\icon.png`.
 6. Writes `build\inkquirer\external.manifest.json` from
    `appload\external.manifest.json` plus the version.
 7. Lists the three files and prints "Built inkquirer <VERSION> in <folder>".
@@ -229,10 +230,10 @@ Look at every headline before committing a picture: it is live news.
 
 ## The icon and the fonts
 
-The launcher icon is a small front page drawn by `cmd/genicon` at build
-time with the painter's own code (`paint.Icon`): the masthead "Ink", a red
-picture and lines of text, 512 by 512 on a transparent ground (the size
-AppLoad's own apps use, `screens.IconSize`). DejaVu Sans 2.37 and DejaVu
+The launcher icon is the app's logo, `assets/app-icon.png`, scaled by
+`cmd/genicon` at build time to 512 by 512 (the size AppLoad's own apps use,
+`screens.IconSize`) with its transparency kept; the shared
+`genicon.FromLogo` refuses a logo smaller than that rather than blur it. DejaVu Sans 2.37 and DejaVu
 Serif 2.37 are embedded from the shared module's `ui/canvas/fonts`, with
 their licence beside them.
 

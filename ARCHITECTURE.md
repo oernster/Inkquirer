@@ -74,7 +74,7 @@ files.go                    the files built in from the repository's root for Ab
                             and Licence: the manifest, assets/app-icon.png and LICENSE
                             (a package can embed only files at or below its folder;
                             only the composition root imports it)
-cmd/genicon                 writes the launcher icon the painter draws
+cmd/genicon                 writes the launcher icon: the logo, scaled
 appload/                    the AppLoad manifest: "The Inkquirer" (C-1)
 tests/structural            the shared guards over this tree
 tests/tabs                  the real catalogue's names against the tabs
@@ -169,7 +169,7 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | `ui/canvas` | drawing, with DejaVu Sans and DejaVu Serif (bold, italic) |
 | `ui/screens` | the menu, the toggle screen (`Toggles`, `Session.Toggle`), the story page, About and Licence, whose Back returns to the menu (`Session.MenuWith`, FR-017 amendment 8), the menu control and its tap margin (`MenuHit`) |
 | `testkit` | the golden image check and the fake screen |
-| `infrastructure/genicon`, `ui/screens.IconSize` | writing the launcher icon at AppLoad's size |
+| `infrastructure/genicon`, `ui/screens.IconSize` | the logo scaled into the launcher icon at AppLoad's size |
 | `build-app.ps1`, `deploy-app.ps1` | the steps `build.ps1` and `deploy.ps1` run |
 | `archtest` | the structural guards |
 | `gate.ps1` | the gate `test.ps1` runs |
