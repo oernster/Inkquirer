@@ -132,7 +132,12 @@ ssh root@<tablet address> "timedatectl set-timezone <your zone>"
 `/etc` on the Paper Pro is held in memory, so the setting is lost at
 reboot. xovi runs every script in `/home/root/xovi/scripts/pre-start/`
 each time it starts, before AppLoad can, so a script there holding the
-same `timedatectl` line sets it again after each reboot.
+same `timedatectl` line sets it again after each reboot. This one writes
+it as `timezone.sh` and marks it executable:
+
+```powershell
+ssh root@<tablet address> 'f=/home/root/xovi/scripts/pre-start/timezone.sh; printf "%s\n" "#!/bin/sh" "timedatectl set-timezone <your zone>" > $f; chmod +x $f'
+```
 
 ## Running and the log
 
