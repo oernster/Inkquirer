@@ -34,11 +34,14 @@ menu, turns each publisher on or off; the choice is kept on the tablet.
 Build it and copy it to the tablet over SSH; then start The Inkquirer from
 AppLoad. In outline:
 
-1. Turn on developer mode on the tablet (**this erases it**), connect over
+1. Back up your documents first: turning on developer mode erases the tablet.
+   [Keep your documents](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#before-you-start-keep-your-documents)
+   shows how to back them up and restore them afterwards.
+2. Turn on developer mode on the tablet, connect over
    USB at `10.11.99.1` with the root password from its settings, add an SSH
    key and turn on SSH over Wi-Fi with `rm-ssh-over-wlan on`.
-2. Install xovi and AppLoad.
-3. Clone this repository and run its build and deploy scripts. The shared
+3. Install xovi and AppLoad.
+4. Clone this repository and run its build and deploy scripts. The shared
    module, [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common),
    is fetched beside it automatically the first time.
 
@@ -63,10 +66,23 @@ Set-Location Inkquirer
 .\deploy.ps1 -Tablet <tablet address>
 ```
 
+On Linux and macOS:
+
+```sh
+git clone https://github.com/oernster/Inkquirer.git
+cd Inkquirer
+./build.sh
+./deploy.sh <tablet address>
+```
+
 ## Test
 
 ```powershell
 .\test.ps1
+```
+
+```sh
+./test.sh
 ```
 
 ## Documents

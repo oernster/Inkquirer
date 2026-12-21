@@ -2,7 +2,11 @@
 
 How to work on the newspaper from source and put it on the tablet. Every
 command is PowerShell, run from the repository root unless it says
-otherwise.
+otherwise. Every script also has a twin for Linux and macOS, run from a terminal:
+`test.sh`, `build.sh`, `deploy.sh <tablet address> [settings file]` and
+`common.sh --check`. Each runs the same steps as its `.ps1` and builds the
+same binary; the shared module's `gate.sh`, `build-app.sh` and
+`deploy-app.sh` hold them.
 
 ## Tools
 
