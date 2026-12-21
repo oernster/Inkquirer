@@ -19,13 +19,12 @@ const (
 )
 
 // Text sizes in pixels and the distance between the baselines of two lines.
-// Nothing on a section page is smaller than ReadingPx but the credits and
-// the masthead's subtitle (NFR-LEGIBLE-001; the subtitle as the mock-ups set
-// it).
+// Nothing on a section page is smaller than ReadingPx but the credits
+// (NFR-LEGIBLE-001).
 const (
 	ReadingPx   = 52
 	NamePx      = 110
-	SubtitlePx  = 38
+	SubtitlePx  = ReadingPx
 	DatePx      = ReadingPx
 	TabPx       = ReadingPx
 	LeadPx      = 68
@@ -36,6 +35,15 @@ const (
 	SummaryStep = 62
 	CreditsPx   = 30
 	FaultPx     = 64
+)
+
+// The masthead's baselines, the same in both layouts. With the subtitle at
+// ReadingPx they were moved up from the mock-ups' 121 and 186 so the
+// subtitle's ink clears the name above it and the rule at 198 below.
+const (
+	nameY     = 107
+	subtitleY = 179
+	dateY     = 250
 )
 
 // The lead's headline takes at most LeadLines lines (FR-006).

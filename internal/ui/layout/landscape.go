@@ -23,7 +23,7 @@ func landscape() Geometry {
 	return Geometry{
 		Geometry: screens.For(surface.Landscape, MenuButtons),
 		Margin:   left,
-		NameY:    121, SubtitleY: 186, DateY: 250,
+		NameY:    nameY, SubtitleY: subtitleY, DateY: dateY,
 		Tabs:    rect(left, 295, right-left, 80),
 		TabRows: 1,
 

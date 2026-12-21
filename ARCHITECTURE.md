@@ -162,6 +162,7 @@ falling due while a story or the menu is open still happen.
 | A repeated link | the newest copy kept | the first feed's copy | the section is newest first, so the copy kept is the one shown first |
 | A failed feed | keeps its last stories; a feed no section holds is dropped | the whole edition refused | FR-015; one broken feed must not blank a section |
 | Drawing and pictures | the page drawn at once, pictures loaded after on one goroutine, in memory | fetching a page's pictures before drawing it | a slow publisher must not hold the page; the kept files make the second load quick |
+| The subtitle | 52 px like all reading text, the masthead's baselines moved up to make room (shared by both layouts) | the mock-ups' 38 px | NFR-LEGIBLE-001 exempts only credits and captions; the owner ruled for 52 px on 2026-12-21 and the mock-ups were brought in line |
 | Text placement | measured off the mock-ups (`LeadTop`, `HeadTop`, `SummaryGap`, `Foot`) | baselines derived from the font sizes | the first goldens set the summary against the rule beneath it; the mock-ups leave 20 px |
 | The real catalogue in UI tests | a sample catalogue in the painter's tests; the real names checked from `tests/tabs` | importing the catalogue into the UI's tests | the UI never reads an adapter (I-1), tests included |
 
@@ -176,8 +177,6 @@ falling due while a story or the menu is open still happen.
 
 ## 6. Open
 
-- The masthead's subtitle is 38 px, as both mock-ups set it, below
-  NFR-LEGIBLE-001's 52 px; it awaits the owner's ruling.
 - That the tablet's time zone is set, which the dates rely on, is checked
   on the tablet in phase 4.
 

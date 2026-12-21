@@ -70,11 +70,11 @@ func TestEachLayoutHoldsTheStoriesItsMockUpDraws(t *testing.T) {
 	}
 }
 
-// NFR-LEGIBLE-001: no reading text under ReadingPx; the credits and the
-// masthead's subtitle are the sizes the mock-ups give them.
+// NFR-LEGIBLE-001: no text on a section page under ReadingPx; the credits
+// alone are the size the mock-ups give them.
 func TestNoReadingTextIsSmallerThanTheReadingSize(t *testing.T) {
 	t.Parallel()
-	for name, px := range map[string]int{"date": DatePx, "tab": TabPx, "lead": LeadPx, "headline": HeadPx, "summary": SummaryPx} {
+	for name, px := range map[string]int{"subtitle": SubtitlePx, "date": DatePx, "tab": TabPx, "lead": LeadPx, "headline": HeadPx, "summary": SummaryPx} {
 		if px < ReadingPx {
 			t.Errorf("%s is %d px", name, px)
 		}
