@@ -3,8 +3,12 @@ package app
 import (
 	"reflect"
 	"testing"
+	"time"
+
+	"remarkablepro-common/domain/news"
 
 	"inkquirer/internal/application"
+	"inkquirer/internal/domain"
 	"inkquirer/internal/ui/layout"
 )
 
@@ -79,6 +83,31 @@ func TestTheSavedChoiceIsTheOneThePaperStartsWith(t *testing.T) {
 
 	all := start(t, func(d *Deps) { d.Settings = settings{off: []string{"Alpha", "Beta"}} })
 	all.expect(t, "page:Top stories::0:0")
+}
+
+// FR-011, FR-028: a source turned off can make another story a section's lead;
+// its picture, never fetched at the lead's size, is fetched once the sources
+// screen closes rather than held blank until the next refresh.
+func TestANewLeadGetsItsPictureWhenASourceTurnsOff(t *testing.T) {
+	fresh, fish := storyOf("Fresh", true), storyOf("Fish", true)
+	fish.Published = now.Add(-time.Minute)
+	mixed := []news.Category{{Name: "Top stories", Feeds: []news.Feed{topFeed}}, {Name: "Science", Feeds: []news.Feed{sciFeed, topFeed}}}
+	r := start(t, func(d *Deps) {
+		d.Catalogue = mixed
+		d.Stories = source{stories: map[string][]domain.Story{topFeed.URL: {fresh}, sciFeed.URL: {fish}}}
+	})
+	r.expect(t, "page:Top stories::0:0")
+	r.refresh(t)
+	r.expect(t, "page:Top stories:Fresh:0:1")
+	r.expect(t, "page:Top stories:Fresh:1:0")
+	buttons := geo.ChoiceButtons(len(mixed))
+
+	r.openSources(t, "toggles:xx:")
+	r.screen.Tap(centre(buttons[0]))
+	r.expect(t, "toggles:ox:")
+	r.screen.Tap(centre(buttons[len(mixed)]))
+	r.expect(t, "page:Science:Fish:0:1")
+	r.expect(t, "page:Science:Fish:1:0")
 }
 
 // The sources screen ends with the window, as every screen does.

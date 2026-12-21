@@ -116,7 +116,9 @@ a turn redrawing in portrait with taps read against it (FR-020); a picture
 pending, then drawn, one that cannot be had leaving its story without
 (FR-011); the sources screen turning a source off, saved, its section gone,
 the last source refused with the note and a source turned on fetching a
-new edition when the screen closes (FR-025 to FR-029); the saved choice
+new edition when the screen closes (FR-025 to FR-029); a story made the
+lead by a source turned off getting its picture once the screen closes
+(FR-011); the saved choice
 the paper starts with, one turning every source off dropped (FR-031); a
 broken settings file shown with the menu still closing; a panic
 drawing or loading pictures shown, not fatal; the run ending with the

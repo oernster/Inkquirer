@@ -140,7 +140,9 @@ Choose sources shows the shared toggle screen until Back or its timeout
 the section on screen stays when it keeps a source, else the front page
 shows (FR-004). When the screen closes having turned a source on, a new
 edition is fetched straight away (FR-029), since the kept edition holds
-only the feeds of sources that were on.
+only the feeds of sources that were on. Otherwise the pictures are loaded
+again for the pages as they now stand: a source turned off can make another
+story a section's lead, whose picture was fetched only at a smaller size.
 
 ## 3. What comes from the shared module
 
