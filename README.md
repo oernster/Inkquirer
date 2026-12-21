@@ -1,8 +1,8 @@
 # Inkquirer - a reMarkablePro newspaper
 
-![The newspaper's front page in landscape, drawn from a live edition](docs/inkquirer-landscape.png)
+![The newspaper's Business section in landscape, drawn from a live edition](docs/inkquirer-landscape.png)
 
-*A live edition's front page, drawn by the app's own painter with
+*A live edition's Business section, drawn by the app's own painter with
 `cmd/screenshot`. The photos belong to their publishers, so here they are
 blurred and marked; on the tablet they show in full. Held the other way
 round, the tablet shows the [portrait page](docs/inkquirer-portrait.png).*

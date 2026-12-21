@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"image"
+	"strings"
 	"testing"
 	"time"
 
@@ -28,6 +29,32 @@ func (store) Save(domain.Edition) error     { return nil }
 type quiet struct{}
 
 func (quiet) Printf(string, ...any) {}
+
+var sections = []news.Category{{Name: "Top stories"}, {Name: "Science"}}
+
+// TestPickIsTheSectionNamed holds the section a shot draws: the front page
+// when none is named, the one named otherwise.
+func TestPickIsTheSectionNamed(t *testing.T) {
+	t.Parallel()
+	for name, want := range map[string]int{"": 0, "Science": 1} {
+		if at, err := pick(sections, name); err != nil || at != want {
+			t.Errorf("pick(%q) = %d, %v; want %d", name, at, err, want)
+		}
+	}
+}
+
+// TestDrawRefusesASectionNotThere holds that a section the sources on do not
+// have is refused by name, rather than the front page drawn in its place.
+func TestDrawRefusesASectionNotThere(t *testing.T) {
+	t.Parallel()
+	_, err := Draw(context.Background(), Deps{
+		Stories: down{}, Store: store{}, Pictures: down{}, Catalogue: sections,
+		Local: func(t time.Time) time.Time { return t }, Log: quiet{}, Section: "Gardening",
+	})
+	if !errors.Is(err, ErrNoSection) || !strings.Contains(err.Error(), "Gardening") {
+		t.Errorf("err = %v, want ErrNoSection naming Gardening", err)
+	}
+}
 
 // TestDrawPaintsBothLayoutsInOrder holds the two pictures the README and the
 // site use: landscape first, then portrait, each the size of its layout,

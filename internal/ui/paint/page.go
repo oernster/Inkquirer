@@ -65,9 +65,16 @@ func (p *Painter) Tabs(tabs []application.Tab) []image.Rectangle {
 }
 
 func (p *Painter) masthead(c canvas.Canvas, v application.PageView) {
-	mid := p.g.Width / 2
-	c.StyledText(v.Name, mid, p.g.NameY, layout.NamePx, canvas.SerifBold, theme.Black, canvas.Middle)
-	c.StyledText(v.Subtitle, mid, p.g.SubtitleY, layout.SubtitlePx, canvas.SerifItalic, theme.Black, canvas.Middle)
+	name := screens.BannerLine{Text: v.Name, Y: p.g.NameY, Px: layout.NamePx, Style: canvas.SerifBold}
+	subtitle := screens.BannerLine{Text: v.Subtitle, Y: p.g.SubtitleY, Px: layout.SubtitlePx, Style: canvas.SerifItalic}
+	for _, l := range []screens.BannerLine{name, subtitle} {
+		c.StyledText(l.Text, p.g.Width/2, l.Y, l.Px, l.Style, theme.Black, canvas.Middle)
+	}
+	// The app's mark sits at the top left, as tall as the name and subtitle,
+	// on the page's margin (FR-001 amendment 1).
+	if p.about.Mark != nil {
+		c.Picture(p.about.Mark, screens.BannerLogo(c, p.about.Mark, p.g.Margin, name, subtitle))
+	}
 	c.Text(v.Date, p.g.Margin, p.g.DateY, layout.DatePx, false, theme.Black, canvas.Start)
 	var updated color.Color = theme.Black
 	if v.Stale {

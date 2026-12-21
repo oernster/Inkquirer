@@ -216,17 +216,25 @@ ssh root@<tablet address> "rm -r /home/root/.config/inkquirer /home/root/.cache/
 
 ## The README pictures
 
-`cmd/screenshot` fetches a live edition and the front page's pictures once
-(with the app's own adapters), then draws the front page in both layouts with
+`cmd/screenshot` fetches a live edition and one section's pictures once
+(with the app's own adapters), then draws that section in both layouts with
 the app's own painter into `docs\inkquirer-landscape.png` and
 `docs\inkquirer-portrait.png`. The photos belong to their publishers, so
 each is blurred past recognition and marked REDACTED:
 
 ```powershell
-go run ./cmd/screenshot -out docs
+go run ./cmd/screenshot -section Business -off "BBC,NPR,The Independent" -out docs
 ```
 
-Look at every headline before committing a picture: it is live news.
+`-section` names the section drawn (the front page when it is left out; a
+name the sources on do not have is refused). `-off` names the sources left
+out, as the settings file names them.
+
+The pictures name nobody. Choose a section and sources whose stories name no
+person, in the headline or the text beneath it; news sections rarely manage
+it, while a business or science section from one publisher often does. Look
+at every line before committing a picture: it is live news, so the choice
+that worked last time may not work today.
 
 ## The icon and the fonts
 

@@ -53,7 +53,7 @@ func TestEveryTabNameFitsItsCell(t *testing.T) {
 	measure := canvas.New(fonts, 1, 1)
 	own := []news.Feed{{Name: "Mine", URL: "https://example.com/feed"}}
 	for _, g := range []layout.Geometry{layout.Landscape, layout.Portrait} {
-		p, err := paint.New(g, "")
+		p, err := paint.New(g, screens.About{})
 		if err != nil {
 			t.Fatal(err)
 		}

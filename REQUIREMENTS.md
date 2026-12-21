@@ -176,6 +176,14 @@ Acceptance: an edition fetched at 07:15 on Monday 21 December 2026 shows
 "The Inkquirer", "An independent perspective", "Monday 21 December 2026"
 and "Updated 07:15" in the masthead.
 
+Amendment 1 (2026-12-21, asked for by the owner): the masthead shall carry
+the app's logo at its top left, on the page's margin, as tall as the name
+and subtitle as drawn (from the top of the name's letters to the foot of
+the subtitle's descenders), the logo trimmed to its solid part so its
+transparent margin does not make it look smaller than the text.
+Acceptance: in both layouts the logo's top and foot match the text's ink
+within a pixel and clear the rule beneath the masthead.
+
 **FR-002 Section tabs** (Must)
 The newspaper shall show one tab per section beneath the masthead, the
 section on screen marked.

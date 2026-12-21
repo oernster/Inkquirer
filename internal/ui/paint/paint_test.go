@@ -22,19 +22,20 @@ import (
 
 var layouts = map[string]layout.Geometry{"landscape": layout.Landscape, "portrait": layout.Portrait}
 
-// appName is the app's name from its own manifest, as main reads it.
-func appName(t *testing.T) string {
+// appAbout is the app's About from its own manifest and logo, as main
+// reads it.
+func appAbout(t *testing.T) screens.About {
 	t.Helper()
-	name, err := screens.AppName(inkquirer.Manifest)
+	a, err := screens.NewAbout(inkquirer.Manifest, inkquirer.Logo)
 	if err != nil {
 		t.Fatal(err)
 	}
-	return name
+	return a
 }
 
 func painterIn(t *testing.T, g layout.Geometry) *Painter {
 	t.Helper()
-	p, err := New(g, appName(t))
+	p, err := New(g, appAbout(t))
 	if err != nil {
 		t.Fatalf("New: %v", err)
 	}

@@ -34,7 +34,7 @@ var menuButtons = []string{
 // menuLabels are the menu's buttons in their places, Close naming the app.
 func (p *Painter) menuLabels() []string {
 	labels := slices.Clone(menuButtons)
-	labels[layout.MenuClose] = screens.CloseLabel(p.name)
+	labels[layout.MenuClose] = screens.CloseLabel(p.about.Title)
 	return labels
 }
 
@@ -44,18 +44,19 @@ type Painter struct {
 	g       layout.Geometry
 	fonts   *canvas.Fonts
 	screens *screens.Painter
-	name    string // the app's, for the Close button
+	about   screens.About // the app's name for Close; its mark for the masthead
 }
 
 // New parses the embedded fonts for a painter drawing in g, its menu's
-// Close button naming the app called name. A failure is a build defect,
+// Close button naming the app about describes and its masthead carrying
+// the app's mark. A failure is a build defect,
 // since the font files are part of the binary.
-func New(g layout.Geometry, name string) (*Painter, error) {
+func New(g layout.Geometry, about screens.About) (*Painter, error) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		return nil, err
 	}
-	return &Painter{g: g, fonts: fonts, screens: screens.NewPainter(g.Geometry, fonts), name: name}, nil
+	return &Painter{g: g, fonts: fonts, screens: screens.NewPainter(g.Geometry, fonts), about: about}, nil
 }
 
 // Geometry is the layout this painter draws in, which taps on its frames are
