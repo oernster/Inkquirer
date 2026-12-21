@@ -491,8 +491,50 @@ Open: none.
 
 ## Appendix C: Traceability
 
-Filled in once the requirements are baselined: each requirement against the
-test that verifies it.
+Each requirement against what verifies it: the test that fails when it
+breaks; for a measure no test can take, the method in its own row.
+Tests named "common" live in the `reMarkablePro-common` module.
+
+| ID | Verified by |
+|---|---|
+| FR-001 | `TestTheKeptEditionIsReadAtStart` (`internal/application/application_test.go`); `TestASectionPageIsWorded` (`internal/application/application_test.go`) |
+| FR-002 | `TestEverySourceNameFitsItsButton` (`tests/tabs/tabs_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
+| FR-003 | `TestThePaperOpensOnTheKeptEditionThenRefreshes` (`internal/ui/app/loop_test.go`); `TestATabShowsItsSection` (`internal/ui/app/loop_test.go`) |
+| FR-004 | `TestASectionPageIsWorded` (`internal/application/application_test.go`); `TestThePaperOpensOnTopStories` (`internal/application/application_test.go`) |
+| FR-005 | `TestASectionIsNewestFirstWithEachLinkOnce` (`internal/domain/domain_test.go`); `TestFeedsTakeTurns` (`internal/domain/domain_test.go`) |
+| FR-006 | `TestTheKeptEditionIsReadAtStart` (`internal/application/application_test.go`); `TestASectionPageIsWorded` (`internal/application/application_test.go`) |
+| FR-007 | `TestTheFirstStoryWithAPictureLeads` (`internal/domain/domain_test.go`); `TestAPageHoldsTheLeadAndAsManyMoreAsFit` (`internal/domain/domain_test.go`) |
+| FR-008 | `TestEveryPlaceFitsThePageWithoutOverlapping` (`internal/ui/layout/layout_test.go`); `TestEachLayoutHoldsTheStoriesItsMockUpDraws` (`internal/ui/layout/layout_test.go`) |
+| FR-009 | `TestCreditsNameEachPublisherOnce` (`internal/domain/domain_test.go`); `TestThePictureIsTheSmallestThatFills` (`internal/domain/domain_test.go`) |
+| FR-022 | `TestAnOldSectionIsMarkedStale` (`internal/application/application_test.go`); `TestAPictureFallsBackToTheNamedSize` (`internal/application/application_test.go`) |
+| FR-024 | `TestABBCPictureIsOfferedAtItsLargerWidths` (`internal/domain/domain_test.go`); `TestAnNPRPictureIsOfferedAtSmallerWidths` (`internal/domain/domain_test.go`) |
+| FR-023 | `TestAnOldSectionIsMarkedStale` (`internal/application/application_test.go`); `TestAPictureFallsBackToTheNamedSize` (`internal/application/application_test.go`) |
+| FR-010 | `TestEachFeedFormGivesItsPictureSizes` (`internal/infrastructure/stories/stories_test.go`); `TestThePictureIsLookedForInTurn` (`internal/infrastructure/stories/stories_test.go`) |
+| FR-011 | `TestTheFirstStoryWithAPictureLeads` (`internal/domain/domain_test.go`); `TestAPageHoldsTheLeadAndAsManyMoreAsFit` (`internal/domain/domain_test.go`) |
+| FR-012 | `TestATabShowsItsSection` (`internal/ui/app/loop_test.go`); `TestTappingAStoryOpensItAndBackReturns` (`internal/ui/app/loop_test.go`) |
+| FR-013 | `TestATabShowsItsSection` (`internal/ui/app/loop_test.go`); `TestTappingAStoryOpensItAndBackReturns` (`internal/ui/app/loop_test.go`) |
+| FR-014 | `TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds` (`internal/application/application_test.go`); `TestThePaperOpensOnTheKeptEditionThenRefreshes` (`internal/ui/app/loop_test.go`) |
+| FR-015 | `TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds` (`internal/application/application_test.go`); `TestAFailedGuessFallsBackToTheNamedSize` (`internal/domain/domain_test.go`) |
+| FR-016 | `TestAnEditionThatCannotBeKeptIsLogged` (`internal/application/application_test.go`); `TestTheKeptEditionIsReadAtStart` (`internal/application/application_test.go`) |
+| FR-017 | `TestAFurtherStoryOpensFromItsSlot` (`internal/ui/app/loop_test.go`); `TestTheMenuGoesBackOrClosesThePaper` (`internal/ui/app/loop_test.go`) |
+| FR-018 | `TestTheKeptEditionIsReadAtStart` (`internal/application/application_test.go`); `TestASectionPageIsWorded` (`internal/application/application_test.go`) |
+| FR-019 | `TestEverySourceNameFitsItsButton` (`tests/tabs/tabs_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
+| FR-025 | `TestEverySourceNameFitsItsButton` (`tests/tabs/tabs_test.go`); `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`) |
+| FR-026 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`) |
+| FR-027 | `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`); `TestTheLastSourceStaysOn` (`internal/application/sources_test.go`) |
+| FR-028 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`) |
+| FR-029 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`) |
+| FR-030 | `TestTheLastSourceStaysOn` (`internal/application/sources_test.go`); `TestAChoiceThatCannotBeSavedIsKeptAndSaid` (`internal/application/sources_test.go`) |
+| FR-032 | `TestASectionPageMatchesItsGolden` (`internal/ui/paint/paint_test.go`) |
+| FR-031 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestSectionsHoldOnlyTheSourcesOn` (`internal/domain/sources_test.go`) |
+| FR-020 | `TestTheMenuGoesBackOrClosesThePaper` (`internal/ui/app/loop_test.go`); `TestATurnRedrawsAndTapsFollowTheNewLayout` (`internal/ui/app/loop_test.go`) |
+| FR-021 | `TestEverySourceNameFitsItsButton` (`tests/tabs/tabs_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
+| NFR-LEGIBLE-001 | `TestEachLayoutHoldsTheStoriesItsMockUpDraws` (`internal/ui/layout/layout_test.go`); `TestNoReadingTextIsSmallerThanTheReadingSize` (`internal/ui/layout/layout_test.go`) |
+| NFR-PIC-001 | `TestPicturesAreKeptWhileTheEditionOffersThem` (`internal/infrastructure/keep/keep_test.go`); `TestAPictureThatCannotBeHadOrKept` (`internal/infrastructure/keep/keep_test.go`) |
+| NFR-PIC-002 | `TestAnAppsOwnLimitsHold` (common `infrastructure/picture/picture_test.go`) |
+| NFR-STORE-001 | No test yet; by its method: A test summing the files after a full edition. |
+| NFR-NET-001 | `TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds` (`internal/application/application_test.go`); `TestAPictureFallsBackToTheNamedSize` (`internal/application/application_test.go`) |
+| NFR-LOG-001 | `TestLogRotatesAnOversizedFile` (common `infrastructure/runtime/runtime_test.go`) |
 
 ## Appendix D: Amendments
 
