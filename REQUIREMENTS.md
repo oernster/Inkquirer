@@ -60,8 +60,8 @@ Out of scope (decided, not deferred):
   photograph and further stories in columns beside it
 - PORTRAIT-MOCKUP.svg, the portrait section page, approved by the owner on
   2026-12-21
-- LAYOUT-MOCKUP.svg, the landscape section page, a proposal until the owner
-  approves it
+- LAYOUT-MOCKUP.svg, the landscape section page, approved by the owner on
+  2026-12-21
 
 ## 2. Overall description
 
@@ -174,10 +174,11 @@ one, the second is the lead and the first follows in the columns.
 
 **FR-007 Further stories** (Must)
 The newspaper shall draw the stories after the lead in columns beside and
-beneath it, each with its headline and as much of its summary as fits, up to
-the number one page holds in the layout it is drawn in (OQ-3).
-Acceptance: a section with 30 stories shows the lead plus the number set by
-OQ-3 for each layout, none cut through the middle of a line.
+beneath it, each with its headline and as much of its summary as fits: six
+in landscape (two under the lead, four in the right-hand column) and four in
+portrait (two columns of two), as the approved mock-ups draw them.
+Acceptance: a section with 30 stories shows the lead plus six in landscape
+and the lead plus four in portrait, none cut through the middle of a line.
 
 **FR-008 Pictures in the columns** (Should)
 Where a further story has a picture and its column has room, the newspaper
@@ -328,12 +329,13 @@ Settled by the owner on 2026-12-21 and written into the requirements: the
 front page is Top stories (FR-004); the refresh is every 30 minutes
 (FR-014); the shared module is the `reMarkablePro-common` repository (C-5);
 the newspaper turns with the tablet (FR-020); the portrait section page is
-PORTRAIT-MOCKUP.svg (FR-021).
+PORTRAIT-MOCKUP.svg (FR-021); the landscape section page is
+LAYOUT-MOCKUP.svg; a page holds six further stories in landscape and four in
+portrait, as those two mock-ups draw them (FR-007, formerly OQ-3).
 
 | ID | Question | Proposal | Owner |
 |---|---|---|---|
 | OQ-1 | What is the paper called on its masthead? | A name of your choosing; none is assumed | Owner |
-| OQ-3 | How many stories per section page beside the lead, in each layout? | As the mock-ups draw them: six in landscape (two under the lead, four in the column), four in portrait (two columns of two), since the portrait lead takes the full width | Owner |
 | OQ-6 | Should the BBC's 240 px pictures be asked for larger through the undocumented address form measured in 2.3? The alternative is drawing them at the size the feed names. | Drawn as named; the BBC pictures then suit the columns more than the lead | Owner |
 
 ## Appendix C: Traceability

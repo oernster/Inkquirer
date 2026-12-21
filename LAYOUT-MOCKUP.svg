@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1620" viewBox="0 0 2160 1620">
-  <!-- Proposed section page, landscape 2160 x 1620, the qtfb surface size.
+  <!-- Proposed section page, landscape 2160 x 1620: the same surface as the
+       portrait page, held the other way round (FR-020).
        Sample text only. Masthead name is open question OQ-1. -->
   <style>
     .sans { font-family: 'DejaVu Sans', Verdana, sans-serif; }
@@ -33,35 +34,35 @@
   <!-- Lead story: large picture, headline, summary -->
   <rect x="40" y="405" width="1240" height="520" class="pic"/>
   <text x="660" y="680" text-anchor="middle" class="sans piclabel">Lead picture</text>
-  <text x="40" y="1000" class="serif" font-size="68" font-weight="bold">The lead headline is set in the largest</text>
-  <text x="40" y="1078" class="serif" font-size="68" font-weight="bold">type on the page, two lines at most</text>
-  <text x="40" y="1145" class="sans" font-size="52">Its summary sits beneath in reading type and runs</text>
-  <text x="40" y="1207" class="sans" font-size="52">to two lines before it is cut short with an…</text>
+  <text x="40" y="1000" class="serif" font-size="68" font-weight="bold">The lead headline takes the</text>
+  <text x="40" y="1078" class="serif" font-size="68" font-weight="bold">largest type, two lines at most</text>
+  <text x="40" y="1145" class="sans" font-size="52">Its summary sits beneath in reading type</text>
+  <text x="40" y="1207" class="sans" font-size="52">for two lines, then is cut short with an…</text>
   <line x1="40" y1="1235" x2="1280" y2="1235" class="thin"/>
 
   <!-- Two further stories under the lead -->
-  <text x="40" y="1300" class="serif" font-size="56" font-weight="bold">A further story's</text>
-  <text x="40" y="1367" class="serif" font-size="56" font-weight="bold">headline in two lines</text>
-  <text x="40" y="1440" class="sans" font-size="52">And one line of summary…</text>
+  <text x="40" y="1300" class="serif" font-size="56" font-weight="bold">A further story</text>
+  <text x="40" y="1367" class="serif" font-size="56" font-weight="bold">in two lines</text>
+  <text x="40" y="1440" class="sans" font-size="52">One line of summary…</text>
   <line x1="660" y1="1255" x2="660" y2="1475" class="thin"/>
-  <text x="680" y="1300" class="serif" font-size="56" font-weight="bold">Another story, its</text>
-  <text x="680" y="1367" class="serif" font-size="56" font-weight="bold">headline also in two</text>
-  <text x="680" y="1440" class="sans" font-size="52">Then its summary line…</text>
+  <text x="680" y="1300" class="serif" font-size="56" font-weight="bold">Another story</text>
+  <text x="680" y="1367" class="serif" font-size="56" font-weight="bold">beside it</text>
+  <text x="680" y="1440" class="sans" font-size="52">One line of summary…</text>
 
   <!-- Column rule -->
   <line x1="1310" y1="405" x2="1310" y2="1475" class="thin"/>
 
   <!-- Four stories in the right-hand column, each with a small picture -->
   <rect x="1920" y="410" width="200" height="150" class="pic"/>
-  <text x="1340" y="460" class="serif" font-size="56" font-weight="bold">A column story's</text>
-  <text x="1340" y="527" class="serif" font-size="56" font-weight="bold">headline wraps beside</text>
-  <text x="1340" y="594" class="serif" font-size="56" font-weight="bold">its small picture</text>
+  <text x="1340" y="460" class="serif" font-size="56" font-weight="bold">A column story</text>
+  <text x="1340" y="527" class="serif" font-size="56" font-weight="bold">headline wraps</text>
+  <text x="1340" y="594" class="serif" font-size="56" font-weight="bold">by its picture</text>
   <text x="1340" y="652" class="sans" font-size="52">One line of summary…</text>
   <line x1="1340" y1="672" x2="2120" y2="672" class="thin"/>
 
   <rect x="1920" y="680" width="200" height="150" class="pic"/>
-  <text x="1340" y="730" class="serif" font-size="56" font-weight="bold">Second column story</text>
-  <text x="1340" y="797" class="serif" font-size="56" font-weight="bold">in at most three</text>
+  <text x="1340" y="730" class="serif" font-size="56" font-weight="bold">Second story in</text>
+  <text x="1340" y="797" class="serif" font-size="56" font-weight="bold">at most three</text>
   <text x="1340" y="864" class="serif" font-size="56" font-weight="bold">lines of headline</text>
   <text x="1340" y="922" class="sans" font-size="52">One line of summary…</text>
   <line x1="1340" y1="942" x2="2120" y2="942" class="thin"/>
@@ -73,9 +74,9 @@
   <line x1="1340" y1="1212" x2="2120" y2="1212" class="thin"/>
 
   <rect x="1920" y="1220" width="200" height="150" class="pic"/>
-  <text x="1340" y="1270" class="serif" font-size="56" font-weight="bold">Fourth column story</text>
+  <text x="1340" y="1270" class="serif" font-size="56" font-weight="bold">Fourth story</text>
   <text x="1340" y="1337" class="serif" font-size="56" font-weight="bold">closes the page</text>
-  <text x="1340" y="1404" class="serif" font-size="56" font-weight="bold">before the footer</text>
+  <text x="1340" y="1404" class="serif" font-size="56" font-weight="bold">above the footer</text>
   <text x="1340" y="1462" class="sans" font-size="52">One line of summary…</text>
 
   <!-- Footer: credits and the corner menu button -->
