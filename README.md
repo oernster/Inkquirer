@@ -1,15 +1,19 @@
 # Inkquirer - a reMarkablePro newspaper
 
-![The newspaper's Business section in landscape, drawn from a live edition](docs/inkquirer-landscape.png)
+![The newspaper's Science section in landscape, with stories from New Scientist, The Guardian and NASA, drawn from a live edition](docs/inkquirer-landscape.png)
 
-*A live edition's Business section, drawn by the app's own painter with
+*A live edition's Science section, mixing three publishers' feeds on one
+page, drawn by the app's own painter with
 `cmd/screenshot`. The photos belong to their publishers, so here they are
 blurred and marked; on the tablet they show in full. Held the other way
 round, the tablet shows the [portrait page](docs/inkquirer-portrait.png).*
 
-An RSS based newspaper for the reMarkable Paper Pro: stories from several
-news feeds laid out as a printed front page, a page per section, with
-pictures in colour and the full text of any story a tap away.
+An RSS based newspaper for the reMarkable Paper Pro. It reads 32 feeds from
+11 publishers (BBC, The Guardian, The Independent, The i Paper, Metro, The
+Mirror, The Standard, NPR, Wired, New Scientist and NASA) and mixes them on
+every page: a front page plus seven sections, with pictures in colour and
+the full text of any story a tap away. Each story carries its publisher's
+name; any publisher can be turned off from the corner menu.
 
 **For:** the owner of a reMarkable Paper Pro in developer mode, with xovi
 and AppLoad, who wants a paper to read rather than a list of headlines.
