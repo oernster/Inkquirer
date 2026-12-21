@@ -12,7 +12,8 @@ import (
 
 // The menu's buttons, top to bottom (FR-017): their places in Menu.
 const (
-	MenuClose = iota
+	MenuSources = iota
+	MenuClose
 	MenuBack
 	// MenuButtons is how many buttons the menu has.
 	MenuButtons

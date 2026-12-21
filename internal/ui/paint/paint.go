@@ -16,6 +16,7 @@ import (
 	"remarkablepro-common/ui/screens"
 	"remarkablepro-common/ui/theme"
 
+	"inkquirer/internal/application"
 	"inkquirer/internal/ui/layout"
 )
 
@@ -26,7 +27,9 @@ const (
 )
 
 // menuLabels are the menu's buttons in their places.
-var menuLabels = []string{layout.MenuClose: CloseLabel, layout.MenuBack: screens.BackLabel}
+var menuLabels = []string{
+	layout.MenuSources: application.SourcesTitle, layout.MenuClose: CloseLabel, layout.MenuBack: screens.BackLabel,
+}
 
 // Painter draws frames in one layout's geometry. It parses the embedded fonts
 // once and keeps the faces it has made.
@@ -60,6 +63,11 @@ func (p *Painter) Menu() *image.RGBA { return p.screens.Menu(menuLabels) }
 // screens' drawer offers it all the same.
 func (p *Painter) Choices(title string, labels []string, marked int) *image.RGBA {
 	return p.screens.Choices(title, labels, marked)
+}
+
+// Toggles draws the sources screen (FR-025).
+func (p *Painter) Toggles(title string, labels []string, on []bool, note string) *image.RGBA {
+	return p.screens.Toggles(title, labels, on, note)
 }
 
 // Story draws a story page, its way back naming the paper (FR-012, FR-013).

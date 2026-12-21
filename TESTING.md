@@ -70,7 +70,13 @@ page worded as the mock-ups word it, masthead, tabs, lead and credits
 stale; the lead's picture asked for at 1536 px, then at the 240 px the
 feed named when refused, the failure logged (FR-022, FR-023); every
 fetch, a feed or a picture, given no more than 20 s (NFR-NET-001); a
-catalogue feed's stories credited by its publisher's name (FR-018).
+catalogue feed's stories credited by its publisher's name (FR-018); the
+sources listed as the catalogue's publishers then "My feeds", a saved
+source no section holds logged and dropped, a tap turning a source off
+and on with each choice saved, the last source kept on with the note and
+a choice that cannot be saved kept with its note (FR-025 to FR-031).
+`internal/domain` holds the same rules over sample sections, the owner's
+section listed last wherever it stands.
 
 `internal/infrastructure/stories` reads a synthetic feed holding each
 picture form measured on the real feeds (the BBC's thumbnail, the
@@ -83,7 +89,10 @@ that is not https or an unreadable width giving nothing.
 `internal/infrastructure/settings` reads the owner's feeds in the file's
 order, ignoring keys it does not read (FR-019); a missing file and one listing no
 feeds each give none without a fault; a file that is not JSON, lists a feed
-without an https address or cannot be read is an error naming the file.
+without an https address or cannot be read is an error naming the file. It
+saves the sources turned off under `sourcesOff`, keeping a key it does not
+read, every source on as an empty list, making the file and its folder
+when there is none (FR-026).
 
 `internal/ui/layout` checks both geometries: every box inside the page and
 none overlapping, six story slots in landscape (four with a picture) and
@@ -92,8 +101,8 @@ their names on one row and equal across two.
 
 `internal/ui/paint` draws the section page in each layout with pictures at
 hand, with none and with pictures still coming; the portrait page stale
-with "My feeds"; an empty section; the menu, a story page and the fault
-screen; the launcher icon, its corners transparent. Each frame must match its golden image in `testdata` pixel for
+with "My feeds"; an empty section; the menu, the sources screen in both
+layouts, a story page and the fault screen; the launcher icon, its corners transparent. Each frame must match its golden image in `testdata` pixel for
 pixel (the shared `testkit.Golden`); the goldens were inspected against
 LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg when written. It also checks a
 picture cropped about its centre and a page drawn the same twice.
@@ -105,7 +114,11 @@ its section (FR-003); the lead and a further story opening their story
 pages, Back returning (FR-012, FR-013); the menu's Back and Close (FR-017);
 a turn redrawing in portrait with taps read against it (FR-020); a picture
 pending, then drawn, one that cannot be had leaving its story without
-(FR-011); a broken settings file shown with the menu still closing; a panic
+(FR-011); the sources screen turning a source off, saved, its section gone,
+the last source refused with the note and a source turned on fetching a
+new edition when the screen closes (FR-025 to FR-029); the saved choice
+the paper starts with, one turning every source off dropped (FR-031); a
+broken settings file shown with the menu still closing; a panic
 drawing or loading pictures shown, not fatal; the run ending with the
 window, the context or the menu.
 

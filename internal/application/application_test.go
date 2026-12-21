@@ -198,7 +198,7 @@ func TestASectionPageIsWorded(t *testing.T) {
 func TestThePaperOpensOnTopStories(t *testing.T) {
 	t.Parallel()
 	own := catalogue.Categories([]news.Feed{{Name: "Mine", URL: "https://example.com/mine"}}, theSections)
-	if FrontPage(theSections) != 0 || FrontPage(own) != 1 || FrontPage(nil) != 0 {
+	if FrontPage(theSections) != 0 || FrontPage(own) != 1 || FrontPage(nil) != 0 || FrontPage(own[:1]) != 0 {
 		t.Fatal("front page is not Top stories")
 	}
 	v := ComposePage(domain.Edition{}, own, len(own), 4, london(t), fetchedAt)

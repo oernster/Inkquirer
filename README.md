@@ -20,7 +20,8 @@ All four phases are built: the newspaper's rules, tested to 100%; fetching
 the stories, their pictures and the edition kept on the tablet; the section
 pages in both layouts, the tabs, tap to read, the corner menu and turning
 with the tablet, each checked against golden images; the AppLoad launcher,
-"The Inkquirer", with its build and deploy.
+"The Inkquirer", with its build and deploy. Choose sources, in the corner
+menu, turns each publisher on or off; the choice is kept on the tablet.
 
 ## Install
 

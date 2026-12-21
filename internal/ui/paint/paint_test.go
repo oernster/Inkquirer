@@ -156,6 +156,16 @@ func TestTheMenuStoryAndFaultMatchTheirGoldens(t *testing.T) {
 	}
 }
 
+// FR-025, FR-027: the sources screen in both layouts, the catalogue's
+// publishers then the owner's feeds, one turned off and the refusal said.
+func TestTheSourcesScreenMatchesItsGoldens(t *testing.T) {
+	labels := []string{"BBC", "The Guardian", "The Independent", "NPR", "New Scientist", "NASA", catalogue.OwnFeeds}
+	on := []bool{true, false, true, true, true, true, true}
+	for name, g := range layouts {
+		testkit.Golden(t, "sources-"+name, painterIn(t, g).Toggles(application.SourcesTitle, labels, on, application.KeepOneNote))
+	}
+}
+
 // A picture is cut to its space's shape about its centre: a picture four
 // columns wide fitted to a square keeps its two middle columns.
 func TestAPictureIsCroppedAboutItsCentre(t *testing.T) {

@@ -9,7 +9,6 @@ import (
 	"image"
 	"time"
 
-	"remarkablepro-common/application/catalogue"
 	"remarkablepro-common/application/logging"
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/news"
@@ -38,6 +37,7 @@ type Painter interface {
 	Page(v application.PageView, pics paint.Pictures) *image.RGBA
 	Tabs(tabs []application.Tab) []image.Rectangle
 	Fault(title, detail string) *image.RGBA
+	Toggles(title string, labels []string, on []bool, note string) *image.RGBA
 }
 
 // Painters are the painters for both layouts (FR-020).
@@ -72,10 +72,12 @@ type Deps struct {
 	After func(time.Duration) <-chan time.Time
 }
 
-// App runs one session of the newspaper. view is the page last drawn, which
-// a tap is read against; pics holds the pictures at hand.
+// App runs one session of the newspaper. src is the owner's choice of
+// sources and sections the sections it leaves (FR-028); view is the page
+// last drawn, which a tap is read against; pics holds the pictures at hand.
 type App struct {
 	d        Deps
+	src      application.Sources
 	sections []news.Category
 	at       int
 	ed       domain.Edition
@@ -90,13 +92,14 @@ func New(d Deps) *App { return &App{d: d, pictures: newPictures()} }
 // closes it.
 func (a *App) Run(ctx context.Context) {
 	defer a.stopLoading()
-	own, err := a.d.Settings.OwnFeeds()
+	st, err := a.d.Settings.Read()
 	if err != nil {
 		a.d.Log.Printf("settings: %v", err)
 		a.faulted(ctx, err.Error())
 		return
 	}
-	a.sections = catalogue.Categories(own, a.d.Catalogue)
+	a.src = application.LoadSources(st, a.d.Catalogue, a.d.Log)
+	a.sections = a.src.Sections()
 	a.at = application.FrontPage(a.sections)
 	a.ed = application.Kept(a.d.Store, a.d.Log)
 	a.draw()
@@ -144,6 +147,14 @@ func (a *App) tap(ctx context.Context, p image.Point, next <-chan time.Time, ref
 		case layout.MenuClose:
 			a.d.Log.Printf("closed from the menu")
 			return true, next
+		case layout.MenuSources:
+			gone, wanted := a.chooseSources(ctx)
+			if gone {
+				return true, next
+			}
+			if wanted {
+				next = refresh()
+			}
 		}
 		a.draw()
 		return false, next

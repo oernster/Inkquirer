@@ -47,6 +47,12 @@ your feeds under `feeds`, in the shape the dashboard's settings file uses;
 `settings.example.json` shows it. At most eight feeds, each with a name of
 up to 40 characters and an https address.
 
+The paper also writes one key of its own there: `sourcesOff`, the
+publishers turned off from the menu's Choose sources (FR-026). It rewrites
+only that key, keeping everything else as you wrote it; it makes the file
+when there is none. A name it does not know is ignored and logged; a list
+turning every source off is ignored, every source then on (FR-031).
+
 A file that is not JSON or lists a feed that cannot be used does not stop
 the app: the screen names the file and what is wrong with it.
 
@@ -95,7 +101,8 @@ Then copy the build across:
 It copies the three files in `build\inkquirer` to
 `/home/root/xovi/exthome/appload/inkquirer/` (C-1), marks the binary
 executable and never touches the settings file. `-SettingsFile` uploads one
-to `/home/root/.config/inkquirer/settings.json`, replacing any there:
+to `/home/root/.config/inkquirer/settings.json`, replacing any there,
+including the sources chosen from the menu:
 
 ```powershell
 .\deploy.ps1 -Tablet <tablet address> -SettingsFile <path to your settings.json>

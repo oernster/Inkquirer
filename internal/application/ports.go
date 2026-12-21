@@ -17,10 +17,19 @@ type StorySource interface {
 	Stories(ctx context.Context, url string) ([]domain.Story, error)
 }
 
-// SettingsStore reads the owner's own feeds from the settings file (FR-019):
-// none when there is no file; an error names what is wrong with one.
+// Settings is what the settings file holds for the newspaper: the owner's
+// own feeds (FR-019) and the sources turned off (FR-026).
+type Settings struct {
+	Own        []news.Feed
+	SourcesOff []string
+}
+
+// SettingsStore reads the settings file, nothing when there is none and an
+// error naming what is wrong with one; it saves the sources turned off,
+// keeping the rest of the file.
 type SettingsStore interface {
-	OwnFeeds() ([]news.Feed, error)
+	Read() (Settings, error)
+	SaveSourcesOff(off []string) error
 }
 
 // EditionStore keeps the latest edition on the tablet (FR-016).

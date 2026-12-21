@@ -24,9 +24,9 @@ var (
 	errDown = errors.New("down")
 	geo     = layout.Landscape
 	now     = time.Date(2026, 12, 21, 9, 0, 0, 0, time.UTC)
-	topFeed = news.Feed{Name: "Top", URL: "https://example.com/top"}
-	sciFeed = news.Feed{Name: "Sci", URL: "https://example.com/sci"}
-	// sampleCatalogue has two sections, each one feed.
+	topFeed = news.Feed{Name: "Top", URL: "https://example.com/top", Publisher: "Alpha"}
+	sciFeed = news.Feed{Name: "Sci", URL: "https://example.com/sci", Publisher: "Beta"}
+	// sampleCatalogue has two sections, each one feed of its own publisher.
 	sampleCatalogue = []news.Category{{Name: "Top stories", Feeds: []news.Feed{topFeed}}, {Name: "Science", Feeds: []news.Feed{sciFeed}}}
 )
 
@@ -101,6 +101,15 @@ func (p fakePainter) Story(v story.View, page int) *image.RGBA {
 func (p fakePainter) StoryPages(v story.View) int               { return max(len(v.Body), 1) }
 func (p fakePainter) Choices(string, []string, int) *image.RGBA { return p.frame("choices") }
 
+// Toggles reads "toggles:<x on, o off per source>:<note>".
+func (p fakePainter) Toggles(_ string, _ []string, on []bool, note string) *image.RGBA {
+	marks := ""
+	for _, o := range on {
+		marks += map[bool]string{true: "x", false: "o"}[o]
+	}
+	return p.frame("toggles:" + marks + ":" + note)
+}
+
 // source answers each feed's stories; a feed listed in down gets errDown.
 type source struct {
 	stories map[string][]domain.Story
@@ -160,12 +169,24 @@ func (articles) Article(context.Context, string) ([]story.Part, error) {
 	return []story.Part{{Text: "The full text."}}, nil
 }
 
+// settings answers its feeds and sources off; saves land in saved when set.
 type settings struct {
-	own []news.Feed
-	err error
+	own   []news.Feed
+	off   []string
+	err   error
+	saved *[][]string
 }
 
-func (s settings) OwnFeeds() ([]news.Feed, error) { return s.own, s.err }
+func (s settings) Read() (application.Settings, error) {
+	return application.Settings{Own: s.own, SourcesOff: s.off}, s.err
+}
+
+func (s settings) SaveSourcesOff(off []string) error {
+	if s.saved != nil {
+		*s.saved = append(*s.saved, off)
+	}
+	return nil
+}
 
 type logger struct {
 	mu    sync.Mutex

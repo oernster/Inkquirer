@@ -5,7 +5,8 @@ Status: all four phases built and gate-green: the newspaper's rules
 their pictures and the edition kept on the tablet (infrastructure); the
 section pages in both layouts, the tabs, tap to read, the corner menu and
 turning with the tablet (ui); the AppLoad launcher with its build and
-deploy (section 5). What is still open is in section 6.
+deploy (section 5); choosing the sources by publisher (amendment 2). What
+is still open is in section 6.
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md) (baselined,
 version 1, with amendment 1) and the approved page layouts in
@@ -26,7 +27,8 @@ version 1, with amendment 1) and the approved page layouts in
 | I-8 | A tracking pixel is never fetched | `internal/infrastructure/stories/stories_test.go` (`TestThePictureIsLookedForInTurn`) |
 | I-9 | A panic while drawing, refreshing or loading pictures is logged and said on the screen; it never ends the paper | `internal/ui/app/loop_test.go` (`TestAFaultIsShownNotFatal`) |
 | I-10 | Every section name of the real catalogue fits its tab whole, in both layouts, with "My feeds" or without | `tests/tabs/tabs_test.go` |
-| I-11 | The section pages, the menu, a story page and the fault screen draw exactly as their goldens | `internal/ui/paint/paint_test.go`, through the shared `testkit.Golden` |
+| I-11 | The section pages, the menu, the sources screen, a story page and the fault screen draw exactly as their goldens | `internal/ui/paint/paint_test.go`, through the shared `testkit.Golden` |
+| I-12 | The last source on cannot be turned off; a section with no source on has no tab | `internal/domain/sources_test.go`, `internal/ui/app/sources_test.go` |
 
 ## 2. Layers
 
@@ -37,28 +39,34 @@ internal/domain             the rules: Story and its picture Offers, Choose and
                             publisher's name),
                             Merge (a section), Arrange (the lead and the
                             stories after it), Credits, Edition (each feed's
-                            last stories) and Next, Section, Updated, Stale
+                            last stories) and Next, Section, Updated, Stale;
+                            the sources (SourceNames, Toggle, Usable,
+                            Chosen: the sections from sources on)
 internal/application        what the paper does: Refresh (fetch an edition,
                             keep it), Kept (the edition at start), Picture
                             (fetch a picture, falling back), ComposePage (a
-                            section page, worded), FrontPage; the StorySource
-                            and EditionStore ports; FetchTimeout
+                            section page, worded), FrontPage, Sources (the
+                            choice loaded, a tap on the sources screen); the
+                            StorySource, EditionStore and SettingsStore
+                            ports; FetchTimeout
 internal/infrastructure/
   stories                   StorySource: each item of a feed as a story, with
                             every size of its picture on offer
   keep                      EditionStore: the edition as one JSON file, its
                             pictures kept beside it; Pictures, the picture
                             source that reads a kept picture before fetching
-  settings                  SettingsStore: the owner's own feeds from the
-                            settings file
+  settings                  SettingsStore: the owner's own feeds and the
+                            sources turned off from the settings file; saves
+                            only "sourcesOff", keeping the rest
 internal/ui/
   layout                    the page's geometry in each layout, from the
                             mock-ups: masthead, tabs (TabCells), the lead,
                             the story slots and the rules; the size table
   paint                     the painter: the section page (Page, Tabs), the
                             fault screen and Fit (a picture cropped to its
-                            space); the menu and story page are the shared
-                            screens' with the paper's labels
+                            space); the menu, the sources screen and the
+                            story page are the shared screens' with the
+                            paper's labels
   app                       the run loop: draws, refreshes every 30 minutes,
                             loads the pictures, answers taps and turns
 cmd/inkquirer               the composition root
@@ -111,8 +119,8 @@ drawn again, none was fetched.
 
 ### 2.3 The run loop
 
-`app.Run` reads the owner's feeds (a broken settings file is a fault screen
-that names it), draws the kept edition's front page at once (FR-004,
+`app.Run` reads the settings (a broken file is a fault screen that names
+it) and keeps the sections of the sources on (FR-028), then draws the kept edition's front page at once (FR-004,
 FR-016), then refreshes straight away and every 30 minutes after (FR-014).
 One goroutine loads pictures: every section's in both layouts, the page on
 screen first, then its layout's other sections, then the other layout's. A
@@ -126,6 +134,13 @@ A tap is read against the layout on screen: the menu control (with the
 shared 24 px margin), then a tab, then a story's box, which opens the
 shared story screen until Back or its timeout (FR-012, FR-013). Refreshes
 falling due while a story or the menu is open still happen.
+
+Choose sources shows the shared toggle screen until Back or its timeout
+(FR-025). Each tap turns a source on or off and saves it at once (FR-026);
+the section on screen stays when it keeps a source, else the front page
+shows (FR-004). When the screen closes having turned a source on, a new
+edition is fetched straight away (FR-029), since the kept edition holds
+only the feeds of sources that were on.
 
 ## 3. What comes from the shared module
 
@@ -142,10 +157,11 @@ falling due while a story or the menu is open still happen.
 | `infrastructure/picture` | fetching a picture as sent (`Bytes`) and decoding it within the paper's own limits |
 | `infrastructure/atomic` | writing the edition file whole or not at all |
 | `infrastructure/feeds` (`Entry`, `Listed`) | the settings file's `feeds` key, in the dashboard's shape |
+| `infrastructure/jsonkey` | saving `sourcesOff` while keeping every other key, as the dashboard saves its feed |
 | `infrastructure/article` | a story page's text (FR-012) |
 | `infrastructure/qtfb`, `infrastructure/runtime` | the screen, the log and the clock |
 | `ui/canvas` | drawing, with DejaVu Sans and DejaVu Serif (bold, italic) |
-| `ui/screens` | the menu, the story page, the menu control and its tap margin (`MenuHit`) |
+| `ui/screens` | the menu, the toggle screen (`Toggles`, `Session.Toggle`), the story page, the menu control and its tap margin (`MenuHit`) |
 | `testkit` | the golden image check and the fake screen |
 | `infrastructure/genicon`, `ui/screens.IconSize` | writing the launcher icon at AppLoad's size |
 | `build-app.ps1`, `deploy-app.ps1` | the steps `build.ps1` and `deploy.ps1` run |

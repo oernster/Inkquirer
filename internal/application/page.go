@@ -42,12 +42,14 @@ type PageView struct {
 	Credits        string
 }
 
-// FrontPage is the section the paper opens on: Top stories, the catalogue's
-// first, after "My feeds" when there is one (FR-004). The sections are the
-// shared catalogue.Categories: the owner's feeds first (FR-019), then the
-// catalogue's (FR-002).
+// FrontPage is the section the paper opens on: the first of the catalogue's
+// with a tab, so Top stories while its publisher is on, after "My feeds"
+// when there is one; "My feeds" when it is the only section (FR-004). The
+// sections are the shared catalogue.Categories: the owner's feeds first
+// (FR-019), then the catalogue's (FR-002), those with no source on dropped
+// (FR-028).
 func FrontPage(sections []news.Category) int {
-	if len(sections) > 0 && sections[0].Name == catalogue.OwnFeeds {
+	if len(sections) > 1 && sections[0].Name == catalogue.OwnFeeds {
 		return 1
 	}
 	return 0

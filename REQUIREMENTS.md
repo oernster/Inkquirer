@@ -1,8 +1,9 @@
 # Inkquirer: Requirements
 
 Status: baselined 2026-12-21, version 1, with amendment 1 (2026-12-21;
-Appendix D). Every open question is settled; a change from here on arrives
-as a numbered amendment with its reason.
+Appendix D) and amendment 2 (choosing sources, approved by the owner
+2026-12-21). OQ-7 is open. A change from here on arrives as a
+numbered amendment with its reason.
 
 ## 1. Introduction
 
@@ -29,6 +30,8 @@ Out of scope (decided, not deferred):
 - Weather, air quality, warnings and the battery: the dashboard's job.
 - Searching for stories or feeds by typing; any online feed directory.
 - Feeds beyond the dashboard's catalogue plus the owner's own list (FR-019).
+- Choosing feed by feed within a section: sources are chosen by publisher
+  (FR-025, settled by the owner 2026-12-21).
 - Choosing the layout or the picture's angle by hand: both follow the way the
   tablet is held (FR-020, FR-021), as the dashboard's do.
 - Keeping past editions: only the latest edition is kept.
@@ -177,9 +180,13 @@ When the owner taps a section tab, the newspaper shall show that section's
 page.
 Acceptance: a tap on Science shows the Science page with its tab marked.
 
-**FR-004 Front page** (Must; settled by the owner 2026-12-21)
-When the newspaper starts, it shall show the Top stories section page.
-Acceptance: starting the app shows the Top stories page.
+**FR-004 Front page** (Must; settled by the owner 2026-12-21; amended by
+amendment 2)
+When the newspaper starts, it shall show the first of the catalogue's
+sections that has a tab (FR-028), else My feeds.
+Acceptance: starting the app shows the Top stories page, with or without
+My feeds; with BBC turned off it shows the UK page, Top stories having no
+tab; with only My feeds on it shows My feeds.
 
 **FR-005 Section stories** (Must)
 The newspaper shall fill a section page from every feed of that section,
@@ -286,11 +293,13 @@ Acceptance: started with the network off, the newspaper shows the previous
 edition with its "Updated" time in red.
 
 **FR-017 Corner menu** (Must; amended 2026-12-21: "Turn the screen" removed,
-since a half turn by hand on top of AppLoad's own turn reads upside down)
-The newspaper shall offer the dashboard's corner menu: Close the newspaper,
-Back.
+since a half turn by hand on top of AppLoad's own turn reads upside down;
+amended by amendment 2: "Choose sources" added)
+The newspaper shall offer the dashboard's corner menu: Choose sources, Close
+the newspaper, Back.
 Acceptance: Close the newspaper ends the app and returns to the tablet's
-interface; Back shows the page as it was, as does a minute with no choice.
+interface; Back shows the page as it was, as does a minute with no choice;
+Choose sources shows the sources screen (FR-025).
 
 **FR-018 Credits** (Must)
 Each section page shall name the publishers whose stories it shows.
@@ -303,6 +312,56 @@ Where the settings file lists feeds of the owner's (as the dashboard's
 tabs.
 Acceptance: a settings file listing two feeds shows eight tabs, My feeds
 first.
+
+**FR-025 Sources screen** (Must; added by amendment 2)
+When the owner chooses "Choose sources" in the menu, the newspaper shall
+list every publisher in the catalogue, in the order the catalogue first
+names them, then "My feeds" where the owner lists feeds (FR-019), each
+marked as chosen or not, followed by Back.
+Acceptance: with nothing turned off and no feeds of the owner's, the screen
+lists BBC, The Guardian, The Independent, NPR, New Scientist and NASA, all
+marked chosen, then Back.
+
+**FR-026 Turning a source on or off** (Must; added by amendment 2)
+When the owner taps a source on the sources screen, the newspaper shall
+turn it off if it was chosen, else on, save the choice in the settings file
+and show the screen again with the mark changed.
+Acceptance: a tap on The Guardian shows it unmarked; after a restart it is
+still unmarked and no section shows a Guardian story.
+
+**FR-027 Last source kept** (Must; the failure path of FR-026)
+If the owner taps the only source still chosen, then the newspaper shall
+leave it chosen and say on the screen "At least one source stays on."
+Acceptance: with only NASA chosen, a tap on NASA leaves it marked and shows
+the line.
+
+**FR-028 Sections from chosen sources** (Must; added by amendment 2)
+The newspaper shall fill each section from the feeds of chosen sources only
+(narrowing FR-005) and give a tab only to a section with at least one such
+feed.
+Acceptance: with The Guardian off, World draws on BBC and NPR, Technology
+and Sport on BBC alone; with BBC off, Top stories has no tab and Technology
+and Sport draw on The Guardian alone.
+
+**FR-029 Fetching a source turned on** (Must; added by amendment 2)
+The newspaper shall fetch only the feeds of chosen sources; when the owner
+turns a source on, it shall fetch a new edition at once (FR-014).
+Acceptance: with NPR off, no NPR address is fetched; turning NPR on fetches
+a new edition, after which World and Business show NPR stories.
+
+**FR-030 Choice not saved** (Must; the failure path of FR-026)
+If the settings file cannot be written, then the newspaper shall keep the
+choice until it closes, say on the sources screen that it was not saved
+and log the reason.
+Acceptance: with the settings folder read-only, a tap on NPR unmarks it,
+the screen says the choice was not saved and the log names the file.
+
+**FR-031 Unusable saved choice** (Must; added by amendment 2)
+If the settings file turns off every source, then the newspaper shall
+treat every source as chosen and log that it did; a source the catalogue
+no longer holds is ignored.
+Acceptance: a file turning off all six publishers shows all seven sections
+and logs it; a file turning off "Example Times" changes nothing.
 
 **FR-020 Layout follows the tablet** (Must; added 2026-12-21 by the owner)
 When AppLoad reports a rotation, the newspaper shall draw whatever is showing
@@ -353,8 +412,12 @@ measured 3.3 MB on 2026-12-21.
 
 ### 3.4 Data requirements
 
-- The settings file holds the owner's own feeds; no rotation (FR-020) and
-  no location. The refresh interval is fixed at 30 minutes (FR-014).
+- The settings file holds the owner's own feeds and the sources turned off
+  (FR-026), by name; no rotation (FR-020) and no location. The refresh
+  interval is fixed at 30 minutes (FR-014). Sources are stored as turned
+  off rather than chosen, so a publisher added to the catalogue later
+  starts chosen. The newspaper writes only its own key, keeping the rest of
+  the file, as the dashboard does when the owner picks a feed (C-5).
 - The kept edition holds, per feed, its stories and the time fetched, plus
   each picture used; it is replaced whole by the next edition.
 
@@ -391,7 +454,12 @@ for at the width they fill, falling back to the width the feed names
 (FR-022, FR-023, formerly OQ-6); New Scientist's pictures are taken up
 to 4 MiB and NPR's are asked for at the size they fill (amendment 1).
 
-No question is open.
+Open:
+
+- OQ-7 (owner; raised by amendment 2): Top stories draws on BBC News alone,
+  so turning BBC off takes the front page away (FR-028). Should front-page
+  feeds of other publishers join the shared catalogue, each measured as
+  dashboard FR-042 requires before it goes in?
 
 ## Appendix C: Traceability
 
@@ -415,3 +483,17 @@ in 2.3 had changed or been misread; two limits left pictures undrawn.
   enlarges.
 - FR-023: covers every guessed size, the BBC's and NPR's.
 - NFR-PIC-001: 2 MiB to 4 MiB, so New Scientist's pictures are drawn.
+
+**Amendment 2** (2026-12-21, approved by the owner the same day). Reason: the owner asked to
+choose the paper's sources from the menu, since the paper opens on a page
+drawn from the BBC alone.
+
+- FR-017: "Choose sources" added to the corner menu.
+- FR-025 to FR-031 added: the sources screen, turning a source on or off,
+  the last source kept, sections drawn from chosen sources only, fetching a
+  source turned on, a choice that cannot be saved and a saved choice that
+  cannot be used.
+- FR-004: the paper opens on the first catalogue section with a tab.
+- 1.3: choosing feed by feed is out of scope.
+- 3.4: the settings file holds the sources turned off, written by the app.
+- OQ-7 raised: front-page feeds beyond the BBC's.
