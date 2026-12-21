@@ -167,7 +167,7 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | `infrastructure/article` | a story page's text (FR-012) |
 | `infrastructure/qtfb`, `infrastructure/runtime` | the screen, the log and the clock |
 | `ui/canvas` | drawing, with DejaVu Sans and DejaVu Serif (bold, italic) |
-| `ui/screens` | the menu, the toggle screen (`Toggles`, `Session.Toggle`), the story page, About and Licence (`Session.Info`, FR-017 amendment 8), the menu control and its tap margin (`MenuHit`) |
+| `ui/screens` | the menu, the toggle screen (`Toggles`, `Session.Toggle`), the story page, About and Licence, whose Back returns to the menu (`Session.MenuWith`, FR-017 amendment 8), the menu control and its tap margin (`MenuHit`) |
 | `testkit` | the golden image check and the fake screen |
 | `infrastructure/genicon`, `ui/screens.IconSize` | writing the launcher icon at AppLoad's size |
 | `build-app.ps1`, `deploy-app.ps1` | the steps `build.ps1` and `deploy.ps1` run |

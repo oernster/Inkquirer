@@ -316,8 +316,9 @@ and Close the newspaper. About shall show the app's name, its logo
 the open source projects the build ships, with Back. Licence shall show the
 licence the app is released under, page by page, with its web address.
 Acceptance: About shows "The Inkquirer" above the logo; Licence opens on page
-1 of the GNU General Public License, version 3; Back on either shows the page
-as it was, as does a minute with no tap on About.
+1 of the GNU General Public License, version 3; Back on either shows the menu
+again; a minute with no tap on About (ten minutes on Licence, as on a story
+page) shows the page as it was.
 
 **FR-018 Credits** (Must)
 Each section page shall name the publishers whose stories it shows.

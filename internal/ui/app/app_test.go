@@ -96,6 +96,9 @@ func (p fakePainter) Fault(title, detail string) *image.RGBA {
 }
 func (p fakePainter) Menu() *image.RGBA { return p.frame("menu") }
 
+func (p fakePainter) Licence(v story.View, page int) *image.RGBA {
+	return p.frame(fmt.Sprintf("licence:%s:%d", v.Title, page))
+}
 func (p fakePainter) About(a screens.About) *image.RGBA { return p.frame("about:" + a.Title) }
 func (p fakePainter) Story(v story.View, page int) *image.RGBA {
 	return p.frame(fmt.Sprintf("story:%s:%d:%s", v.Title, page, v.Note))

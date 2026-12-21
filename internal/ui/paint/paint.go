@@ -79,6 +79,12 @@ func (p *Painter) Story(v story.View, page int) *image.RGBA {
 	return p.screens.Story(v, page, StoryBackLabel)
 }
 
+// Licence draws a page of the licence, whose Back goes back to the menu
+// (FR-017 amendment 8).
+func (p *Painter) Licence(v story.View, page int) *image.RGBA {
+	return p.screens.Story(v, page, screens.BackLabel)
+}
+
 // StoryPages is how many pages a story takes in this layout.
 func (p *Painter) StoryPages(v story.View) int { return p.screens.StoryPages(v) }
 

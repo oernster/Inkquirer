@@ -143,14 +143,11 @@ func (a *App) Run(ctx context.Context) {
 func (a *App) tap(ctx context.Context, p image.Point, next <-chan time.Time, refresh func() <-chan time.Time) (gone bool, _ <-chan time.Time) {
 	painter := a.painter()
 	if screens.MenuHit(painter.Geometry().MenuControl, p) {
-		switch c := a.session().Menu(ctx); c {
+		var c int
+		c, next = a.session().MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, next, refresh)
+		switch c {
 		case screens.Gone:
 			return true, next
-		case layout.MenuAbout, layout.MenuLicence:
-			var gone bool
-			if gone, next = a.session().Info(ctx, a.d.Info, c == layout.MenuLicence, next, refresh); gone {
-				return true, next
-			}
 		case layout.MenuClose:
 			a.d.Log.Printf("closed from the menu")
 			return true, next
@@ -230,14 +227,9 @@ func (a *App) faulted(ctx context.Context, detail string) {
 			if !screens.MenuHit(a.painter().Geometry().MenuControl, p) {
 				continue
 			}
-			c := a.session().Menu(ctx)
+			c, _ := a.session().MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
 			if c == screens.Gone || c == layout.MenuClose {
 				return
-			}
-			if c == layout.MenuAbout || c == layout.MenuLicence {
-				if gone, _ := a.session().Info(ctx, a.d.Info, c == layout.MenuLicence, nil, nil); gone {
-					return
-				}
 			}
 			draw()
 		}

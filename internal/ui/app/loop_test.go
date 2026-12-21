@@ -180,7 +180,7 @@ func TestTheRunEndsWithTheWindowOrTheContext(t *testing.T) {
 var sampleInfo = screens.Info{About: screens.About{Title: "Sample App"}, Licence: story.View{Title: "Sample Licence"}}
 
 // FR-017 amendment 8: About shows the app's About until Back; Licence shows
-// its licence read like a story; Back on either shows the page again.
+// its licence read like a story; Back on either shows the menu again.
 func TestTheMenuShowsAboutAndLicence(t *testing.T) {
 	r := start(t, func(d *Deps) { d.Info = sampleInfo })
 	r.expect(t, "page:Top stories::0:0")
@@ -189,12 +189,12 @@ func TestTheMenuShowsAboutAndLicence(t *testing.T) {
 	r.screen.Tap(centre(geo.Menu[layout.MenuAbout]))
 	r.expect(t, "about:Sample App")
 	r.screen.Tap(centre(geo.AboutBack))
-	r.expect(t, "page:Top stories::0:0")
-	r.screen.Tap(centre(geo.MenuControl))
 	r.expect(t, "menu")
 	r.screen.Tap(centre(geo.Menu[layout.MenuLicence]))
-	r.expect(t, "story:Sample Licence:0:")
+	r.expect(t, "licence:Sample Licence:0")
 	r.screen.Tap(centre(geo.StoryBack))
+	r.expect(t, "menu")
+	r.screen.Tap(centre(geo.Menu[layout.MenuBack]))
 	r.expect(t, "page:Top stories::0:0")
 	r.screen.Tap(centre(geo.MenuControl))
 	r.expect(t, "menu")
@@ -211,8 +211,10 @@ func TestTheFaultScreenMenuShowsAboutAndLicence(t *testing.T) {
 	r.screen.Tap(centre(geo.MenuControl))
 	r.expect(t, "menu")
 	r.screen.Tap(centre(geo.Menu[layout.MenuLicence]))
-	r.expect(t, "story:Sample Licence:0:")
+	r.expect(t, "licence:Sample Licence:0")
 	r.screen.Tap(centre(geo.StoryBack))
+	r.expect(t, "menu")
+	r.screen.Tap(centre(geo.Menu[layout.MenuBack]))
 	r.expect(t, "fault:"+SettingsFault+":down")
 	r.screen.Tap(centre(geo.MenuControl))
 	r.expect(t, "menu")
