@@ -1,7 +1,7 @@
 # Inkquirer: Requirements
 
-Status: DRAFT, not baselined. The open questions in Appendix B block
-baselining; no code is written until they are settled.
+Status: baselined 2026-12-21, version 1. Every open question is settled;
+a change from here on arrives as a numbered amendment with its reason.
 
 ## 1. Introduction
 
@@ -98,9 +98,16 @@ Measured on 2026-12-21 for this document, with the user agent the app sends
 | NPR World, NPR Business | none | | |
 
 Every picture fetched was JPEG. The Guardian refused PowerShell's default user
-agent with HTTP 403 and served Go's; the reason is not known. A BBC picture
-also came back at 800 px when the width in its address was changed; the BBC
-does not document that address form.
+agent with HTTP 403 and served Go's; the reason is not known.
+
+The BBC's feed pictures can be had larger by changing the width in their
+address (`.../standard/240/...` to `.../standard/1536/...`), a form the BBC
+does not document. Measured on 2026-12-21 over the first five BBC News
+stories: widths 800, 1024 and 1536 all answered with a JPEG, the file
+growing with the width asked (86 to 186 KB at 1536); the first story's
+picture decoded at 240 × 135 and at 1536 × 864. At the landscape lead's
+width of 1240 px the 240 px picture is visibly blurred and the 1536 px one
+sharp (compared side by side with the owner, 2026-12-21).
 
 ### 2.4 Constraints
 
@@ -127,13 +134,12 @@ does not document that address form.
 
 | ID | Assumption | Owner | Confirm by |
 |---|---|---|---|
-| A-1 | The feeds keep naming pictures in the forms measured in 2.3 | Owner | Checked by hand before each release |
+| A-1 | The feeds keep naming pictures in the forms measured in 2.3; the BBC keeps answering the larger widths (FR-022; FR-023 covers it stopping) | Owner | Checked by hand before each release |
 | A-2 | Publishers accept a personal reader fetching their feeds, pages and pictures every refresh, as the dashboard already does | Owner | Before release |
 
 ## 3. Requirements
 
-Priorities use MoSCoW: Must, Should, Could, Won't. Every requirement below is
-a proposal until the owner settles Appendix B.
+Priorities use MoSCoW: Must, Should, Could, Won't.
 
 ### 3.1 Functional requirements
 
@@ -195,6 +201,21 @@ When a feed offers a story's picture in several sizes, the newspaper shall
 fetch the smallest at least as wide as the space it fills, else the largest.
 Acceptance: a Guardian story offering 140, 460 and 700 px drawn 600 px wide
 fetches the 700 px picture; drawn 300 px wide, the 460 px one.
+
+**FR-022 Larger BBC pictures** (Must; settled by the owner 2026-12-21,
+formerly OQ-6)
+When a story's picture is a BBC picture whose address names a width, the
+newspaper shall ask for it at the smallest width at least as wide as the
+space it fills, among 240, 800, 1024 and 1536, else at 1536.
+Acceptance: a BBC picture named at 240 px and drawn 1240 px wide as the lead
+is fetched at 1536 px; drawn 200 px wide in a column, at 240 px.
+
+**FR-023 Larger BBC picture refused** (Must; the failure path of FR-022)
+If the larger BBC picture cannot be fetched or decoded, then the newspaper
+shall fetch the picture at the width the feed named, else draw the story as
+FR-011 says.
+Acceptance: with the 1536 px address answering HTTP 404, the lead is drawn
+with the 240 px picture and the failure is logged.
 
 **FR-010 Picture in the description** (Should)
 Where a story names no media picture but its description holds an image, the
@@ -336,11 +357,11 @@ the newspaper turns with the tablet (FR-020); the portrait section page is
 PORTRAIT-MOCKUP.svg (FR-021); the landscape section page is
 LAYOUT-MOCKUP.svg; a page holds six further stories in landscape and four in
 portrait, as those two mock-ups draw them (FR-007, formerly OQ-3); the paper
-is called "The Inkquirer" (FR-001, formerly OQ-1).
+is called "The Inkquirer" (FR-001, formerly OQ-1); BBC pictures are asked
+for at the width they fill, falling back to the width the feed names
+(FR-022, FR-023, formerly OQ-6).
 
-| ID | Question | Proposal | Owner |
-|---|---|---|---|
-| OQ-6 | Should the BBC's 240 px pictures be asked for larger through the undocumented address form measured in 2.3? The alternative is drawing them at the size the feed names. | Drawn as named; the BBC pictures then suit the columns more than the lead | Owner |
+No question is open.
 
 ## Appendix C: Traceability
 
