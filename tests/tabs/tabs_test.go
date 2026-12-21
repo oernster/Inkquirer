@@ -42,7 +42,7 @@ func TestEverySourceNameFitsItsButton(t *testing.T) {
 }
 
 // FR-002, FR-019, FR-021: every section name of the real catalogue fits its
-// tab whole, with the owner's feeds or without, in both layouts; landscape
+// tab whole, with the user's feeds or without, in both layouts; landscape
 // keeps one row.
 func TestEveryTabNameFitsItsCell(t *testing.T) {
 	t.Parallel()

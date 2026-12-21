@@ -55,7 +55,7 @@ internal/infrastructure/
   keep                      EditionStore: the edition as one JSON file, its
                             pictures kept beside it; Pictures, the picture
                             source that reads a kept picture before fetching
-  settings                  SettingsStore: the owner's own feeds and the
+  settings                  SettingsStore: the user's own feeds and the
                             sources turned off from the settings file; saves
                             only "sourcesOff", keeping the rest
 internal/ui/
@@ -156,7 +156,7 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | `domain/freshness` | when the masthead's "Updated" time turns red (FR-016), by the rule the dashboard uses |
 | `application/catalogue` | the sections: "My feeds" first, then the catalogue's categories (FR-002, FR-019) |
 | `application/stamp` | the masthead's date and its "Updated" line |
-| `application/story` | the `Pictures` port and `Local`, the owner's time zone |
+| `application/story` | the `Pictures` port and `Local`, the user's time zone |
 | `application/logging` | the `Logger` port |
 | `infrastructure/feeds` | the RSS parser (`FetchChannel`, `Headline`) and the catalogue |
 | `infrastructure/markup` | finding a picture in an item's HTML |
@@ -180,15 +180,15 @@ story a section's lead, whose picture was fetched only at a smaller size.
 |---|---|---|---|
 | Picture sizes | every size on offer, each marked named by the feed or guessed (the BBC's larger widths) | one address per story | the choice (FR-009, FR-022) and the fallback (FR-023) are rules, so they live in the domain where they are tested without a network |
 | The BBC's and NPR's sizes | a rule in the domain over each measured address form | the infrastructure rewriting addresses as it reads them | FR-022 and FR-024 are rules with examples, so they are held at 100% like the others |
-| Picture limits | 4 MiB and 4000 px a side, the paper's own (NFR-PIC-001, NFR-PIC-002) | the shared standard limits | the owner raised the byte limit to take New Scientist's pictures, which come at one size only (amendment 1) |
-| A publisher's name | named in the shared catalogue ("BBC", "The Guardian"); a feed the owner adds is credited by its own title | the feed's own title for every feed | the titles are "BBC News", "UK news \| The Guardian", "NPR Topics: World"; FR-018 credits "BBC" |
+| Picture limits | 4 MiB and 4000 px a side, the paper's own (NFR-PIC-001, NFR-PIC-002) | the shared standard limits | the byte limit was raised to take New Scientist's pictures, which come at one size only (amendment 1) |
+| A publisher's name | named in the shared catalogue ("BBC", "The Guardian"); a feed the user adds is credited by its own title | the feed's own title for every feed | the titles are "BBC News", "UK news \| The Guardian", "NPR Topics: World"; FR-018 credits "BBC" |
 | Telling feeds apart | `Feed.Same`, by name and address | comparing whole feeds | the dashboard saves a choice by name and address; with the publisher added, a whole comparison would no longer find it |
 | A kept picture | the bytes as sent, read again through the same limits | the decoded picture encoded again | no quality lost; a file grown or damaged on disk is refused like a bad download |
 | The lead | the first story with a picture, else the first story | always the newest story | FR-006; a page with no pictures still has a lead, its text taking the picture's space (FR-011) |
 | A repeated link | the copy taken first kept | every copy shown | the feeds take turns (FR-005 amendment 7), so the copy kept is the one shown first; a copy already taken does not spend its feed's turn |
 | A failed feed | keeps its last stories; a feed no section holds is dropped | the whole edition refused | FR-015; one broken feed must not blank a section |
 | Drawing and pictures | the page drawn at once, pictures loaded after on one goroutine, in memory | fetching a page's pictures before drawing it | a slow publisher must not hold the page; the kept files make the second load quick |
-| The subtitle | 52 px like all reading text, the masthead's baselines moved up to make room (shared by both layouts) | the mock-ups' 38 px | NFR-LEGIBLE-001 exempts only credits and captions; the owner ruled for 52 px on 2026-12-21 and the mock-ups were brought in line |
+| The subtitle | 52 px like all reading text, the masthead's baselines moved up to make room (shared by both layouts) | the mock-ups' 38 px | NFR-LEGIBLE-001 exempts only credits and captions; decided 2026-12-21: 52 px, with the mock-ups brought in line |
 | Text placement | measured off the mock-ups (`LeadTop`, `HeadTop`, `SummaryGap`, `Foot`) | baselines derived from the font sizes | the first goldens set the summary against the rule beneath it; the mock-ups leave 20 px |
 | The real catalogue in UI tests | a sample catalogue in the painter's tests; the real names checked from `tests/tabs` | importing the catalogue into the UI's tests | the UI never reads an adapter (I-1), tests included |
 
@@ -199,14 +199,14 @@ story a section's lead, whose picture was fetched only at a smaller size.
    larger sizes and the edition kept on the tablet.
 3. The pages: the section pages in both layouts, the tabs, tap to read, the
    corner menu and turning with the tablet (this phase).
-4. On the tablet: the AppLoad launcher, deploying and the owner's check
+4. On the tablet: the AppLoad launcher, deploying and the check by hand
    (this phase).
 
 ## 6. Open
 
 - The dates and times follow the tablet's own zone, read by Go from
-  `/etc/localtime` (xochitl runs with no `TZ`). The owner ruled on
-  2026-12-21 that the tablet's zone is set rather than a setting added.
+  `/etc/localtime` (xochitl runs with no `TZ`). Decision
+  (2026-12-21): the tablet's zone is set rather than a setting added.
   Measured that day: the zone was UTC by default; once set, a Go program
   on the tablet read 1 July noon UTC as 13:00 BST. `/etc` on the Paper Pro
   is an overlay held in memory, so the zone is lost at reboot until a

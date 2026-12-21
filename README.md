@@ -15,7 +15,7 @@ every page: a front page plus seven sections, with pictures in colour and
 the full text of any story a tap away. Each story carries its publisher's
 name; any publisher can be turned off from the corner menu.
 
-**For:** the owner of a reMarkable Paper Pro in developer mode, with xovi
+**For:** anyone with a reMarkable Paper Pro in developer mode, with xovi
 and AppLoad, who wants a paper to read rather than a list of headlines.
 **Not for:** an unmodified tablet; anyone wanting past editions, search,
 sharing or notebooks, which it leaves alone.

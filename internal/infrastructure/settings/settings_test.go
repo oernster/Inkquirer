@@ -22,7 +22,7 @@ func write(t *testing.T, body string) string {
 
 // FR-019: the feeds a file lists come back in its order; keys the newspaper
 // does not read are let be.
-func TestTheOwnersFeedsAreRead(t *testing.T) {
+func TestTheUsersFeedsAreRead(t *testing.T) {
 	t.Parallel()
 	path := write(t, `{"placeName":"Somewhere","feeds":[{"name":"One","url":"https://example.com/one"},{"name":"Two","url":"https://example.com/two"}]}`)
 	st, err := New(path).Read()

@@ -74,7 +74,7 @@ type Deps struct {
 	Info screens.Info
 }
 
-// App runs one session of the newspaper. src is the owner's choice of
+// App runs one session of the newspaper. src is the user's choice of
 // sources and sections the sections it leaves (FR-028); view is the page
 // last drawn, which a tap is read against; pics holds the pictures at hand.
 type App struct {

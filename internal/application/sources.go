@@ -15,7 +15,7 @@ const (
 	NotSavedNote = "Not saved; it holds until the paper closes."
 )
 
-// Sources is the owner's choice of sources over every section the paper
+// Sources is the user's choice of sources over every section the paper
 // could show: Names in screen order, Off those turned off and Note the line
 // the screen says beneath them, if any.
 type Sources struct {
@@ -26,7 +26,7 @@ type Sources struct {
 }
 
 // LoadSources is the choice the settings hold over the catalogue plus the
-// owner's own feeds (FR-019, FR-025): what cannot be used is logged and
+// user's own feeds (FR-019, FR-025): what cannot be used is logged and
 // dropped (FR-031).
 func LoadSources(st Settings, cat []news.Category, log logging.Logger) Sources {
 	all := catalogue.Categories(st.Own, cat)

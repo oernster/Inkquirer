@@ -6,14 +6,14 @@ import (
 	"remarkablepro-common/domain/news"
 )
 
-// A source is what the owner turns on or off (FR-025): a publisher of the
-// catalogue, named as its feeds name it, else the section of the owner's own
+// A source is what the user turns on or off (FR-025): a publisher of the
+// catalogue, named as its feeds name it, else the section of the user's own
 // feeds, all of whose feeds are that one source. The choice is kept as the
 // sources turned off, so a publisher new to the catalogue starts on.
 
 // SourceNames are the sources of sections in the order they are first named,
-// the owner's own feeds last wherever their section stands (FR-025). own is
-// the name of the section holding the owner's own feeds.
+// the user's own feeds last wherever their section stands (FR-025). own is
+// the name of the section holding the user's own feeds.
 func SourceNames(sections []news.Category, own string) []string {
 	var out []string
 	hasOwn := false

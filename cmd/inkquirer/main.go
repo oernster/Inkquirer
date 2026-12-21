@@ -77,7 +77,7 @@ func run() int {
 		return 1
 	}
 	defer screen.Close()
-	info, err := screens.NewInfo(screens.Files{Manifest: inkquirer.Manifest, Logo: inkquirer.Logo, Subtitle: "", Version: inkquirer.Version, Licence: inkquirer.Licence, Address: inkquirer.LicenceAddress})
+	info, err := screens.NewInfo(screens.Files{Manifest: inkquirer.Manifest, Logo: inkquirer.Logo, Subtitle: application.Subtitle, Version: inkquirer.Version, Licence: inkquirer.Licence, Address: inkquirer.LicenceAddress})
 	if err != nil {
 		log.Printf("about: %v", err)
 	}

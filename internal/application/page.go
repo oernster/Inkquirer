@@ -12,7 +12,7 @@ import (
 	"inkquirer/internal/domain"
 )
 
-// The masthead's words (FR-001, settled by the owner) and the credits line's
+// The masthead's words (FR-001) and the credits line's
 // (FR-018), as the approved mock-ups write them.
 const (
 	Name          = "The Inkquirer"
@@ -45,7 +45,7 @@ type PageView struct {
 // FrontPage is the section the paper opens on: the first of the catalogue's
 // with a tab, so Top stories while its publisher is on, after "My feeds"
 // when there is one; "My feeds" when it is the only section (FR-004). The
-// sections are the shared catalogue.Categories: the owner's feeds first
+// sections are the shared catalogue.Categories: the user's feeds first
 // (FR-019), then the catalogue's (FR-002), those with no source on dropped
 // (FR-028).
 func FrontPage(sections []news.Category) int {

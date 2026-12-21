@@ -1,5 +1,5 @@
 // Package settings reads and writes the newspaper's settings file: the
-// owner's own feeds under the "feeds" key, in the shape the dashboard's file
+// user's own feeds under the "feeds" key, in the shape the dashboard's file
 // keeps them (FR-019); the sources turned off sit under "sourcesOff"
 // (FR-026). The newspaper writes only that second key, keeping the rest of
 // the file as written.

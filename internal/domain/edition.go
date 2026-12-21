@@ -7,8 +7,8 @@ import (
 	"remarkablepro-common/domain/news"
 )
 
-// RefreshInterval is how often a new edition is fetched (FR-014, fixed by
-// the owner).
+// RefreshInterval is how often a new edition is fetched (FR-014, a
+// decision).
 const RefreshInterval = 30 * time.Minute
 
 // FeedEdition is one feed's stories as last fetched.

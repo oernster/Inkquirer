@@ -1,6 +1,6 @@
 // Package layout is the only home for a section page's geometry. Landscape
 // is the page on LAYOUT-MOCKUP.svg, Portrait the one on PORTRAIT-MOCKUP.svg,
-// both approved by the owner (FR-007, FR-021). The menu and story screens are
+// both approved (FR-007, FR-021). The menu and story screens are
 // the shared ones, whose geometry a Geometry embeds.
 package layout
 

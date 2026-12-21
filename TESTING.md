@@ -68,7 +68,7 @@ the edition (FR-014, FR-015), an edition that cannot be kept logged; the
 kept edition read at start, an unreadable one logged (FR-016); a section
 page worded as the mock-ups word it, masthead, tabs, lead and credits
 (FR-001, FR-002, FR-006, FR-018); the paper opening on Top stories, after
-"My feeds" when the owner lists any (FR-004, FR-019); an old section marked
+"My feeds" when the user lists any (FR-004, FR-019); an old section marked
 stale; the lead's picture asked for at 1536 px, then at the 240 px the
 feed named when refused, the failure logged (FR-022, FR-023); every
 fetch, a feed or a picture, given no more than 20 s (NFR-NET-001); a
@@ -77,7 +77,7 @@ sources listed as the catalogue's publishers then "My feeds", a saved
 source no section holds logged and dropped, a tap turning a source off
 and on with each choice saved, the last source kept on with the note and
 a choice that cannot be saved kept with its note (FR-025 to FR-031).
-`internal/domain` holds the same rules over sample sections, the owner's
+`internal/domain` holds the same rules over sample sections, the user's
 section listed last wherever it stands.
 
 `internal/infrastructure/stories` reads a synthetic feed holding each
@@ -88,7 +88,7 @@ picture is looked for in: Media RSS, the full HTML, the description; a
 tracking pixel passed over for the picture after it; a video, an address
 that is not https or an unreadable width giving nothing.
 
-`internal/infrastructure/settings` reads the owner's feeds in the file's
+`internal/infrastructure/settings` reads the user's feeds in the file's
 order, ignoring keys it does not read (FR-019); a missing file and one listing no
 feeds each give none without a fault; a file that is not JSON, lists a feed
 without an https address or cannot be read is an error naming the file. It
@@ -166,7 +166,7 @@ fail. `tests/structural` was seen to fail with a domain file taking
 ## What the tests never do
 
 They never reach the network, the tablet or the clock: times are fixed in
-each test and the owner's zone is London's. The infrastructure suites talk
+each test and the user's zone is London's. The infrastructure suites talk
 to a server on this machine (the shared `testkit`) and write only to a
 temporary folder.
 

@@ -59,7 +59,7 @@ func run(out, section string, off []string) error {
 	}
 	defer os.RemoveAll(scratch)
 
-	info, err := screens.NewInfo(screens.Files{Manifest: inkquirer.Manifest, Logo: inkquirer.Logo, Subtitle: "", Version: inkquirer.Version, Licence: inkquirer.Licence, Address: inkquirer.LicenceAddress})
+	info, err := screens.NewInfo(screens.Files{Manifest: inkquirer.Manifest, Logo: inkquirer.Logo, Subtitle: application.Subtitle, Version: inkquirer.Version, Licence: inkquirer.Licence, Address: inkquirer.LicenceAddress})
 	if err != nil {
 		return fmt.Errorf("about: %w", err)
 	}

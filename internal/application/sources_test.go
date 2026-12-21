@@ -27,8 +27,8 @@ func newSettings() fakeSettings { return fakeSettings{saved: new([][]string)} }
 var ownFeed = news.Feed{Name: "Mine", URL: "https://example.com/mine", Publisher: "Sample Press"}
 
 // FR-019, FR-025, FR-031: the sources are the catalogue's publishers then
-// the owner's feeds; a saved source no section holds is logged and dropped.
-func TestTheSourcesComeFromTheCatalogueAndTheOwnersFeeds(t *testing.T) {
+// the user's feeds; a saved source no section holds is logged and dropped.
+func TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds(t *testing.T) {
 	t.Parallel()
 	log := newLog()
 	s := LoadSources(Settings{Own: []news.Feed{ownFeed}, SourcesOff: []string{"Example Times"}}, theSections, log)

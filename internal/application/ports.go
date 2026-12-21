@@ -17,7 +17,7 @@ type StorySource interface {
 	Stories(ctx context.Context, url string) ([]domain.Story, error)
 }
 
-// Settings is what the settings file holds for the newspaper: the owner's
+// Settings is what the settings file holds for the newspaper: the user's
 // own feeds (FR-019) and the sources turned off (FR-026).
 type Settings struct {
 	Own        []news.Feed

@@ -33,7 +33,7 @@ go.work.sum
 # .idea/
 # .vscode/
 
-# The build output, the owner's own settings and the local release notes
+# The build output, the user's own settings and the local release notes
 /build/
 settings.json
 NOTES.md

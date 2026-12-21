@@ -1,18 +1,5 @@
 # Inkquirer: Requirements
 
-Status: baselined 2026-12-21, version 1, with amendment 1 (2026-12-21;
-Appendix D), amendment 2 (choosing sources, approved by the owner
-2026-12-21), amendment 3 (more feeds, approved by the owner 2026-12-21),
-amendment 4 (new publishers, asked for by the owner 2026-12-21),
-amendment 5 (an Environment section, chosen by the owner 2026-12-21),
-amendment 6 (each story's publisher, approved by the owner 2026-12-21),
-amendment 7 (feeds take turns, asked for by the owner 2026-12-21),
-amendment 8 (About and Licence, asked for by the owner 2026-12-21),
-amendment 9 (the logo as the launcher icon, asked for by the owner
-2026-12-21) and amendment 10 (Close names the app, asked for by the owner
-2026-12-21).
-A change from here on arrives as a numbered amendment with its reason.
-
 ## 1. Introduction
 
 ### 1.1 Purpose
@@ -24,7 +11,7 @@ shows a few headlines among the weather; this reads like a paper.
 
 ### 1.2 Intended audience
 
-The owner of the tablet (the only user) and whoever builds and maintains the
+The tablet's user (the only one) and whoever builds and maintains the
 application.
 
 ### 1.3 Scope
@@ -37,15 +24,15 @@ Out of scope (decided, not deferred):
 
 - Weather, air quality, warnings and the battery: the dashboard's job.
 - Searching for stories or feeds by typing; any online feed directory.
-- Feeds beyond the dashboard's catalogue plus the owner's own list (FR-019).
+- Feeds beyond the dashboard's catalogue plus the user's own list (FR-019).
 - Choosing feed by feed within a section: sources are chosen by publisher
-  (FR-025, settled by the owner 2026-12-21).
+  (FR-025, decided 2026-12-21).
 - Choosing the layout or the picture's angle by hand: both follow the way the
   tablet is held (FR-020, FR-021), as the dashboard's do.
 - Keeping past editions: only the latest edition is kept.
 - Comments, sharing, bookmarks or anything sent back to a publisher.
 - Any change to the reMarkable root partition made by this application.
-- Writing, syncing or reading the owner's notebooks.
+- Writing, syncing or reading the user's notebooks.
 
 ### 1.4 Definitions
 
@@ -53,7 +40,7 @@ Out of scope (decided, not deferred):
 |---|---|
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
-| Section | One of the dashboard catalogue's categories (Top stories, UK, World, Technology, Science, Sport, Business), plus "My feeds" when the owner lists any |
+| Section | One of the dashboard catalogue's categories (Top stories, UK, World, Technology, Science, Sport, Business), plus "My feeds" when the user lists any |
 | Section page | The page showing one section's stories |
 | Lead story | The first story on a section page, drawn largest with its picture |
 | Edition | One fetch of every section's feeds and their pictures, kept until the next |
@@ -67,12 +54,12 @@ Out of scope (decided, not deferred):
   catalogue, whose measurements this document reuses
 - The RSS 2.0 specification and the Media RSS extension (`media:content`,
   `media:thumbnail`)
-- The layout the owner sent on 2026-12-21: a newspaper front page on an
+- The layout supplied on 2026-12-21: a newspaper front page on an
   e-reader, with a masthead, a row of section tabs, a lead story with a large
   photograph and further stories in columns beside it
-- PORTRAIT-MOCKUP.svg, the portrait section page, approved by the owner on
+- PORTRAIT-MOCKUP.svg, the portrait section page, approved on
   2026-12-21
-- LAYOUT-MOCKUP.svg, the landscape section page, approved by the owner on
+- LAYOUT-MOCKUP.svg, the landscape section page, approved on
   2026-12-21
 
 ## 2. Overall description
@@ -85,7 +72,7 @@ than copying it.
 
 ### 2.2 User classes
 
-One: the owner, who reads the paper and edits the settings file over SSH.
+One: the user, who reads the paper and edits the settings file over SSH.
 
 ### 2.3 Operating environment
 
@@ -94,7 +81,7 @@ aarch64, xovi with AppLoad 0.6.0, a qtfb surface in RGB565, taps in surface
 pixels, Wi-Fi, SSH by key. With `supportsRotation` in its manifest, AppLoad
 reports a rotation code on connecting and on every turn and turns the surface
 by it; the dashboard keeps one 1620 × 2160 surface and turns each frame
-against the code, which the owner confirmed fills the screen upright every
+against the code, which was confirmed to fill the screen upright every
 way round (dashboard FR-030, FR-043, 2026-12-21).
 
 Measured on 2026-12-21 for this document, with the user agent the app sends
@@ -119,7 +106,7 @@ stories: widths 800, 1024 and 1536 all answered with a JPEG, the file
 growing with the width asked (86 to 186 KB at 1536); the first story's
 picture decoded at 240 × 135 and at 1536 × 864. At the landscape lead's
 width of 1240 px the 240 px picture is visibly blurred and the 1536 px one
-sharp (compared side by side with the owner, 2026-12-21). Some BBC items
+sharp (compared side by side on the tablet, 2026-12-21). Some BBC items
 name their picture in a second form, `.../images/ic/240x135/...`; it was
 measured to answer at 800 × 450, 1024 × 576 and 1536 × 864.
 
@@ -138,14 +125,14 @@ pictures come at one size whatever width is asked for; the largest seen was
 - C-1: The application runs under AppLoad 0.6.0 on xovi, as the dashboard
   does. Its AppLoad launcher is named "The Inkquirer" to match the masthead;
   its folder on the tablet is `/home/root/xovi/exthome/appload/inkquirer`
-  (settled by the owner 2026-12-21).
+  (decided 2026-12-21).
 - C-2: All application files live under `/home`.
 - C-3: No API keys; every source is free and keyless.
 - C-4: No user-specific data in source code, documentation or tests.
 - C-5: Code the dashboard already has (the feed reader, the article reader,
   the qtfb screen with its rotation, the text drawing, the corner menu, the story page) is
   shared through one Go module, never copied (house DRY rule). It lives in
-  the owner's `reMarkablePro-common` repository, a sibling folder of both
+  the `reMarkablePro-common` repository, a sibling folder of both
   apps (settled 2026-12-21). Each app reaches it through a `replace`
   directive pointing at that sibling, so a build needs both clones side by
   side; the module path names no account. The dashboard moves to it in the
@@ -156,10 +143,10 @@ pictures come at one size whatever width is asked for; the largest seen was
 
 ### 2.5 Assumptions and dependencies
 
-| ID | Assumption | Owner | Confirm by |
+| ID | Assumption | Checked by | Confirm by |
 |---|---|---|---|
-| A-1 | The feeds keep naming pictures in the forms measured in 2.3; the BBC keeps answering the larger widths (FR-022; FR-023 covers it stopping) | Owner | Checked by hand before each release |
-| A-2 | Publishers accept a personal reader fetching their feeds, pages and pictures every refresh, as the dashboard already does | Owner | Before release |
+| A-1 | The feeds keep naming pictures in the forms measured in 2.3; the BBC keeps answering the larger widths (FR-022; FR-023 covers it stopping) | Maintainer | Checked by hand before each release |
+| A-2 | Publishers accept a personal reader fetching their feeds, pages and pictures every refresh, as the dashboard already does | Maintainer | Before release |
 
 ## 3. Requirements
 
@@ -167,7 +154,7 @@ Priorities use MoSCoW: Must, Should, Could, Won't.
 
 ### 3.1 Functional requirements
 
-**FR-001 Masthead** (Must; the name and subtitle settled by the owner 2026-12-21)
+**FR-001 Masthead** (Must; the name and subtitle decided 2026-12-21)
 The newspaper shall show a masthead across the top of every section page
 holding the paper's name, "The Inkquirer", its subtitle beneath the name,
 "An independent perspective", today's date and the time the edition was
@@ -176,7 +163,7 @@ Acceptance: an edition fetched at 07:15 on Monday 21 December 2026 shows
 "The Inkquirer", "An independent perspective", "Monday 21 December 2026"
 and "Updated 07:15" in the masthead.
 
-Amendment 1 (2026-12-21, asked for by the owner): the masthead shall carry
+Amendment 1 (2026-12-21): the masthead shall carry
 the app's logo at its top left, on the page's margin, as tall as the name
 and subtitle as drawn (from the top of the name's letters to the foot of
 the subtitle's descenders), the logo trimmed to its solid part so its
@@ -187,16 +174,16 @@ within a pixel and clear the rule beneath the masthead.
 **FR-002 Section tabs** (Must)
 The newspaper shall show one tab per section beneath the masthead, the
 section on screen marked.
-Acceptance: with no feeds of the owner's, eight tabs read Top stories, UK,
+Acceptance: with no feeds of the user's, eight tabs read Top stories, UK,
 World, Technology, Science, Environment, Sport and Business; Top stories is
 marked at start (amendment 5).
 
 **FR-003 Changing section** (Must)
-When the owner taps a section tab, the newspaper shall show that section's
+When the user taps a section tab, the newspaper shall show that section's
 page.
 Acceptance: a tap on Science shows the Science page with its tab marked.
 
-**FR-004 Front page** (Must; settled by the owner 2026-12-21; amended by
+**FR-004 Front page** (Must; decided 2026-12-21; amended by
 amendment 2)
 When the newspaper starts, it shall show the first of the catalogue's
 sections that has a tab (FR-028), else My feeds.
@@ -243,7 +230,7 @@ fetch the smallest at least as wide as the space it fills, else the largest.
 Acceptance: a Guardian story offering 140, 460 and 700 px drawn 600 px wide
 fetches the 700 px picture; drawn 300 px wide, the 460 px one.
 
-**FR-022 Larger BBC pictures** (Must; settled by the owner 2026-12-21,
+**FR-022 Larger BBC pictures** (Must; decided 2026-12-21,
 formerly OQ-6)
 When a story's picture is a BBC picture whose address names a width, in
 either of its two forms (2.3), the newspaper shall ask for it at the
@@ -285,18 +272,18 @@ Acceptance: an NPR story is drawn as text only; a picture answering HTTP 404
 leaves its story drawn as text only and the failure logged.
 
 **FR-012 Tap to read** (Must)
-When the owner taps a story's headline, summary or picture, the newspaper
+When the user taps a story's headline, summary or picture, the newspaper
 shall show its story page as the dashboard does (dashboard FR-034 to FR-038:
 the full text a page at a time, Next, Previous, the summary with a reason
 when the text cannot be read).
 Acceptance: a tap on the lead story's picture opens its story page.
 
 **FR-013 Back to the paper** (Must)
-When the owner taps "Back to the paper" on a story page, the newspaper shall
+When the user taps "Back to the paper" on a story page, the newspaper shall
 show the section page the story was opened from, unchanged.
 Acceptance: from a Sport story, Back shows the Sport page with Sport marked.
 
-**FR-014 Refresh** (Must; interval settled by the owner 2026-12-21)
+**FR-014 Refresh** (Must; interval decided 2026-12-21)
 The newspaper shall fetch a new edition at start and then every 30 minutes,
 drawing it once every section is fetched.
 Acceptance: a run of two hours fetches four editions after the first.
@@ -330,6 +317,10 @@ Acceptance: About shows "The Inkquirer" above the logo; Licence opens on page
 1 of the GNU General Public License, version 3; Back on either shows the menu
 again; a minute with no tap on About (ten minutes on Licence, as on a story
 page) shows the page as it was.
+Amendment 11: About shall show the paper's subtitle, "An independent
+perspective", under its name, as the masthead does (FR-001).
+Acceptance: About shows "The Inkquirer" with "An independent perspective"
+under it, above the logo, in both layouts.
 
 **FR-018 Credits** (Must)
 Each section page shall name the publishers whose stories it shows.
@@ -337,30 +328,30 @@ Acceptance: a Science page drawn from BBC and New Scientist stories ends its
 credits with "BBC, New Scientist".
 
 **FR-019 Own feeds** (Should)
-Where the settings file lists feeds of the owner's (as the dashboard's
+Where the settings file lists feeds of the user's (as the dashboard's
 `feeds` key), the newspaper shall add a "My feeds" section, first among the
 tabs.
 Acceptance: a settings file listing two feeds shows eight tabs, My feeds
 first.
 
 **FR-025 Sources screen** (Must; added by amendment 2)
-When the owner chooses "Choose sources" in the menu, the newspaper shall
+When the user chooses "Choose sources" in the menu, the newspaper shall
 list every publisher in the catalogue, in the order the catalogue first
-names them, then "My feeds" where the owner lists feeds (FR-019), each
+names them, then "My feeds" where the user lists feeds (FR-019), each
 marked as chosen or not, followed by Back.
-Acceptance: with nothing turned off and no feeds of the owner's, the screen
+Acceptance: with nothing turned off and no feeds of the user's, the screen
 lists BBC, The Guardian, The Independent, NPR, New Scientist and NASA, all
 marked chosen, then Back.
 
 **FR-026 Turning a source on or off** (Must; added by amendment 2)
-When the owner taps a source on the sources screen, the newspaper shall
+When the user taps a source on the sources screen, the newspaper shall
 turn it off if it was chosen, else on, save the choice in the settings file
 and show the screen again with the mark changed.
 Acceptance: a tap on The Guardian shows it unmarked; after a restart it is
 still unmarked and no section shows a Guardian story.
 
 **FR-027 Last source kept** (Must; the failure path of FR-026)
-If the owner taps the only source still chosen, then the newspaper shall
+If the user taps the only source still chosen, then the newspaper shall
 leave it chosen and say on the screen "At least one source stays on."
 Acceptance: with only NASA chosen, a tap on NASA leaves it marked and shows
 the line.
@@ -375,7 +366,7 @@ off, Top stories draws on The Independent and NPR, UK on The Independent
 alone. With every source but NASA off, only Science has a tab.
 
 **FR-029 Fetching a source turned on** (Must; added by amendment 2)
-The newspaper shall fetch only the feeds of chosen sources; when the owner
+The newspaper shall fetch only the feeds of chosen sources; when the user
 turns a source on, it shall fetch a new edition at once (FR-014).
 Acceptance: with NPR off, no NPR address is fetched; turning NPR on fetches
 a new edition, after which World and Business show NPR stories.
@@ -401,7 +392,7 @@ no longer holds is ignored.
 Acceptance: a file turning off all eleven publishers shows all eight sections
 and logs it; a file turning off "Example Times" changes nothing.
 
-**FR-020 Layout follows the tablet** (Must; added 2026-12-21 by the owner)
+**FR-020 Layout follows the tablet** (Must; added 2026-12-21)
 When AppLoad reports a rotation, the newspaper shall draw whatever is showing
 (a section page, a story page or the menu) again in the landscape layout for
 codes 1 and 2 and in the portrait layout for codes 0 and 3, as the dashboard
@@ -411,7 +402,7 @@ Acceptance: a test per screen turning a fake screen and then tapping a
 control of the new layout; on the tablet, each screen fills the screen
 upright held each of the four ways.
 
-**FR-021 Portrait section page** (Must; added 2026-12-21 by the owner, its
+**FR-021 Portrait section page** (Must; added 2026-12-21, its
 mock-up approved the same day)
 While the layout is portrait, the newspaper shall lay out a section page for
 a surface 1620 wide by 2160 high: the masthead, the section tabs in two rows
@@ -435,7 +426,7 @@ the margins.
 | NFR-LOG-001 | The log is capped as the dashboard's is | The shared runtime's test |
 
 The limits in NFR-PIC-001, NFR-PIC-002 and NFR-STORE-001 are sized from
-the measurements in 2.3; NFR-PIC-001 was raised by the owner to take New
+the measurements in 2.3; NFR-PIC-001 was raised to take New
 Scientist's largest picture seen, 2.3 MB (amendment 1). A whole edition
 measured 3.3 MB on 2026-12-21.
 
@@ -450,12 +441,12 @@ measured 3.3 MB on 2026-12-21.
 
 ### 3.4 Data requirements
 
-- The settings file holds the owner's own feeds and the sources turned off
+- The settings file holds the user's own feeds and the sources turned off
   (FR-026), by name; no rotation (FR-020) and no location. The refresh
   interval is fixed at 30 minutes (FR-014). Sources are stored as turned
   off rather than chosen, so a publisher added to the catalogue later
   starts chosen. The newspaper writes only its own key, keeping the rest of
-  the file, as the dashboard does when the owner picks a feed (C-5).
+  the file, as the dashboard does when the user picks a feed (C-5).
 - The kept edition holds, per feed, its stories and the time fetched, plus
   each picture used; it is replaced whole by the next edition.
 
@@ -480,7 +471,7 @@ rather than a failure.
 
 ## Appendix B: Open questions
 
-Settled by the owner on 2026-12-21 and written into the requirements: the
+Settled on 2026-12-21 and written into the requirements: the
 front page is Top stories (FR-004); the refresh is every 30 minutes
 (FR-014); the shared module is the `reMarkablePro-common` repository (C-5);
 the newspaper turns with the tablet (FR-020); the portrait section page is
@@ -505,7 +496,7 @@ test that verifies it.
 
 ## Appendix D: Amendments
 
-**Amendment 1** (2026-12-21, settled by the owner the same day). Reason:
+**Amendment 1** (2026-12-21). Reason:
 fetching every catalogue feed with the phase 2 code found the picture forms
 in 2.3 had changed or been misread; two limits left pictures undrawn.
 
@@ -521,7 +512,7 @@ in 2.3 had changed or been misread; two limits left pictures undrawn.
 - FR-023: covers every guessed size, the BBC's and NPR's.
 - NFR-PIC-001: 2 MiB to 4 MiB, so New Scientist's pictures are drawn.
 
-**Amendment 2** (2026-12-21, approved by the owner the same day). Reason: the owner asked to
+**Amendment 2** (2026-12-21). Reason: a request to
 choose the paper's sources from the menu, since the paper opens on a page
 drawn from the BBC alone.
 
@@ -535,7 +526,7 @@ drawn from the BBC alone.
 - 3.4: the settings file holds the sources turned off, written by the app.
 - OQ-7 raised: front-page feeds beyond the BBC's.
 
-### Amendment 3: more feeds (approved by the owner 2026-12-21)
+### Amendment 3: more feeds (approved 2026-12-21)
 
 Reason: with BBC and The Guardian off, Top stories had no feed and Sport
 and Technology none either (OQ-7). Thirty-five candidate feeds were
@@ -550,9 +541,9 @@ the catalogue's six publishers with My feeds take seven.
 - FR-028: acceptance restated for the wider catalogue.
 - OQ-7 closed.
 
-### Amendment 4: new publishers (asked for by the owner 2026-12-21)
+### Amendment 4: new publishers (2026-12-21)
 
-Reason: the owner asked for every new feed measured under amendment 3 to
+Reason: a request for every new feed measured under amendment 3 to
 join the paper. Five publishers were added: The i Paper, Metro, The Mirror
 and The Standard to UK; Wired to Technology. That makes eleven publishers,
 twelve sources with My feeds, more than the eight one list screen held.
@@ -567,12 +558,12 @@ twelve sources with My feeds, more than the eight one list screen held.
   The Standard's "News | UK" above its headline (measured 2026-12-21); no
   paragraph of the other sites measured that day was lost by it.
 
-### Amendment 5: an Environment section (chosen by the owner 2026-12-21)
+### Amendment 5: an Environment section (chosen 2026-12-21)
 
 Reason: the Science page led with a flood in Ecuador. Its BBC feed,
 "science_and_environment", measured that day as mostly disasters, weather
-and nature, with about eight science stories in its first thirty. The owner
-chose a section of its own for it over dropping it.
+and nature, with about eight science stories in its first thirty. Decision: a
+section of its own for it over dropping it.
 
 - The catalogue gains Environment, after Science: the BBC's science and
   environment feed (moved from Science), The Guardian's environment feed and
@@ -587,40 +578,40 @@ chose a section of its own for it over dropping it.
   at 375 px.
 - FR-007: the two tab rows push the landscape page down 92 px. The lead's
   picture gives up that height; the right-hand column holds three stories
-  of up to three headline lines rather than four, the owner's choice over
+  of up to three headline lines rather than four, chosen over
   four with two lines.
 
-### Amendment 6: each story's publisher (approved by the owner 2026-12-21)
+### Amendment 6: each story's publisher (approved 2026-12-21)
 
-Reason: the owner found the dashboard misleading, one source named on its
-headlines beside several in its credits; they asked for the same to be put
+Reason: the dashboard misled, one source named on its
+headlines beside several in its credits; the same was to be put
 right in the paper, whose page mixes publishers. A 52 px line per story
 would cost each story a headline or summary line, so the name sits on the
-rule above the story at the credits' 30 px; the owner chose that after
+rule above the story at the credits' 30 px; chosen after
 seeing it drawn.
 
 - FR-032 added.
 - NFR-LEGIBLE-001: publisher labels join the credits as text below 52 px.
 
-### Amendment 7: feeds take turns (asked for by the owner 2026-12-21)
+### Amendment 7: feeds take turns (2026-12-21)
 
 Reason: newest first across a whole section let the publisher posting most
 often fill the page; on the day measured, every Top stories slot went to
-The Independent while BBC News, The Guardian and NPR were on. The owner asked
+The Independent while BBC News, The Guardian and NPR were on. The request was
 for the page not to come from one source alone.
 
 - FR-005: the feeds take turns; its first acceptance example keeps its order.
 
-### Amendment 8: About and Licence (asked for by the owner 2026-12-21)
+### Amendment 8: About and Licence (2026-12-21)
 
-Reason: the owner asked for an About screen naming the app, its author and
+Reason: a request for an About screen naming the app, its author and
 the open source projects it is built on, plus a way to read its licence.
 
 - FR-017: the menu gains About and Licence.
 
 ### Amendment 9: the logo as the launcher icon
 
-Reason: the owner asked for each app's own logo as its icon in AppLoad.
+Reason: a request for each app's own logo as its icon in AppLoad.
 
 - C-1: AppLoad shall show the logo (`assets/app-icon.png`) as The
   Inkquirer's icon, in place of the small front page drawn in code.
@@ -628,9 +619,17 @@ Reason: the owner asked for each app's own logo as its icon in AppLoad.
 
 ### Amendment 10: Close names the app
 
-Reason: the owner asked for the menu to name the app it closes.
+Reason: a request for the menu to name the app it closes.
 
 - FR-017: "Close the newspaper" shall read "Close" with the app's name from
   its AppLoad manifest, "Close The Inkquirer"; it closes the app as before.
   Acceptance: the menu shows "Close The Inkquirer" and every label fits its
   button in both layouts.
+
+### Amendment 11: the subtitle on About
+
+Reason: the dashboard's About shows its subtitle under its name; the paper's
+showed none. Decision (2026-12-21): show it.
+
+- FR-017: About shows "An independent perspective" under "The Inkquirer",
+  the same words as the masthead, held once in the application layer.

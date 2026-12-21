@@ -11,7 +11,7 @@ import (
 
 // A story's photo belongs to its publisher, so the published pictures never
 // show one as it is: each is blurred past recognition and marked across its
-// middle (the owner's choice).
+// middle (a decision).
 const (
 	redactedLabel = "REDACTED"
 	// blurCells: the photo is shrunk until its longer side is this many

@@ -10,7 +10,7 @@ import (
 const ownName = "My feeds"
 
 // sampleSections stand in for the catalogue: two sections sharing a
-// publisher, one of a single publisher, then the owner's own feeds.
+// publisher, one of a single publisher, then the user's own feeds.
 var sampleSections = []news.Category{
 	{Name: "Top", Feeds: []news.Feed{{Name: "A top", URL: "https://a.example/top", Publisher: "Alpha"}}},
 	{Name: "World", Feeds: []news.Feed{
@@ -31,7 +31,7 @@ func names(sections []news.Category) []string {
 	return out
 }
 
-// FR-025: the sources in the order first named, the owner's section one
+// FR-025: the sources in the order first named, the user's section one
 // source whatever its feeds' publishers.
 func TestTheSourcesAreListedInTheOrderFirstNamed(t *testing.T) {
 	t.Parallel()
@@ -40,7 +40,7 @@ func TestTheSourcesAreListedInTheOrderFirstNamed(t *testing.T) {
 	}
 	ownFirst := append(sampleSections[len(sampleSections)-1:], sampleSections[:len(sampleSections)-1]...)
 	if got := SourceNames(ownFirst, ownName); !slices.Equal(got, sampleNames) {
-		t.Errorf("with the owner's section first: %v, want %v", got, sampleNames)
+		t.Errorf("with the user's section first: %v, want %v", got, sampleNames)
 	}
 }
 
@@ -86,10 +86,10 @@ func TestSectionsHoldOnlyTheSourcesOn(t *testing.T) {
 		t.Errorf("World holds %v", got[0].Feeds)
 	}
 	if len(got[2].Feeds) != 1 {
-		t.Error("the owner's feed went with its publisher")
+		t.Error("the user's feed went with its publisher")
 	}
 	if got := Chosen(sampleSections, ownName, []string{ownName}); !slices.Equal(names(got), []string{"Top", "World", "Space"}) {
-		t.Errorf("with the owner's feeds off: %v", names(got))
+		t.Errorf("with the user's feeds off: %v", names(got))
 	}
 	if got := Chosen(sampleSections, ownName, nil); len(got) != len(sampleSections) || len(got[1].Feeds) != 2 {
 		t.Errorf("with every source on: %v", got)

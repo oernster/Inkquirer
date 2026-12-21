@@ -25,7 +25,7 @@ var (
 	theSections = []news.Category{topStories, science}
 )
 
-// Winter, so the owner's zone (London) reads as UTC.
+// Winter, so the user's zone (London) reads as UTC.
 func london(t *testing.T) func(time.Time) time.Time {
 	t.Helper()
 	zone, err := time.LoadLocation("Europe/London")
@@ -193,7 +193,7 @@ func TestASectionPageIsWorded(t *testing.T) {
 }
 
 // FR-004 and FR-019: the paper opens on Top stories, after "My feeds" when
-// the owner lists any; a section out of range shows the front page; an empty
+// the user lists any; a section out of range shows the front page; an empty
 // section is not updated and has no credits.
 func TestThePaperOpensOnTopStories(t *testing.T) {
 	t.Parallel()

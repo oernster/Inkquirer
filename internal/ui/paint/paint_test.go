@@ -171,7 +171,7 @@ func TestTheMenuStoryAndFaultMatchTheirGoldens(t *testing.T) {
 }
 
 // FR-025, FR-027: the sources screen in both layouts, the catalogue's
-// publishers then the owner's feeds, one turned off and the refusal said.
+// publishers then the user's feeds, one turned off and the refusal said.
 func TestTheSourcesScreenMatchesItsGoldens(t *testing.T) {
 	// The catalogue's sources with My feeds: more than the large grid holds.
 	labels := []string{"BBC", "The Guardian", "The Independent", "The i Paper", "Metro", "The Mirror",
