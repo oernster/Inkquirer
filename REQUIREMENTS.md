@@ -421,11 +421,11 @@ the margins.
 | NFR-LEGIBLE-001 | No text on a section page smaller than the dashboard's 52 px reading size, credits, publisher labels (FR-032) and picture captions aside | The painter's size table and a test over it |
 | NFR-PIC-001 | No picture download over 4 MiB is read; it is treated as missing (FR-011). Raised from 2 MiB by amendment 1 | A test with an oversize body |
 | NFR-PIC-002 | No picture is decoded whose header states more than 4000 × 4000 pixels | A test with a forged header |
-| NFR-STORE-001 | The kept edition, pictures included, stays under 50 MiB on `/home` | A test summing the files after a full edition |
+| NFR-STORE-001 | Retired by amendment 12 | |
 | NFR-NET-001 | Each fetch, feed or picture, gives up after 20 s | A test against a server that never answers |
 | NFR-LOG-001 | The log is capped as the dashboard's is | The shared runtime's test |
 
-The limits in NFR-PIC-001, NFR-PIC-002 and NFR-STORE-001 are sized from
+The limits in NFR-PIC-001 and NFR-PIC-002 are sized from
 the measurements in 2.3; NFR-PIC-001 was raised to take New
 Scientist's largest picture seen, 2.3 MB (amendment 1). A whole edition
 measured 3.3 MB on 2026-12-21.
@@ -448,8 +448,7 @@ measured 3.3 MB on 2026-12-21.
   starts chosen. The newspaper writes only its own key, keeping the rest of
   the file, as the dashboard does when the user picks a feed (C-5).
 - The kept edition holds, per feed, its stories and the time fetched, plus
-  each picture used, as far as NFR-STORE-001 leaves room (amendment 12);
-  it is replaced whole by the next edition.
+  each picture used; it is replaced whole by the next edition.
 
 ## 4. Other requirements
 
@@ -533,7 +532,7 @@ Tests named "common" live in the `reMarkablePro-common` module.
 | NFR-LEGIBLE-001 | `TestNoReadingTextIsSmallerThanTheReadingSize` (`internal/ui/layout/layout_test.go`) |
 | NFR-PIC-001 | `TestAPictureThatCannotBeHadOrKept` (`internal/infrastructure/keep/keep_test.go`) |
 | NFR-PIC-002 | `TestAnAppsOwnLimitsHold` (common `infrastructure/picture/picture_test.go`) |
-| NFR-STORE-001 | `TestAFullEditionStaysWithinItsRoom` (`internal/infrastructure/keep/room_test.go`); `TestStoriesWithoutRoomLeaveTheLastEdition` (`internal/infrastructure/keep/room_test.go`) |
+| NFR-STORE-001 | Retired. |
 | NFR-NET-001 | `TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds` (`internal/application/application_test.go`); `TestAPictureFallsBackToTheNamedSize` (`internal/application/application_test.go`) |
 | NFR-LOG-001 | `TestLogRotatesAnOversizedFile` (common `infrastructure/runtime/runtime_test.go`) |
 
@@ -677,13 +676,10 @@ showed none. Decision (2026-12-21): show it.
 - FR-017: About shows "An independent perspective" under "The Inkquirer",
   the same words as the masthead, held once in the application layer.
 
-### Amendment 12: what gives way at the storage limit
+### Amendment 12: no storage limit
 
-Reason: a test of NFR-STORE-001 found nothing held the kept edition to its
-50 MiB: thirteen pictures of the largest size allowed took 54,527,646 bytes.
-The limit was stated without saying what gives way when it is reached.
+Reason: the 50 MiB limit on the kept edition answered no need. The tablet has
+the space; each edition removes the pictures it no longer offers, so the
+folder does not grow from one to the next. A whole edition measured 5.5 MB.
 
-- NFR-STORE-001: a picture that would take the kept edition to 50 MiB shall
-  be drawn but not kept, the reason logged.
-- FR-016: with the network off, such a picture's story is drawn as FR-011
-  says.
+- NFR-STORE-001: retired. NFR-PIC-001 still bounds each picture.

@@ -17,11 +17,11 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"sync"
 	"time"
 
 	"remarkablepro-common/application/logging"
 	"remarkablepro-common/domain/news"
+	"remarkablepro-common/infrastructure/atomic"
 	"remarkablepro-common/infrastructure/picture"
 
 	"inkquirer/internal/domain"
@@ -46,16 +46,11 @@ var ErrFormat = errors.New("edition file in another format")
 // Limits are the newspaper's picture limits.
 func Limits() picture.Limits { return picture.Limits{Bytes: MaxPictureBytes, Side: MaxPictureSide} }
 
-// Store implements the application's EditionStore in a folder of its own. Its
-// lock covers each write with the measuring before it, since pictures are kept
-// while an edition is saved.
-type Store struct {
-	dir string
-	mu  *sync.Mutex
-}
+// Store implements the application's EditionStore in a folder of its own.
+type Store struct{ dir string }
 
 // New builds the store over dir, which is made at the first save.
-func New(dir string) Store { return Store{dir: dir, mu: &sync.Mutex{}} }
+func New(dir string) Store { return Store{dir: dir} }
 
 type offerFile struct {
 	URL     string `json:"url"`
@@ -110,8 +105,7 @@ func (s Store) Load() (domain.Edition, error) {
 	return ed, nil
 }
 
-// Save keeps ed whole, then removes each kept picture ed no longer offers or
-// leaves no room for.
+// Save keeps ed whole, then removes each kept picture ed no longer offers.
 func (s Store) Save(ed domain.Edition) error {
 	f := editionFileShape{Format: Format, Feeds: []feedFile{}}
 	offered := map[string]bool{}
@@ -129,7 +123,29 @@ func (s Store) Save(ed domain.Edition) error {
 	if err != nil {
 		return err
 	}
-	return s.keepEdition(out, offered)
+	if err := atomic.Write(filepath.Join(s.dir, editionFile), out); err != nil {
+		return err
+	}
+	return s.prune(offered)
+}
+
+// prune removes each kept picture whose name is not offered. No pictures yet
+// is nothing to remove.
+func (s Store) prune(offered map[string]bool) error {
+	entries, err := os.ReadDir(filepath.Join(s.dir, picturesDir))
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	var failed []error
+	for _, e := range entries {
+		if !offered[e.Name()] {
+			failed = append(failed, os.Remove(filepath.Join(s.dir, picturesDir, e.Name())))
+		}
+	}
+	return errors.Join(failed...)
 }
 
 func fileOf(st domain.Story) storyFile {
@@ -170,7 +186,7 @@ type Fetcher interface {
 // read from the tablet, any other fetched, read and kept. A picture that
 // cannot be kept is still drawn; the failure is logged.
 type Pictures struct {
-	store  Store
+	dir    string
 	fetch  Fetcher
 	limits picture.Limits
 	log    logging.Logger
@@ -178,12 +194,12 @@ type Pictures struct {
 
 // Pictures builds the picture source over this store's folder.
 func (s Store) Pictures(fetch Fetcher, log logging.Logger) Pictures {
-	return Pictures{store: s, fetch: fetch, limits: Limits(), log: log}
+	return Pictures{dir: filepath.Join(s.dir, picturesDir), fetch: fetch, limits: Limits(), log: log}
 }
 
 // Picture is the picture at link, kept or fetched.
 func (p Pictures) Picture(ctx context.Context, link string) (image.Image, error) {
-	path := filepath.Join(p.store.dir, picturesDir, pictureName(link))
+	path := filepath.Join(p.dir, pictureName(link))
 	if body, err := p.read(path); err == nil {
 		if img, err := p.limits.Decode(body); err == nil {
 			return img, nil
@@ -197,7 +213,7 @@ func (p Pictures) Picture(ctx context.Context, link string) (image.Image, error)
 	if err != nil {
 		return nil, err
 	}
-	if err := p.store.keepPicture(path, body); err != nil {
+	if err := atomic.Write(path, body); err != nil {
 		p.log.Printf("keeping picture %s: %v", link, err)
 	}
 	return img, nil

@@ -141,10 +141,7 @@ again a kept picture that no longer decodes; removes on saving each kept
 picture the edition no longer offers; refuses a picture over the paper's
 4 MiB (NFR-PIC-001) while keeping one the size of New Scientist's largest
 measured, 2,315,724 bytes; still draws a picture that cannot be kept, logging the
-failure. An edition offering more pictures of the largest size than fit stays
-under 50 MiB, every picture still drawn, as does a longer edition saved
-over it; stories too long to fit leave the last edition in place
-(NFR-STORE-001).
+failure.
 
 Each of those rules was taken out in turn (a repeated link kept, the first
 story always leading, the widest picture always chosen, no fallback from a

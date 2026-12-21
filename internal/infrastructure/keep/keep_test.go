@@ -151,9 +151,6 @@ func TestPicturesAreKeptWhileTheEditionOffersThem(t *testing.T) {
 	if len(left) != 1 || left[0].Name() != pictureName("https://example.com/240.jpg") {
 		t.Fatalf("kept after the save: %v", left)
 	}
-	if size, err := s.Size(); err != nil || size <= int64(len(body)) {
-		t.Fatalf("size %d, %v", size, err)
-	}
 	if len(lines) != 0 {
 		t.Fatalf("log %q", lines)
 	}
@@ -195,8 +192,5 @@ func TestAPictureThatCannotBeHadOrKept(t *testing.T) {
 	}
 	if len(lines) != 1 || !strings.Contains(lines[0], "keeping picture") {
 		t.Fatalf("log %q", lines)
-	}
-	if _, err := New(beneath).Size(); err != nil {
-		t.Errorf("the size of a store that is a file: %v", err)
 	}
 }
