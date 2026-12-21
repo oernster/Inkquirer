@@ -1,0 +1,304 @@
+# reMarkablePro-newspaper: Requirements
+
+Status: DRAFT, not baselined. The open questions in Appendix B block
+baselining; no code is written until they are settled.
+
+## 1. Introduction
+
+### 1.1 Purpose
+
+A newspaper for the reMarkable Paper Pro: stories from several RSS feeds laid
+out as a printed front page, a page per section, with pictures in colour and
+the full text of any story a tap away. The dashboard (reMarkablePro-dashboard)
+shows a few headlines among the weather; this reads like a paper.
+
+### 1.2 Intended audience
+
+The owner of the tablet (the only user) and whoever builds and maintains the
+application.
+
+### 1.3 Scope
+
+In scope: section pages built from the news feeds in section 3.3, pictures
+those feeds name, the full text of a story, shown by an application launched
+from the tablet's own interface.
+
+Out of scope (decided, not deferred):
+
+- Weather, air quality, warnings and the battery: the dashboard's job.
+- Searching for stories or feeds by typing; any online feed directory.
+- Feeds beyond the dashboard's catalogue plus the owner's own list (FR-019).
+- Portrait layout (the owner chose landscape on 2026-12-21).
+- Keeping past editions: only the latest edition is kept.
+- Comments, sharing, bookmarks or anything sent back to a publisher.
+- Any change to the reMarkable root partition made by this application.
+- Writing, syncing or reading the owner's notebooks.
+
+### 1.4 Definitions
+
+| Term | Meaning |
+|---|---|
+| Tablet | The reMarkable Paper Pro this runs on |
+| AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
+| Section | One of the dashboard catalogue's categories (Top stories, UK, World, Technology, Science, Sport, Business), plus "My feeds" when the owner lists any |
+| Section page | The page showing one section's stories |
+| Lead story | The first story on a section page, drawn largest with its picture |
+| Edition | One fetch of every section's feeds and their pictures, kept until the next |
+| Picture | An image a feed names for a story, by a media element or an image in its description |
+| Story page | The full text of one story, page by page, as the dashboard shows it |
+
+### 1.5 References
+
+- ISO/IEC/IEEE 29148:2018 (requirement quality characteristics)
+- reMarkablePro-dashboard: REQUIREMENTS.md (FR-034 to FR-042) and its feed
+  catalogue, whose measurements this document reuses
+- The RSS 2.0 specification and the Media RSS extension (`media:content`,
+  `media:thumbnail`)
+- The layout the owner sent on 2026-12-21: a newspaper front page on an
+  e-reader, with a masthead, a row of section tabs, a lead story with a large
+  photograph and further stories in columns beside it
+
+## 2. Overall description
+
+### 2.1 Product perspective
+
+A second AppLoad application beside the dashboard, launched on its own. It
+shares code with the dashboard through one shared Go module (C-5) rather
+than copying it.
+
+### 2.2 User classes
+
+One: the owner, who reads the paper and edits the settings file over SSH.
+
+### 2.3 Operating environment
+
+The same tablet and host as the dashboard, measured there on 2026-12-21:
+aarch64, xovi with AppLoad 0.6.0, a qtfb surface asked for at 2160 × 1620
+landscape in RGB565, taps in surface pixels, Wi-Fi, SSH by key.
+
+Measured on 2026-12-21 for this document, with the user agent the app sends
+(`Go-http-client/1.1`):
+
+| Feed | Pictures | Form | Sizes offered |
+|---|---|---|---|
+| BBC (all six catalogue feeds) | every item | `media:thumbnail` | 240 px wide only |
+| The Guardian (all six) | every item | `media:content` | 140, 460 and 700 px wide |
+| The Independent UK | every item | `media:content` | one size, about 120 KB |
+| New Scientist | every item | `media:thumbnail` | 1800 px wide, about 1.2 MB |
+| NASA | every item | an image inside the description's HTML | about 1130 px wide, about 490 KB |
+| NPR World, NPR Business | none | | |
+
+Every picture fetched was JPEG. The Guardian refused PowerShell's default user
+agent with HTTP 403 and served Go's; the reason is not known. A BBC picture
+also came back at 800 px when the width in its address was changed; the BBC
+does not document that address form.
+
+### 2.4 Constraints
+
+- C-1: The application runs under AppLoad 0.6.0 on xovi, as the dashboard
+  does.
+- C-2: All application files live under `/home`.
+- C-3: No API keys; every source is free and keyless.
+- C-4: No user-specific data in source code, documentation or tests.
+- C-5: Code the dashboard already has (the feed reader, the article reader,
+  the qtfb screen, the text drawing, the corner menu, the story page) is
+  shared through one Go module in a third folder, never copied (house DRY
+  rule). The dashboard moves to it in the same piece of work.
+- C-6: Clean architecture as in the dashboard: ui → application → domain ←
+  infrastructure, held by structural tests; domain and application at 100%
+  coverage.
+
+### 2.5 Assumptions and dependencies
+
+| ID | Assumption | Owner | Confirm by |
+|---|---|---|---|
+| A-1 | The feeds keep naming pictures in the forms measured in 2.3 | Owner | Checked by hand before each release |
+| A-2 | Publishers accept a personal reader fetching their feeds, pages and pictures every refresh, as the dashboard already does | Owner | Before release |
+
+## 3. Requirements
+
+Priorities use MoSCoW: Must, Should, Could, Won't. Every requirement below is
+a proposal until the owner settles Appendix B.
+
+### 3.1 Functional requirements
+
+**FR-001 Masthead** (Must)
+The newspaper shall show a masthead across the top of every section page
+holding the paper's name (OQ-1), today's date and the time the edition was
+fetched.
+Acceptance: an edition fetched at 07:15 on Monday 21 December 2026 shows
+"Monday 21 December 2026" and "Updated 07:15" in the masthead.
+
+**FR-002 Section tabs** (Must)
+The newspaper shall show one tab per section beneath the masthead, the
+section on screen marked.
+Acceptance: with no feeds of the owner's, seven tabs read Top stories, UK,
+World, Technology, Science, Sport and Business; Top stories is marked at
+start.
+
+**FR-003 Changing section** (Must)
+When the owner taps a section tab, the newspaper shall show that section's
+page.
+Acceptance: a tap on Science shows the Science page with its tab marked.
+
+**FR-004 Front page** (Must)
+When the newspaper starts, it shall show the Top stories section page (OQ-2).
+Acceptance: starting the app shows the Top stories page.
+
+**FR-005 Section stories** (Must)
+The newspaper shall fill a section page from every feed of that section,
+newest first, a story whose link has already appeared on the page counted
+once.
+Acceptance: given Science feeds holding stories published at 09:00, 08:00
+and 07:00 across two feeds, the page lists them in that order; the same link
+in both feeds appears once.
+
+**FR-006 Lead story** (Must)
+The newspaper shall draw the first story with a picture as the lead story:
+its picture large, its headline largest on the page and its summary beneath.
+Acceptance: on a page whose newest story has no picture and whose second has
+one, the second is the lead and the first follows in the columns.
+
+**FR-007 Further stories** (Must)
+The newspaper shall draw the stories after the lead in columns beside and
+beneath it, each with its headline and as much of its summary as fits, up to
+the number one landscape page holds (OQ-3).
+Acceptance: a section with 30 stories shows the lead plus the number set by
+OQ-3, none cut through the middle of a line.
+
+**FR-008 Pictures in the columns** (Should)
+Where a further story has a picture and its column has room, the newspaper
+shall draw the picture small beside or above its headline.
+Acceptance: inspection of the golden image of a section page whose stories
+all have pictures.
+
+**FR-009 Picture choice** (Must)
+When a feed offers a story's picture in several sizes, the newspaper shall
+fetch the smallest at least as wide as the space it fills, else the largest.
+Acceptance: a Guardian story offering 140, 460 and 700 px drawn 600 px wide
+fetches the 700 px picture; drawn 300 px wide, the 460 px one.
+
+**FR-010 Picture in the description** (Should)
+Where a story names no media picture but its description holds an image, the
+newspaper shall use that image.
+Acceptance: a NASA item whose description holds one image is drawn with it.
+
+**FR-011 No picture** (Must)
+If a story has no picture (none named, none fetched, none decoded), then the
+newspaper shall draw the story without one, its text taking the space.
+Acceptance: an NPR story is drawn as text only; a picture answering HTTP 404
+leaves its story drawn as text only and the failure logged.
+
+**FR-012 Tap to read** (Must)
+When the owner taps a story's headline, summary or picture, the newspaper
+shall show its story page as the dashboard does (dashboard FR-034 to FR-038:
+the full text a page at a time, Next, Previous, the summary with a reason
+when the text cannot be read).
+Acceptance: a tap on the lead story's picture opens its story page.
+
+**FR-013 Back to the paper** (Must)
+When the owner taps "Back to the paper" on a story page, the newspaper shall
+show the section page the story was opened from, unchanged.
+Acceptance: from a Sport story, Back shows the Sport page with Sport marked.
+
+**FR-014 Refresh** (Must)
+The newspaper shall fetch a new edition at start and then every refresh
+interval (OQ-4), drawing it once every section is fetched.
+Acceptance: with a 15 minute interval, a run of an hour fetches four
+editions after the first.
+
+**FR-015 Failed feed** (Must)
+If a feed cannot be fetched, then the newspaper shall keep that feed's
+stories from the previous edition and log the failure.
+Acceptance: with one Science feed answering HTTP 500, the Science page still
+shows that feed's previous stories.
+
+**FR-016 Cached edition** (Must)
+When the newspaper starts, it shall draw the last edition kept on the tablet,
+pictures included, before the first fetch completes.
+Acceptance: started with the network off, the newspaper shows the previous
+edition with its "Updated" time in red.
+
+**FR-017 Corner menu** (Must)
+The newspaper shall offer the dashboard's corner menu: Turn the screen,
+Close the newspaper, Back.
+Acceptance: Close the newspaper ends the app and returns to the tablet's
+interface; Turn the screen turns it half a turn and keeps it after restart.
+
+**FR-018 Credits** (Must)
+Each section page shall name the publishers whose stories it shows.
+Acceptance: a Science page drawn from BBC and New Scientist stories ends its
+credits with "BBC, New Scientist".
+
+**FR-019 Own feeds** (Should)
+Where the settings file lists feeds of the owner's (as the dashboard's
+`feeds` key), the newspaper shall add a "My feeds" section, first among the
+tabs.
+Acceptance: a settings file listing two feeds shows eight tabs, My feeds
+first.
+
+### 3.2 Non-functional requirements
+
+| ID | Requirement | Measured by |
+|---|---|---|
+| NFR-LEGIBLE-001 | No text on a section page smaller than the dashboard's 52 px reading size, credits and picture captions aside | The painter's size table and a test over it |
+| NFR-PIC-001 | No picture download over 2 MiB is read; it is treated as missing (FR-011) | A test with an oversize body |
+| NFR-PIC-002 | No picture is decoded whose header states more than 4000 × 4000 pixels | A test with a forged header |
+| NFR-STORE-001 | The kept edition, pictures included, stays under 50 MiB on `/home` | A test summing the files after a full edition |
+| NFR-NET-001 | Each fetch, feed or picture, gives up after 20 s | A test against a server that never answers |
+| NFR-LOG-001 | The log is capped as the dashboard's is | The shared runtime's test |
+
+The limits in NFR-PIC-001, NFR-PIC-002 and NFR-STORE-001 are proposals sized
+from the measurements in 2.3 (the largest picture seen was about 1.2 MB);
+the owner may change them.
+
+### 3.3 External interfaces
+
+- The dashboard's feed catalogue: 18 RSS feeds in seven categories, each
+  measured on 2026-12-21 to give headlines with links and readable article
+  text.
+- The publishers' article pages, read as the dashboard reads them.
+- The publishers' picture servers, JPEG as measured.
+- AppLoad's qtfb protocol, as the dashboard uses it.
+
+### 3.4 Data requirements
+
+- The settings file holds the refresh interval, the rotation and the owner's
+  own feeds; no location.
+- The kept edition holds, per feed, its stories and the time fetched, plus
+  each picture used; it is replaced whole by the next edition.
+
+## 4. Other requirements
+
+### 4.1 Legal
+
+Stories, pictures and article text belong to their publishers. The app shows
+them on one person's tablet for that person's reading, names each publisher
+(FR-018) and keeps only the latest edition. The repository holds no copied
+story, picture or article: tests use sample text and generated pictures.
+
+### 4.2 Localisation
+
+English only; dates in the tablet's configured time zone, 24-hour times.
+
+### 4.3 Risk
+
+A personal reader; FMEA is disproportionate. The main risk is a publisher
+changing its feed or picture form (A-1), which shows as text-only stories
+rather than a failure.
+
+## Appendix B: Open questions
+
+| ID | Question | Proposal | Owner |
+|---|---|---|---|
+| OQ-1 | What is the paper called on its masthead? | A name of your choosing; none is assumed | Owner |
+| OQ-2 | Is the front page simply the Top stories section? The alternative is a mix: the lead from Top stories plus the newest story of each other section. | Top stories, as FR-004 states | Owner |
+| OQ-3 | How many stories per section page beside the lead? | Six, drawn after a layout mock-up you approve | Owner |
+| OQ-4 | The refresh interval: every 15 minutes as the dashboard? Pictures cost more data, which argues for longer. | 30 minutes | Owner |
+| OQ-5 | Where does the shared module live? How do the two apps reach it: a third folder and repository (for example `reMarkablePro-common`) built locally through a Go workspace, else published and fetched by path? A module path naming the GitHub account conflicts with the house rule against account names in code. | A third folder and repository, reached through `go.work` locally and a `replace` directive in each app | Owner |
+| OQ-6 | Should the BBC's 240 px pictures be asked for larger through the undocumented address form measured in 2.3? The alternative is drawing them at the size the feed names. | Drawn as named; the BBC pictures then suit the columns more than the lead | Owner |
+
+## Appendix C: Traceability
+
+Filled in once the requirements are baselined: each requirement against the
+test that verifies it.
