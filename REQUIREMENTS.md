@@ -1,7 +1,8 @@
 # Inkquirer: Requirements
 
-Status: baselined 2026-12-21, version 1. Every open question is settled;
-a change from here on arrives as a numbered amendment with its reason.
+Status: baselined 2026-12-21, version 1, with amendment 1 (2026-12-21;
+Appendix D). Every open question is settled; a change from here on arrives
+as a numbered amendment with its reason.
 
 ## 1. Introduction
 
@@ -90,12 +91,12 @@ Measured on 2026-12-21 for this document, with the user agent the app sends
 
 | Feed | Pictures | Form | Sizes offered |
 |---|---|---|---|
-| BBC (all six catalogue feeds) | every item | `media:thumbnail` | 240 px wide only |
+| BBC (all six catalogue feeds) | every item | `media:thumbnail` | 240 px wide only, in two address forms (amendment 1) |
 | The Guardian (all six) | every item | `media:content` | 140, 460 and 700 px wide |
 | The Independent UK | every item | `media:content` | one size, about 120 KB |
-| New Scientist | every item | `media:thumbnail` | 1800 px wide, about 1.2 MB |
-| NASA | every item | an image inside the description's HTML | about 1130 px wide, about 490 KB |
-| NPR World, NPR Business | none | | |
+| New Scientist | every item | `media:thumbnail` | one size, 1800 to 2560 px wide, up to 2.3 MB (amendment 1) |
+| NASA | every item | the first image in the item's full HTML (`content:encoded`; amendment 1) | up to fifteen sizes in its `srcset`, 28 to 5472 px wide |
+| NPR World, NPR Business | about six items in ten (amendment 1) | an image in the item's full HTML, beside a tracking pixel | one size, 2570 to 8152 px wide, WebP |
 
 Every picture fetched was JPEG. The Guardian refused PowerShell's default user
 agent with HTTP 403 and served Go's; the reason is not known.
@@ -107,7 +108,19 @@ stories: widths 800, 1024 and 1536 all answered with a JPEG, the file
 growing with the width asked (86 to 186 KB at 1536); the first story's
 picture decoded at 240 × 135 and at 1536 × 864. At the landscape lead's
 width of 1240 px the 240 px picture is visibly blurred and the 1536 px one
-sharp (compared side by side with the owner, 2026-12-21).
+sharp (compared side by side with the owner, 2026-12-21). Some BBC items
+name their picture in a second form, `.../images/ic/240x135/...`; it was
+measured to answer at 800 × 450, 1024 × 576 and 1536 × 864.
+
+Measured again for amendment 1, on 2026-12-21. NPR's items put a picture,
+when they have one, in their full HTML; every item's HTML also holds a
+tracking pixel, an image with an address and nothing else. NPR's picture
+addresses name the original's size (`.../resize/2570x1713!/...`, 13 seen,
+2570 to 8152 px wide); its server answered at 240, 800, 1024, 1536 and
+2048 px when the segment named that width alone (17 to 122 KB); it
+enlarged a picture asked for wider than its original. New Scientist's
+pictures come at one size whatever width is asked for; the largest seen was
+2,315,724 bytes at 2520 × 1678.
 
 ### 2.4 Constraints
 
@@ -204,23 +217,38 @@ fetches the 700 px picture; drawn 300 px wide, the 460 px one.
 
 **FR-022 Larger BBC pictures** (Must; settled by the owner 2026-12-21,
 formerly OQ-6)
-When a story's picture is a BBC picture whose address names a width, the
-newspaper shall ask for it at the smallest width at least as wide as the
-space it fills, among 240, 800, 1024 and 1536, else at 1536.
+When a story's picture is a BBC picture whose address names a width, in
+either of its two forms (2.3), the newspaper shall ask for it at the
+smallest width at least as wide as the space it fills, among 240, 800, 1024
+and 1536, else at 1536.
 Acceptance: a BBC picture named at 240 px and drawn 1240 px wide as the lead
 is fetched at 1536 px; drawn 200 px wide in a column, at 240 px.
 
-**FR-023 Larger BBC picture refused** (Must; the failure path of FR-022)
-If the larger BBC picture cannot be fetched or decoded, then the newspaper
-shall fetch the picture at the width the feed named, else draw the story as
-FR-011 says.
+**FR-024 Smaller NPR pictures** (Must; added by amendment 1)
+When a story's picture is an NPR picture whose address names its size, the
+newspaper shall also offer it at each of 240, 800, 1024, 1536 and 2048 px
+narrower than the size named, then choose among them as FR-009 says.
+Acceptance: an NPR picture named at 4402 px and drawn 1540 px wide as the
+lead is fetched at 2048 px; drawn 200 px wide in a column, at 240 px; a
+picture named at 1200 px is never asked for at 1536 or 2048.
+
+**FR-023 Guessed size refused** (Must; the failure path of FR-022, also of
+FR-024 by amendment 1)
+If a picture asked for at a size the feed did not name cannot be fetched or
+decoded, then the newspaper shall fetch the picture at the size the feed
+named, else draw the story as FR-011 says.
 Acceptance: with the 1536 px address answering HTTP 404, the lead is drawn
 with the 240 px picture and the failure is logged.
 
-**FR-010 Picture in the description** (Should)
-Where a story names no media picture but its description holds an image, the
-newspaper shall use that image.
-Acceptance: a NASA item whose description holds one image is drawn with it.
+**FR-010 Picture in the item's HTML** (Should; amended by amendment 1,
+formerly "Picture in the description")
+Where a story names no media picture but its full HTML or its description
+holds a picture, the newspaper shall use the first picture, looking in the
+full HTML first; an image with no alt text, no width and no list of sizes
+is not a picture.
+Acceptance: a NASA item whose full HTML holds images is drawn with the
+first; an NPR item whose only image is its tracking pixel is drawn as text
+only and the pixel is never fetched.
 
 **FR-011 No picture** (Must)
 If a story has no picture (none named, none fetched, none decoded), then the
@@ -303,15 +331,16 @@ the margins.
 | ID | Requirement | Measured by |
 |---|---|---|
 | NFR-LEGIBLE-001 | No text on a section page smaller than the dashboard's 52 px reading size, credits and picture captions aside | The painter's size table and a test over it |
-| NFR-PIC-001 | No picture download over 2 MiB is read; it is treated as missing (FR-011) | A test with an oversize body |
+| NFR-PIC-001 | No picture download over 4 MiB is read; it is treated as missing (FR-011). Raised from 2 MiB by amendment 1 | A test with an oversize body |
 | NFR-PIC-002 | No picture is decoded whose header states more than 4000 × 4000 pixels | A test with a forged header |
 | NFR-STORE-001 | The kept edition, pictures included, stays under 50 MiB on `/home` | A test summing the files after a full edition |
 | NFR-NET-001 | Each fetch, feed or picture, gives up after 20 s | A test against a server that never answers |
 | NFR-LOG-001 | The log is capped as the dashboard's is | The shared runtime's test |
 
-The limits in NFR-PIC-001, NFR-PIC-002 and NFR-STORE-001 are proposals sized
-from the measurements in 2.3 (the largest picture seen was about 1.2 MB);
-the owner may change them.
+The limits in NFR-PIC-001, NFR-PIC-002 and NFR-STORE-001 are sized from
+the measurements in 2.3; NFR-PIC-001 was raised by the owner to take New
+Scientist's largest picture seen, 2.3 MB (amendment 1). A whole edition
+measured 3.3 MB on 2026-12-21.
 
 ### 3.3 External interfaces
 
@@ -359,7 +388,8 @@ LAYOUT-MOCKUP.svg; a page holds six further stories in landscape and four in
 portrait, as those two mock-ups draw them (FR-007, formerly OQ-3); the paper
 is called "The Inkquirer" (FR-001, formerly OQ-1); BBC pictures are asked
 for at the width they fill, falling back to the width the feed names
-(FR-022, FR-023, formerly OQ-6).
+(FR-022, FR-023, formerly OQ-6); New Scientist's pictures are taken up
+to 4 MiB and NPR's are asked for at the size they fill (amendment 1).
 
 No question is open.
 
@@ -367,3 +397,21 @@ No question is open.
 
 Filled in once the requirements are baselined: each requirement against the
 test that verifies it.
+
+## Appendix D: Amendments
+
+**Amendment 1** (2026-12-21, settled by the owner the same day). Reason:
+fetching every catalogue feed with the phase 2 code found the picture forms
+in 2.3 had changed or been misread; two limits left pictures undrawn.
+
+- 2.3: the BBC's second address form, New Scientist's sizes, NASA's
+  pictures in the full HTML and NPR's pictures with their tracking pixel,
+  each as measured.
+- FR-010: the full HTML is looked in before the description; a tracking
+  pixel is not a picture.
+- FR-022: both BBC address forms.
+- FR-024 added: NPR's pictures asked for at the size they fill, never wider
+  than the original, since its originals reach 8152 px and its server
+  enlarges.
+- FR-023: covers every guessed size, the BBC's and NPR's.
+- NFR-PIC-001: 2 MiB to 4 MiB, so New Scientist's pictures are drawn.

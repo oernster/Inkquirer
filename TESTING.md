@@ -51,7 +51,9 @@ the smallest picture that fills the space, else the widest, for the
 Guardian's sizes and the BBC's (FR-009, FR-022); a BBC picture offered at
 its other widths in both address forms, a malformed or unmeasured one left
 alone (FR-022); the catalogue's publisher replacing a feed's own title
-(FR-018); a failed guessed size
+(FR-018); an NPR picture offered at each measured width below its
+original and never above, the lead at 1540 px taking 2048 and a column 240,
+an address not of NPR's exact form left alone (FR-024); a failed guessed size
 falling back to the size the feed named, a failed named size to nothing
 (FR-023); a failed feed keeping its last stories, a feed no section holds
 dropped, the update time and its staleness following the section's latest
@@ -82,7 +84,8 @@ back; starts empty without a fault when nothing is kept; refuses another
 format; fetches a picture once, then reads it from the folder; fetches
 again a kept picture that no longer decodes; removes on saving each kept
 picture the edition no longer offers; refuses a picture over the paper's
-2 MiB (NFR-PIC-001); still draws a picture that cannot be kept, logging the
+4 MiB (NFR-PIC-001) while keeping one the size of New Scientist's largest
+measured, 2,315,724 bytes; still draws a picture that cannot be kept, logging the
 failure.
 
 Each of those rules was taken out in turn (a repeated link kept, the first
@@ -95,7 +98,9 @@ ignored, a feed or a picture fetched with no time limit, the description
 never looked in, a video taken for a picture, any image taken for a picture,
 `srcset` ignored, old pictures never removed, a kept picture never read, a
 kept picture never written, the standard limits used in place of the
-paper's) and the test that covers it was seen to fail. `tests/structural` was seen to fail with a domain file taking
+paper's; after amendment 1 NPR's sizes never added, NPR asked for wider than
+the original, the original's width not read from the address, the exact
+mark not required, the byte limit back at 2 MiB) and the test that covers it was seen to fail. `tests/structural` was seen to fail with a domain file taking
 `time.Now` as a value.
 
 ## What the tests never do

@@ -7,7 +7,7 @@ pages and the tablet come in the phases listed in section 5; what is still
 open is in section 6.
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md) (baselined,
-version 1) and the approved page layouts in
+version 1, with amendment 1) and the approved page layouts in
 [LAYOUT-MOCKUP.svg](LAYOUT-MOCKUP.svg) (landscape) and
 [PORTRAIT-MOCKUP.svg](PORTRAIT-MOCKUP.svg) (portrait).
 
@@ -29,7 +29,8 @@ version 1) and the approved page layouts in
 ```
 internal/domain             the rules: Story and its picture Offers, Choose and
                             Fallback (which size to fetch), Widen (the BBC's
-                            larger sizes), Credited (the publisher's name),
+                            larger and NPR's smaller sizes), Credited (the
+                            publisher's name),
                             Merge (a section), Arrange (the lead and the
                             stories after it), Credits, Edition (each feed's
                             last stories) and Next, Section, Updated, Stale
@@ -66,6 +67,11 @@ Read in this order, as the catalogue's feeds were measured to give them on
    others too, guessed (FR-022), in both of the BBC's address forms
    (`.../standard/240/...` and `.../images/ic/240x135/...`, its height kept
    in proportion); each was measured to answer at every one of those widths.
+   An NPR picture, named at its original's size
+   (`.../resize/4402x2934!/...`, measured 2570 to 8152 px wide), is offered
+   at each of 240, 800, 1024, 1536 and 2048 px narrower than the original,
+   never wider, since NPR's server enlarges (FR-024); the named offer takes
+   the original's width from its address.
 
 ### 2.2 The kept edition
 
@@ -79,9 +85,9 @@ the network, so an edition drawn once is drawn again with the network off
 (FR-016); one kept file that no longer decodes is fetched again.
 
 Measured on 2026-12-21 over the whole catalogue with each section's lead at
-1540 px and six stories after it at 200 px: 46 pictures drawn, 3.3 MB kept
-(NFR-STORE-001 allows 50 MiB); drawn again, none fetched but the two the
-limits refuse (section 6).
+1540 px and six stories after it at 200 px, after amendment 1: every
+picture offered was drawn (48), 5.5 MB kept (NFR-STORE-001 allows 50 MiB);
+drawn again, none was fetched.
 
 ## 3. What comes from the shared module
 
@@ -105,7 +111,8 @@ limits refuse (section 6).
 | Decision | Chosen | Rejected | Why |
 |---|---|---|---|
 | Picture sizes | every size on offer, each marked named by the feed or guessed (the BBC's larger widths) | one address per story | the choice (FR-009, FR-022) and the fallback (FR-023) are rules, so they live in the domain where they are tested without a network |
-| The BBC's sizes | a rule in the domain over the two measured address forms | the infrastructure rewriting addresses as it reads them | FR-022 is a rule with an example, so it is held at 100% like the others |
+| The BBC's and NPR's sizes | a rule in the domain over each measured address form | the infrastructure rewriting addresses as it reads them | FR-022 and FR-024 are rules with examples, so they are held at 100% like the others |
+| Picture limits | 4 MiB and 4000 px a side, the paper's own (NFR-PIC-001, NFR-PIC-002) | the shared standard limits | the owner raised the byte limit to take New Scientist's pictures, which come at one size only (amendment 1) |
 | A publisher's name | named in the shared catalogue ("BBC", "The Guardian"); a feed the owner adds is credited by its own title | the feed's own title for every feed | the titles are "BBC News", "UK news \| The Guardian", "NPR Topics: World"; FR-018 credits "BBC" |
 | Telling feeds apart | `Feed.Same`, by name and address | comparing whole feeds | the dashboard saves a choice by name and address; with the publisher added, a whole comparison would no longer find it |
 | A kept picture | the bytes as sent, read again through the same limits | the decoded picture encoded again | no quality lost; a file grown or damaged on disk is refused like a bad download |
@@ -124,16 +131,6 @@ limits refuse (section 6).
 
 ## 6. Open
 
-- New Scientist serves each picture at one size only, measured up to
-  2,315,724 bytes at 2520 × 1678 (asking for a width changes nothing), over
-  NFR-PIC-001's proposed 2 MiB; such a story is drawn without its picture.
-- NPR's pictures are full size (measured 2570 to 4402 px wide); one over
-  NFR-PIC-002's 4000 px is refused. NPR's picture server was measured to
-  answer at a width asked for (800 and 1536 px), which would be a guessed
-  size like the BBC's.
-- REQUIREMENTS 2.3 records NPR as giving no pictures and NASA's as being in
-  the description; both were measured otherwise (2.1 above) and wait for an
-  amendment with the two decisions above.
 - A picture refused or not fetched is tried again each time its page is
   drawn; phase 3 draws first and fetches after, so a page never waits on it.
 

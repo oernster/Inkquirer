@@ -176,6 +176,14 @@ func TestAPictureThatCannotBeHadOrKept(t *testing.T) {
 	if _, err := pics.Picture(context.Background(), "https://example.com/big"); !errors.Is(err, picture.ErrTooLarge) {
 		t.Errorf("an oversize picture: %v", err)
 	}
+	// Amendment 1: a picture the size of New Scientist's largest measured
+	// (2,315,724 bytes) is drawn.
+	const newScientistLargest = 2315724
+	png := encoded(t)
+	f.bodies["https://example.com/ns"] = append(png, bytes.Repeat([]byte{0}, newScientistLargest-len(png))...)
+	if _, err := pics.Picture(context.Background(), "https://example.com/ns"); err != nil {
+		t.Errorf("New Scientist's largest picture was refused: %v", err)
+	}
 	beneath := filepath.Join(t.TempDir(), "plain")
 	if err := os.WriteFile(beneath, nil, 0o644); err != nil {
 		t.Fatal(err)

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
+	"slices"
 	"testing"
 	"time"
 
@@ -168,6 +169,45 @@ func TestABBCPictureIsOfferedAtItsLargerWidths(t *testing.T) {
 		{URL: fmt.Sprintf(by, "300x169")},
 	} {
 		if got := Widen([]Offer{o}); len(got) != 1 {
+			t.Errorf("%s was widened to %+v", o.URL, got)
+		}
+	}
+}
+
+// FR-024: an NPR picture named at its original's 4402 px is also offered at
+// each measured width below it; the lead at 1540 px takes 2048, a 200 px
+// column 240. One named at 1200 px is never asked for wider. Nothing else
+// is touched: another host, a size not marked exact, a malformed size.
+func TestAnNPRPictureIsOfferedAtSmallerWidths(t *testing.T) {
+	t.Parallel()
+	const at = "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/4402x2934+0+0/resize/%s/quality/85/format/webp/?url=sample.jpg"
+	named := Offer{URL: fmt.Sprintf(at, "4402x2934!")}
+	offers := Widen([]Offer{named})
+	want := []Offer{{URL: named.URL, Width: 4402}}
+	for _, w := range NPRWidths() {
+		want = append(want, Offer{URL: fmt.Sprintf(at, fmt.Sprint(w)), Width: w, Guessed: true})
+	}
+	if !reflect.DeepEqual(offers, want) {
+		t.Fatalf("widened to %+v", offers)
+	}
+	if lead, _ := Choose(offers, 1540); lead.Width != 2048 || !lead.Guessed {
+		t.Errorf("the lead took %+v", lead)
+	}
+	if column, _ := Choose(offers, 200); column.Width != 240 {
+		t.Errorf("a column took %+v", column)
+	}
+	small := Widen([]Offer{{URL: fmt.Sprintf(at, "1200x800!")}})
+	if widest := slices.MaxFunc(small, byWidth); widest.Width != 1200 || widest.Guessed || len(small) != 4 {
+		t.Errorf("a 1200 px original was offered as %+v", small)
+	}
+	for _, o := range []Offer{
+		{URL: "https://example.com/resize/4402x2934!/a.jpg"},
+		{URL: fmt.Sprintf(at, "4402x2934")},
+		{URL: fmt.Sprintf(at, "wide!")},
+		{URL: fmt.Sprintf(at, "4402x0!")},
+		{URL: "https://npr.brightspotcdn.com/dims3/a.jpg"},
+	} {
+		if got := Widen([]Offer{o}); !reflect.DeepEqual(got, []Offer{o}) {
 			t.Errorf("%s was widened to %+v", o.URL, got)
 		}
 	}

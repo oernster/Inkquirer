@@ -33,8 +33,8 @@ const (
 	editionFile = "edition.json"
 	picturesDir = "pictures"
 	pictureExt  = ".pic"
-	// MaxPictureBytes is NFR-PIC-001: no picture over 2 MiB is read.
-	MaxPictureBytes = 2 << 20
+	// MaxPictureBytes is NFR-PIC-001: no picture over 4 MiB is read.
+	MaxPictureBytes = 4 << 20
 	// MaxPictureSide is NFR-PIC-002: no picture over 4000 pixels a side is
 	// decoded.
 	MaxPictureSide = 4000
