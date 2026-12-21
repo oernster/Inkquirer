@@ -107,7 +107,7 @@ Check it worked by the exit code, not the text:
 ## Deploying
 
 A running binary cannot be replaced, so close the newspaper first, from its
-own menu (Close the newspaper) or over SSH:
+own menu (Close The Inkquirer) or over SSH:
 
 ```powershell
 ssh root@<tablet address> 'pidof inkquirer && kill $(pidof inkquirer) || echo not running'
@@ -143,7 +143,7 @@ Then open AppLoad on the tablet and start The Inkquirer.
 
 ## Updating
 
-Close the newspaper, build, deploy without `-SettingsFile`, start it again.
+Close The Inkquirer, build, deploy without `-SettingsFile`, start it again.
 The kept edition stays where it is, so the paper opens on it before the
 first refresh lands (FR-016).
 

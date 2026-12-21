@@ -7,6 +7,7 @@ package paint
 import (
 	"image"
 	"image/draw"
+	"slices"
 
 	xdraw "golang.org/x/image/draw"
 
@@ -20,16 +21,21 @@ import (
 	"inkquirer/internal/ui/layout"
 )
 
-// The menu's buttons (FR-017) and a story page's way back (FR-013).
-const (
-	CloseLabel     = "Close the newspaper"
-	StoryBackLabel = "Back to the paper"
-)
+// StoryBackLabel is a story page's way back (FR-013).
+const StoryBackLabel = "Back to the paper"
 
-// menuLabels are the menu's buttons in their places.
-var menuLabels = []string{
+// menuButtons are the menu's buttons in their places (FR-017); Close is
+// named by menuLabels.
+var menuButtons = []string{
 	layout.MenuSources: application.SourcesTitle, layout.MenuAbout: screens.AboutLabel, layout.MenuLicence: screens.LicenceLabel,
-	layout.MenuClose: CloseLabel, layout.MenuBack: screens.BackLabel,
+	layout.MenuBack: screens.BackLabel,
+}
+
+// menuLabels are the menu's buttons in their places, Close naming the app.
+func (p *Painter) menuLabels() []string {
+	labels := slices.Clone(menuButtons)
+	labels[layout.MenuClose] = screens.CloseLabel(p.name)
+	return labels
 }
 
 // Painter draws frames in one layout's geometry. It parses the embedded fonts
@@ -38,16 +44,18 @@ type Painter struct {
 	g       layout.Geometry
 	fonts   *canvas.Fonts
 	screens *screens.Painter
+	name    string // the app's, for the Close button
 }
 
-// New parses the embedded fonts for a painter drawing in g. A failure is a
-// build defect, since the font files are part of the binary.
-func New(g layout.Geometry) (*Painter, error) {
+// New parses the embedded fonts for a painter drawing in g, its menu's
+// Close button naming the app called name. A failure is a build defect,
+// since the font files are part of the binary.
+func New(g layout.Geometry, name string) (*Painter, error) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		return nil, err
 	}
-	return &Painter{g: g, fonts: fonts, screens: screens.NewPainter(g.Geometry, fonts)}, nil
+	return &Painter{g: g, fonts: fonts, screens: screens.NewPainter(g.Geometry, fonts), name: name}, nil
 }
 
 // Geometry is the layout this painter draws in, which taps on its frames are
@@ -58,7 +66,7 @@ func (p *Painter) Geometry() layout.Geometry { return p.g }
 func (p *Painter) Shared() screens.Geometry { return p.g.Geometry }
 
 // Menu draws the corner menu (FR-017).
-func (p *Painter) Menu() *image.RGBA { return p.screens.Menu(menuLabels) }
+func (p *Painter) Menu() *image.RGBA { return p.screens.Menu(p.menuLabels()) }
 
 // About draws the About screen (FR-017 amendment 8).
 func (p *Painter) About(a screens.About) *image.RGBA { return p.screens.About(a) }

@@ -52,7 +52,7 @@ func Draw(ctx context.Context, d Deps) ([]Shot, error) {
 		name string
 		g    layout.Geometry
 	}{{"inkquirer-landscape.png", layout.Landscape}, {"inkquirer-portrait.png", layout.Portrait}} {
-		p, err := paint.New(l.g)
+		p, err := paint.New(l.g, "") // a shot draws no menu, so needs no name
 		if err != nil {
 			return nil, err
 		}

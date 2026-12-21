@@ -4,6 +4,9 @@ import (
 	"fmt"
 	"image"
 	"image/color"
+	"inkquirer"
+	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/screens"
 	"testing"
 
 	"remarkablepro-common/application/catalogue"
@@ -19,9 +22,19 @@ import (
 
 var layouts = map[string]layout.Geometry{"landscape": layout.Landscape, "portrait": layout.Portrait}
 
+// appName is the app's name from its own manifest, as main reads it.
+func appName(t *testing.T) string {
+	t.Helper()
+	name, err := screens.AppName(inkquirer.Manifest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return name
+}
+
 func painterIn(t *testing.T, g layout.Geometry) *Painter {
 	t.Helper()
-	p, err := New(g)
+	p, err := New(g, appName(t))
 	if err != nil {
 		t.Fatalf("New: %v", err)
 	}
@@ -201,5 +214,20 @@ func TestAPageIsTheSameEachTimeItIsDrawn(t *testing.T) {
 	v := sampleView(false, false, false)
 	if a, b := p.Page(v, none), p.Page(v, none); string(a.Pix) != string(b.Pix) {
 		t.Error("the same page drew differently")
+	}
+}
+
+// TestEveryMenuLabelFitsItsButton checks, in both layouts, that each of the
+// menu's labels, Close with the app's name among them, is narrower than its
+// button (FR-017 amendment 10).
+func TestEveryMenuLabelFitsItsButton(t *testing.T) {
+	for name, g := range layouts {
+		p := painterIn(t, g)
+		c := canvas.New(p.fonts, 1, 1)
+		for i, label := range p.menuLabels() {
+			if w, r := c.TextWidth(label, screens.MenuPx, true), g.Menu[i]; w >= r.Dx() {
+				t.Errorf("%s: %q is %d wide in a %d button", name, label, w, r.Dx())
+			}
+		}
 	}
 }

@@ -70,7 +70,7 @@ func TestAFurtherStoryOpensFromItsSlot(t *testing.T) {
 	r.expect(t, "story:Second:0:"+story.Fetching)
 }
 
-// FR-017: Back on the menu shows the page again; Close the newspaper ends
+// FR-017: Back on the menu shows the page again; Close The Inkquirer ends
 // the run.
 func TestTheMenuGoesBackOrClosesThePaper(t *testing.T) {
 	r := start(t)

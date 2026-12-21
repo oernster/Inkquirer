@@ -80,12 +80,16 @@ func run() int {
 		return 1
 	}
 	defer screen.Close()
-	landscape, err := paint.New(layout.Landscape)
+	info, err := screens.NewInfo(inkquirer.Manifest, inkquirer.Logo, "", inkquirer.Licence, inkquirer.LicenceAddress)
+	if err != nil {
+		log.Printf("about: %v", err)
+	}
+	landscape, err := paint.New(layout.Landscape, info.About.Title)
 	if err != nil {
 		log.Printf("%v", err)
 		return 1
 	}
-	portrait, err := paint.New(layout.Portrait)
+	portrait, err := paint.New(layout.Portrait, info.About.Title)
 	if err != nil {
 		log.Printf("%v", err)
 		return 1
@@ -94,10 +98,6 @@ func run() int {
 	client := &http.Client{Timeout: application.FetchTimeout}
 	store := keep.New(filepath.Join(cacheDir, editionDir))
 	clock := runtime.SystemClock{}
-	info, err := screens.NewInfo(inkquirer.Manifest, inkquirer.Logo, "", inkquirer.Licence, inkquirer.LicenceAddress)
-	if err != nil {
-		log.Printf("about: %v", err)
-	}
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
 	app.New(app.Deps{

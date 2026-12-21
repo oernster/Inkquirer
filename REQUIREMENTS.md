@@ -7,8 +7,9 @@ amendment 4 (new publishers, asked for by the owner 2026-12-21),
 amendment 5 (an Environment section, chosen by the owner 2026-12-21),
 amendment 6 (each story's publisher, approved by the owner 2026-12-21),
 amendment 7 (feeds take turns, asked for by the owner 2026-12-21),
-amendment 8 (About and Licence, asked for by the owner 2026-12-21) and
+amendment 8 (About and Licence, asked for by the owner 2026-12-21),
 amendment 9 (the logo as the launcher icon, asked for by the owner
+2026-12-21) and amendment 10 (Close names the app, asked for by the owner
 2026-12-21).
 A change from here on arrives as a numbered amendment with its reason.
 
@@ -616,3 +617,12 @@ Reason: the owner asked for each app's own logo as its icon in AppLoad.
 - C-1: AppLoad shall show the logo (`assets/app-icon.png`) as The
   Inkquirer's icon, in place of the small front page drawn in code.
   Acceptance: AppLoad lists The Inkquirer with the logo as its icon.
+
+### Amendment 10: Close names the app
+
+Reason: the owner asked for the menu to name the app it closes.
+
+- FR-017: "Close the newspaper" shall read "Close" with the app's name from
+  its AppLoad manifest, "Close The Inkquirer"; it closes the app as before.
+  Acceptance: the menu shows "Close The Inkquirer" and every label fits its
+  button in both layouts.
