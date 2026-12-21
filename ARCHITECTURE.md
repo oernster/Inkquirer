@@ -182,11 +182,13 @@ falling due while a story or the menu is open still happen.
 
 ## 6. Open
 
-- The dates and times follow the tablet's own zone, which was measured on
-  2026-12-21 as UTC (`/etc/localtime` is `Universal`; xochitl runs with no
-  `TZ`). That is right for the UK in winter and an hour behind in summer;
-  the dashboard has a `timeZone` setting for this. How the newspaper should
-  learn the owner's zone awaits the owner's ruling.
+- The dates and times follow the tablet's own zone, read by Go from
+  `/etc/localtime` (xochitl runs with no `TZ`). The owner ruled on
+  2026-12-21 that the tablet's zone is set rather than a setting added.
+  Measured that day: the zone was UTC by default; once set, a Go program
+  on the tablet read 1 July noon UTC as 13:00 BST. `/etc` on the Paper Pro
+  is an overlay held in memory, so the zone is lost at reboot until a
+  xovi pre-start script sets it again (DEVELOPMENT.md, "The time zone").
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;
 [DEVELOPMENT.md](DEVELOPMENT.md) says how to build it.

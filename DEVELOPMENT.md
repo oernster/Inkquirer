@@ -119,6 +119,21 @@ Close the newspaper, build, deploy without `-SettingsFile`, start it again.
 The kept edition stays where it is, so the paper opens on it before the
 first refresh lands (FR-016).
 
+## The time zone
+
+The paper writes its dates and times in the tablet's own time zone, which
+is UTC unless it is set. Set it once over SSH, naming your zone as the
+tz database does (for example `Europe/Paris`):
+
+```powershell
+ssh root@<tablet address> "timedatectl set-timezone <your zone>"
+```
+
+`/etc` on the Paper Pro is held in memory, so the setting is lost at
+reboot. xovi runs every script in `/home/root/xovi/scripts/pre-start/`
+each time it starts, before AppLoad can, so a script there holding the
+same `timedatectl` line sets it again after each reboot.
+
 ## Running and the log
 
 There is no way to run it on Windows: the screen exists only inside AppLoad,
