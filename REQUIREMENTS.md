@@ -448,7 +448,8 @@ measured 3.3 MB on 2026-12-21.
   starts chosen. The newspaper writes only its own key, keeping the rest of
   the file, as the dashboard does when the user picks a feed (C-5).
 - The kept edition holds, per feed, its stories and the time fetched, plus
-  each picture used; it is replaced whole by the next edition.
+  each picture used, as far as NFR-STORE-001 leaves room (amendment 12);
+  it is replaced whole by the next edition.
 
 ## 4. Other requirements
 
@@ -497,42 +498,42 @@ Tests named "common" live in the `reMarkablePro-common` module.
 
 | ID | Verified by |
 |---|---|
-| FR-001 | `TestTheKeptEditionIsReadAtStart` (`internal/application/application_test.go`); `TestASectionPageIsWorded` (`internal/application/application_test.go`) |
-| FR-002 | `TestEverySourceNameFitsItsButton` (`tests/tabs/tabs_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
-| FR-003 | `TestThePaperOpensOnTheKeptEditionThenRefreshes` (`internal/ui/app/loop_test.go`); `TestATabShowsItsSection` (`internal/ui/app/loop_test.go`) |
-| FR-004 | `TestASectionPageIsWorded` (`internal/application/application_test.go`); `TestThePaperOpensOnTopStories` (`internal/application/application_test.go`) |
+| FR-001 | `TestASectionPageIsWorded` (`internal/application/application_test.go`); `TestAFailedFeedKeepsItsLastStories` (`internal/domain/domain_test.go`) |
+| FR-002 | `TestASectionPageIsWorded` (`internal/application/application_test.go`); `TestTabsAreSizedToTheirNamesInEachRow` (`internal/ui/layout/layout_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
+| FR-003 | `TestATabShowsItsSection` (`internal/ui/app/loop_test.go`) |
+| FR-004 | `TestThePaperOpensOnTopStories` (`internal/application/application_test.go`); `TestThePaperOpensOnTheKeptEditionThenRefreshes` (`internal/ui/app/loop_test.go`); `TestTheSavedChoiceIsTheOneThePaperStartsWith` (`internal/ui/app/sources_test.go`) |
 | FR-005 | `TestASectionIsNewestFirstWithEachLinkOnce` (`internal/domain/domain_test.go`); `TestFeedsTakeTurns` (`internal/domain/domain_test.go`) |
-| FR-006 | `TestTheKeptEditionIsReadAtStart` (`internal/application/application_test.go`); `TestASectionPageIsWorded` (`internal/application/application_test.go`) |
-| FR-007 | `TestTheFirstStoryWithAPictureLeads` (`internal/domain/domain_test.go`); `TestAPageHoldsTheLeadAndAsManyMoreAsFit` (`internal/domain/domain_test.go`) |
-| FR-008 | `TestEveryPlaceFitsThePageWithoutOverlapping` (`internal/ui/layout/layout_test.go`); `TestEachLayoutHoldsTheStoriesItsMockUpDraws` (`internal/ui/layout/layout_test.go`) |
-| FR-009 | `TestCreditsNameEachPublisherOnce` (`internal/domain/domain_test.go`); `TestThePictureIsTheSmallestThatFills` (`internal/domain/domain_test.go`) |
-| FR-022 | `TestAnOldSectionIsMarkedStale` (`internal/application/application_test.go`); `TestAPictureFallsBackToTheNamedSize` (`internal/application/application_test.go`) |
-| FR-024 | `TestABBCPictureIsOfferedAtItsLargerWidths` (`internal/domain/domain_test.go`); `TestAnNPRPictureIsOfferedAtSmallerWidths` (`internal/domain/domain_test.go`) |
-| FR-023 | `TestAnOldSectionIsMarkedStale` (`internal/application/application_test.go`); `TestAPictureFallsBackToTheNamedSize` (`internal/application/application_test.go`) |
-| FR-010 | `TestEachFeedFormGivesItsPictureSizes` (`internal/infrastructure/stories/stories_test.go`); `TestThePictureIsLookedForInTurn` (`internal/infrastructure/stories/stories_test.go`) |
-| FR-011 | `TestTheFirstStoryWithAPictureLeads` (`internal/domain/domain_test.go`); `TestAPageHoldsTheLeadAndAsManyMoreAsFit` (`internal/domain/domain_test.go`) |
-| FR-012 | `TestATabShowsItsSection` (`internal/ui/app/loop_test.go`); `TestTappingAStoryOpensItAndBackReturns` (`internal/ui/app/loop_test.go`) |
-| FR-013 | `TestATabShowsItsSection` (`internal/ui/app/loop_test.go`); `TestTappingAStoryOpensItAndBackReturns` (`internal/ui/app/loop_test.go`) |
+| FR-006 | `TestASectionPageIsWorded` (`internal/application/application_test.go`); `TestTheFirstStoryWithAPictureLeads` (`internal/domain/domain_test.go`) |
+| FR-007 | `TestAPageHoldsTheLeadAndAsManyMoreAsFit` (`internal/domain/domain_test.go`); `TestEachLayoutHoldsTheStoriesItsMockUpDraws` (`internal/ui/layout/layout_test.go`) |
+| FR-008 | `TestEachLayoutHoldsTheStoriesItsMockUpDraws` (`internal/ui/layout/layout_test.go`) |
+| FR-009 | `TestThePictureIsTheSmallestThatFills` (`internal/domain/domain_test.go`) |
+| FR-022 | `TestAPictureFallsBackToTheNamedSize` (`internal/application/application_test.go`); `TestThePictureIsTheSmallestThatFills` (`internal/domain/domain_test.go`); `TestABBCPictureIsOfferedAtItsLargerWidths` (`internal/domain/domain_test.go`) |
+| FR-024 | `TestAnNPRPictureIsOfferedAtSmallerWidths` (`internal/domain/domain_test.go`) |
+| FR-023 | `TestAPictureFallsBackToTheNamedSize` (`internal/application/application_test.go`); `TestAFailedGuessFallsBackToTheNamedSize` (`internal/domain/domain_test.go`) |
+| FR-010 | `TestThePictureIsLookedForInTurn` (`internal/infrastructure/stories/stories_test.go`) |
+| FR-011 | `TestAPageHoldsTheLeadAndAsManyMoreAsFit` (`internal/domain/domain_test.go`); `TestAPictureThatCannotBeHadOrKept` (`internal/infrastructure/keep/keep_test.go`); `TestPicturesArriveAfterThePage` (`internal/ui/app/loop_test.go`); `TestANewLeadGetsItsPictureWhenASourceTurnsOff` (`internal/ui/app/sources_test.go`) |
+| FR-012 | `TestTappingAStoryOpensItAndBackReturns` (`internal/ui/app/loop_test.go`); `TestAFurtherStoryOpensFromItsSlot` (`internal/ui/app/loop_test.go`); `TestTheMenuStoryAndFaultMatchTheirGoldens` (`internal/ui/paint/paint_test.go`) |
+| FR-013 | `TestTappingAStoryOpensItAndBackReturns` (`internal/ui/app/loop_test.go`) |
 | FR-014 | `TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds` (`internal/application/application_test.go`); `TestThePaperOpensOnTheKeptEditionThenRefreshes` (`internal/ui/app/loop_test.go`) |
-| FR-015 | `TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds` (`internal/application/application_test.go`); `TestAFailedGuessFallsBackToTheNamedSize` (`internal/domain/domain_test.go`) |
-| FR-016 | `TestAnEditionThatCannotBeKeptIsLogged` (`internal/application/application_test.go`); `TestTheKeptEditionIsReadAtStart` (`internal/application/application_test.go`) |
-| FR-017 | `TestAFurtherStoryOpensFromItsSlot` (`internal/ui/app/loop_test.go`); `TestTheMenuGoesBackOrClosesThePaper` (`internal/ui/app/loop_test.go`) |
-| FR-018 | `TestTheKeptEditionIsReadAtStart` (`internal/application/application_test.go`); `TestASectionPageIsWorded` (`internal/application/application_test.go`) |
-| FR-019 | `TestEverySourceNameFitsItsButton` (`tests/tabs/tabs_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
-| FR-025 | `TestEverySourceNameFitsItsButton` (`tests/tabs/tabs_test.go`); `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`) |
-| FR-026 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`) |
-| FR-027 | `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`); `TestTheLastSourceStaysOn` (`internal/application/sources_test.go`) |
-| FR-028 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`) |
-| FR-029 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`) |
-| FR-030 | `TestTheLastSourceStaysOn` (`internal/application/sources_test.go`); `TestAChoiceThatCannotBeSavedIsKeptAndSaid` (`internal/application/sources_test.go`) |
+| FR-015 | `TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds` (`internal/application/application_test.go`); `TestAFailedFeedKeepsItsLastStories` (`internal/domain/domain_test.go`) |
+| FR-016 | `TestTheKeptEditionIsReadAtStart` (`internal/application/application_test.go`); `TestAnOldSectionIsMarkedStale` (`internal/application/application_test.go`); `TestAFailedFeedKeepsItsLastStories` (`internal/domain/domain_test.go`); `TestTheKeptEditionIsTheOneSaved` (`internal/infrastructure/keep/keep_test.go`); `TestPicturesAreKeptWhileTheEditionOffersThem` (`internal/infrastructure/keep/keep_test.go`); `TestThePaperOpensOnTheKeptEditionThenRefreshes` (`internal/ui/app/loop_test.go`); `TestPicturesArriveAfterThePage` (`internal/ui/app/loop_test.go`) |
+| FR-017 | `TestTheMenuGoesBackOrClosesThePaper` (`internal/ui/app/loop_test.go`); `TestTheMenuShowsAboutAndLicence` (`internal/ui/app/loop_test.go`); `TestTheMenuStoryAndFaultMatchTheirGoldens` (`internal/ui/paint/paint_test.go`); `TestEveryMenuLabelFitsItsButton` (`internal/ui/paint/paint_test.go`) |
+| FR-018 | `TestASectionPageIsWorded` (`internal/application/application_test.go`); `TestCreditsNameEachPublisherOnce` (`internal/domain/domain_test.go`); `TestACatalogueFeedIsCreditedByItsPublishersName` (`internal/domain/domain_test.go`); `TestASectionPageMatchesItsGolden` (`internal/ui/paint/paint_test.go`) |
+| FR-019 | `TestThePaperOpensOnTopStories` (`internal/application/application_test.go`); `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestTheUsersFeedsAreRead` (`internal/infrastructure/settings/settings_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
+| FR-025 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestTheSourcesAreListedInTheOrderFirstNamed` (`internal/domain/sources_test.go`); `TestTheSourcesScreenMatchesItsGoldens` (`internal/ui/paint/paint_test.go`); `TestEverySourceNameFitsItsButton` (`tests/tabs/tabs_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
+| FR-026 | `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`); `TestASourceTurnsOffAndOnButTheLastStaysOn` (`internal/domain/sources_test.go`); `TestTheSourcesTurnedOffAreSavedAndReadBack` (`internal/infrastructure/settings/settings_test.go`); `TestTheSavedChoiceIsTheOneThePaperStartsWith` (`internal/ui/app/sources_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
+| FR-027 | `TestTheLastSourceStaysOn` (`internal/application/sources_test.go`); `TestASourceTurnsOffAndOnButTheLastStaysOn` (`internal/domain/sources_test.go`); `TestTheSourcesScreenMatchesItsGoldens` (`internal/ui/paint/paint_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
+| FR-028 | `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`); `TestSectionsHoldOnlyTheSourcesOn` (`internal/domain/sources_test.go`); `TestANewLeadGetsItsPictureWhenASourceTurnsOff` (`internal/ui/app/sources_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
+| FR-029 | `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
+| FR-030 | `TestAChoiceThatCannotBeSavedIsKeptAndSaid` (`internal/application/sources_test.go`) |
 | FR-032 | `TestASectionPageMatchesItsGolden` (`internal/ui/paint/paint_test.go`) |
-| FR-031 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestSectionsHoldOnlyTheSourcesOn` (`internal/domain/sources_test.go`) |
-| FR-020 | `TestTheMenuGoesBackOrClosesThePaper` (`internal/ui/app/loop_test.go`); `TestATurnRedrawsAndTapsFollowTheNewLayout` (`internal/ui/app/loop_test.go`) |
-| FR-021 | `TestEverySourceNameFitsItsButton` (`tests/tabs/tabs_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
-| NFR-LEGIBLE-001 | `TestEachLayoutHoldsTheStoriesItsMockUpDraws` (`internal/ui/layout/layout_test.go`); `TestNoReadingTextIsSmallerThanTheReadingSize` (`internal/ui/layout/layout_test.go`) |
-| NFR-PIC-001 | `TestPicturesAreKeptWhileTheEditionOffersThem` (`internal/infrastructure/keep/keep_test.go`); `TestAPictureThatCannotBeHadOrKept` (`internal/infrastructure/keep/keep_test.go`) |
+| FR-031 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestASavedChoiceThatCannotBeUsedIsDropped` (`internal/domain/sources_test.go`); `TestTheSavedChoiceIsTheOneThePaperStartsWith` (`internal/ui/app/sources_test.go`) |
+| FR-020 | `TestATurnRedrawsAndTapsFollowTheNewLayout` (`internal/ui/app/loop_test.go`) |
+| FR-021 | `TestEveryPlaceFitsThePageWithoutOverlapping` (`internal/ui/layout/layout_test.go`); `TestASectionPageMatchesItsGolden` (`internal/ui/paint/paint_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
+| NFR-LEGIBLE-001 | `TestNoReadingTextIsSmallerThanTheReadingSize` (`internal/ui/layout/layout_test.go`) |
+| NFR-PIC-001 | `TestAPictureThatCannotBeHadOrKept` (`internal/infrastructure/keep/keep_test.go`) |
 | NFR-PIC-002 | `TestAnAppsOwnLimitsHold` (common `infrastructure/picture/picture_test.go`) |
-| NFR-STORE-001 | No test yet; by its method: A test summing the files after a full edition. |
+| NFR-STORE-001 | `TestAFullEditionStaysWithinItsRoom` (`internal/infrastructure/keep/room_test.go`); `TestStoriesWithoutRoomLeaveTheLastEdition` (`internal/infrastructure/keep/room_test.go`) |
 | NFR-NET-001 | `TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds` (`internal/application/application_test.go`); `TestAPictureFallsBackToTheNamedSize` (`internal/application/application_test.go`) |
 | NFR-LOG-001 | `TestLogRotatesAnOversizedFile` (common `infrastructure/runtime/runtime_test.go`) |
 
@@ -675,3 +676,14 @@ showed none. Decision (2026-12-21): show it.
 
 - FR-017: About shows "An independent perspective" under "The Inkquirer",
   the same words as the masthead, held once in the application layer.
+
+### Amendment 12: what gives way at the storage limit
+
+Reason: a test of NFR-STORE-001 found nothing held the kept edition to its
+50 MiB: thirteen pictures of the largest size allowed took 54,527,646 bytes.
+The limit was stated without saying what gives way when it is reached.
+
+- NFR-STORE-001: a picture that would take the kept edition to 50 MiB shall
+  be drawn but not kept, the reason logged.
+- FR-016: with the network off, such a picture's story is drawn as FR-011
+  says.

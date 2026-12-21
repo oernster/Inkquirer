@@ -116,6 +116,12 @@ folder holds one edition (3.4). A picture is read from the folder before
 the network, so an edition drawn once is drawn again with the network off
 (FR-016); one kept file that no longer decodes is fetched again.
 
+The folder stays under 50 MiB (`MaxKeptBytes`, NFR-STORE-001), measured
+before each write. A picture there is no room for is drawn but not kept,
+logged; the page on screen loads first, so its pictures are kept first. An
+edition whose stories need more room gives up kept pictures; stories too
+long to fit by themselves are refused, the last edition staying.
+
 Measured on 2026-12-21 over the whole catalogue with each section's lead at
 1540 px and six stories after it at 200 px, after amendment 1: every
 picture offered was drawn (48), 5.5 MB kept (NFR-STORE-001 allows 50 MiB);
