@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1620" height="2160" viewBox="0 0 1620 2160">
   <!-- Proposed section page, portrait 1620 x 2160: the same surface as the
        landscape page, held the other way round (FR-020, FR-021).
-       Sample text only. Masthead name is open question OQ-1.
+       Sample text only, apart from the masthead (FR-001).
        The seven tabs measure 1556 px in DejaVu Sans Bold at 52 px, wider
        than the 1540 px between the margins, so they take two rows of four
        cells, 376 px each; the widest label, Technology, is 332 px. -->
@@ -16,7 +16,7 @@
   <rect width="1620" height="2160" fill="#fff"/>
 
   <!-- Masthead -->
-  <text x="810" y="150" text-anchor="middle" class="serif" font-size="110" font-weight="bold">[Masthead name]</text>
+  <text x="810" y="150" text-anchor="middle" class="serif" font-size="110" font-weight="bold">The Inkquirer</text>
   <line x1="40" y1="190" x2="1580" y2="190" class="thin"/>
   <text x="40" y="250" class="sans" font-size="52">Monday 21 December 2026</text>
   <text x="1580" y="250" text-anchor="end" class="sans" font-size="52">Updated 07:15</text>

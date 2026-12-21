@@ -1,4 +1,4 @@
-# reMarkablePro-newspaper: Requirements
+# Inkquirer: Requirements
 
 Status: DRAFT, not baselined. The open questions in Appendix B block
 baselining; no code is written until they are settled.
@@ -135,12 +135,13 @@ a proposal until the owner settles Appendix B.
 
 ### 3.1 Functional requirements
 
-**FR-001 Masthead** (Must)
+**FR-001 Masthead** (Must; the name settled by the owner 2026-12-21)
 The newspaper shall show a masthead across the top of every section page
-holding the paper's name (OQ-1), today's date and the time the edition was
-fetched.
+holding the paper's name, "The Inkquirer", today's date and the time the
+edition was fetched.
 Acceptance: an edition fetched at 07:15 on Monday 21 December 2026 shows
-"Monday 21 December 2026" and "Updated 07:15" in the masthead.
+"The Inkquirer", "Monday 21 December 2026" and "Updated 07:15" in the
+masthead.
 
 **FR-002 Section tabs** (Must)
 The newspaper shall show one tab per section beneath the masthead, the
@@ -331,11 +332,11 @@ front page is Top stories (FR-004); the refresh is every 30 minutes
 the newspaper turns with the tablet (FR-020); the portrait section page is
 PORTRAIT-MOCKUP.svg (FR-021); the landscape section page is
 LAYOUT-MOCKUP.svg; a page holds six further stories in landscape and four in
-portrait, as those two mock-ups draw them (FR-007, formerly OQ-3).
+portrait, as those two mock-ups draw them (FR-007, formerly OQ-3); the paper
+is called "The Inkquirer" (FR-001, formerly OQ-1).
 
 | ID | Question | Proposal | Owner |
 |---|---|---|---|
-| OQ-1 | What is the paper called on its masthead? | A name of your choosing; none is assumed | Owner |
 | OQ-6 | Should the BBC's 240 px pictures be asked for larger through the undocumented address form measured in 2.3? The alternative is drawing them at the size the feed names. | Drawn as named; the BBC pictures then suit the columns more than the lead | Owner |
 
 ## Appendix C: Traceability
