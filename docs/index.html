@@ -44,9 +44,10 @@
     <span>Inkquirer</span>
   </a>
   <div class="nav-right">
-    <a class="nav-link" href="#paper">The paper</a>
-    <a class="nav-link" href="#install">Install</a>
-    <a class="nav-link" href="#docs">Documents</a>
+    <a class="nav-link" href="features.html">The paper</a>
+    <a class="nav-link" href="backup.html">Back up</a>
+    <a class="nav-link" href="install.html">Install</a>
+    <a class="nav-link" href="documents.html">Documents</a>
     <a class="btn-primary" href="https://github.com/oernster/Inkquirer"><svg class="gh-mark" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
   </div>
 </nav>
@@ -63,7 +64,7 @@
     pictures in colour and the <strong>full text of any story a tap away</strong>.
   </p>
   <div class="hero-cta fade d3">
-    <a class="btn-primary" href="#install">How to install it</a>
+    <a class="btn-primary" href="install.html">How to install it</a>
     <a class="btn-secondary" href="https://github.com/oernster/Inkquirer">Source on GitHub</a>
   </div>
   <div class="hero-shot fade d3">
@@ -86,46 +87,6 @@
   </div>
 </div>
 
-<section class="section" id="paper">
-  <div class="section-label">The paper</div>
-  <h2 class="section-title">Where it comes from,<br>on every story.</h2>
-  <p class="section-sub">BBC, The Guardian, The Independent, The i Paper, Metro, The Mirror, The
-  Standard, NPR, Wired, New Scientist and NASA. Each section draws on the feeds that cover it, so a
-  page reads as one paper rather than one publisher.</p>
-  <div class="features-grid">
-    <div class="feat">
-      <h3>A front page and seven sections</h3>
-      <p>Top stories, UK, World, Technology, Science, Environment, Sport and Business, each a page
-      of its own behind a tab.</p>
-    </div>
-    <div class="feat">
-      <h3>Every story signed</h3>
-      <p>Each story sits under its publisher's name; the foot of the page credits every publisher
-      on it.</p>
-    </div>
-    <div class="feat">
-      <h3>Tap to read</h3>
-      <p>Tap a story for its full text with its pictures, a page at a time.</p>
-    </div>
-    <div class="feat">
-      <h3>Choose your sources</h3>
-      <p>The corner menu turns each publisher on or off; the choice is kept on the tablet.</p>
-    </div>
-    <div class="feat">
-      <h3>Turns with the tablet</h3>
-      <p>Landscape and portrait layouts, switched as the tablet turns.</p>
-    </div>
-    <div class="feat">
-      <h3>A fresh edition</h3>
-      <p>A new edition every 30 minutes; the last one is kept on the tablet.</p>
-    </div>
-  </div>
-  <div class="shot" style="margin-top:2.5rem;max-width:620px;margin-left:auto;margin-right:auto;">
-    <img src="inkquirer-portrait.png" width="1620" height="2160" alt="The same Science section held in portrait: the lead story across the full width with four more beneath it in two columns.">
-  </div>
-  <p class="shot-caption">The same section, held in portrait.</p>
-</section>
-
 <div class="split-band">
   <section class="section">
     <div class="section-label">Worth knowing first</div>
@@ -134,125 +95,14 @@
       <div class="feat">
         <h3>It needs developer mode</h3>
         <p>It runs as an AppLoad app on xovi, which needs the tablet in developer mode. Turning that
-        on erases the tablet.</p>
+        on erases the tablet, so back up your documents first:
+        <a href="backup.html">how to back them up</a>.</p>
       </div>
       <div class="feat">
         <h3>No archive, search or sharing</h3>
         <p>It keeps the latest edition only. There are no past editions, no search and no sharing;
         your notebooks are left alone.</p>
       </div>
-    </div>
-  </section>
-</div>
-
-<section class="section" id="install">
-  <div class="section-label">Install</div>
-  <h2 class="section-title">Built from source,<br>copied over SSH.</h2>
-  <p class="section-sub">There is no packaged download. The deployment guide, in outline:</p>
-  <h3 class="sub-title">First, keep your documents</h3>
-  <p class="section-sub">Turning on developer mode erases the tablet. Back up whatever is on it
-  and check the result before you start; restore it once the reset is done.</p>
-  <div class="features-grid pairs backup">
-    <div class="feat">
-      <h3>With a reMarkable account</h3>
-      <p><strong>Back up.</strong></p>
-      <ol>
-        <li>Connect to Wi-Fi and install any software update.</li>
-        <li>Without Connect, only files opened and synced in the last 50 days keep syncing:
-        open every older one you want to keep.</li>
-        <li>Menu, Settings, Cloud, <strong>Check sync</strong>; clear any errors.</li>
-        <li>Check every document is there in the reMarkable desktop, mobile or web app.</li>
-      </ol>
-      <p><strong>Restore.</strong> After the reset, pair the tablet with the same account during
-      setup (or Menu, Settings, Pair with the reMarkable cloud) and let it sync.</p>
-    </div>
-    <div class="feat">
-      <h3>Without an account</h3>
-      <p><strong>Back up.</strong></p>
-      <ol>
-        <li>Connect the tablet to the computer by USB.</li>
-        <li>Settings, General settings, Storage: turn on <strong>USB web interface</strong>.</li>
-        <li>Open <code class="inline">http://10.11.99.1</code> in a browser.</li>
-        <li>Download each document.</li>
-      </ol>
-      <p><strong>Restore.</strong> After the reset, turn the USB web interface on again and drag
-      the files back in: PDF, EPUB and .rmdoc, up to 100 MB each.</p>
-    </div>
-  </div>
-  <p class="backup-more">Every step, from reMarkable's own support articles, is in
-  <a href="https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#before-you-start-keep-your-documents">Keep your documents</a>.</p>
-  <h3 class="sub-title">Then install</h3>
-  <ol class="steps">
-    <li>Turn on <strong>developer mode</strong> on the tablet (<strong>this erases it</strong>; back up first, above),
-      connect over USB at <code class="inline">10.11.99.1</code> with the root password from its
-      settings, add an SSH key and turn on SSH over Wi-Fi with
-      <code class="inline">rm-ssh-over-wlan on</code>.</li>
-    <li>Install <strong>xovi</strong> and <strong>AppLoad</strong> with
-      <a href="https://github.com/x-n2o/remagic">remagic</a>, a community installer, built from a
-      fork at the commit this guide was tested with (the first commands below). It asks for the
-      root password once and takes a few minutes. After the tablet restarts, three quick presses
-      of the power button start xovi again.</li>
-    <li>With Go 1.26 installed, clone the repository and run its build and deploy scripts. The
-      shared module, reMarkablePro-common, is fetched beside it the first time.</li>
-    <li>Open AppLoad on the tablet and start The Inkquirer.</li>
-  </ol>
-  <p class="code-caption">Install xovi and AppLoad (once)</p>
-  <div class="code-pair">
-  <div class="code-block">
-    <div class="code-block-head">Windows: PowerShell</div>
-<pre>git clone https://github.com/x-n2o/remagic.git
-git -C remagic checkout a7dd2ab2f8c4af76cd3b840d3e858a5154eb3d86
-Set-Location remagic\cli
-go build -o remagic.exe .
-.\remagic.exe -host &lt;tablet address&gt; setup
-Set-Location ..\..</pre>
-  </div>
-  <div class="code-block">
-    <div class="code-block-head">Linux and macOS: terminal</div>
-<pre>git clone https://github.com/x-n2o/remagic.git
-git -C remagic checkout a7dd2ab2f8c4af76cd3b840d3e858a5154eb3d86
-cd remagic/cli
-go build -o remagic .
-./remagic -host &lt;tablet address&gt; setup
-cd ../..</pre>
-  </div>
-  </div>
-  <p class="code-caption">Build and deploy the app</p>
-  <div class="code-pair">
-  <div class="code-block">
-    <div class="code-block-head">Windows: PowerShell</div>
-<pre>git clone https://github.com/oernster/Inkquirer.git
-Set-Location Inkquirer
-.\build.ps1
-.\deploy.ps1 -Tablet &lt;tablet address&gt;</pre>
-  </div>
-  <div class="code-block">
-    <div class="code-block-head">Linux and macOS: terminal</div>
-<pre>git clone https://github.com/oernster/Inkquirer.git
-cd Inkquirer
-./build.sh
-./deploy.sh &lt;tablet address&gt;</pre>
-  </div>
-  </div>
-  <div class="prose" style="margin-top:1.75rem;">
-    <p>Every step and menu is in the shared module's
-    <a href="https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md">SETUP.md</a>;
-    the paper's own are in
-    <a href="https://github.com/oernster/Inkquirer/blob/main/DEVELOPMENT.md">DEVELOPMENT.md</a>.</p>
-  </div>
-</section>
-
-<div class="split-band">
-  <section class="section" id="docs">
-    <div class="section-label">Documents</div>
-    <h2 class="section-title">Everything else is on GitHub.</h2>
-    <div class="features-grid pairs">
-      <a class="feat doc-card" href="https://github.com/oernster/Inkquirer/blob/main/README.md"><h3>README</h3><p>What it is, who it is for and how to install it.</p></a>
-      <a class="feat doc-card" href="https://github.com/oernster/Inkquirer/blob/main/DEVELOPMENT.md"><h3>DEVELOPMENT</h3><p>Working on it from source.</p></a>
-      <a class="feat doc-card" href="https://github.com/oernster/Inkquirer/blob/main/ARCHITECTURE.md"><h3>ARCHITECTURE</h3><p>The layers, the rules and the phases.</p></a>
-      <a class="feat doc-card" href="https://github.com/oernster/Inkquirer/blob/main/TESTING.md"><h3>TESTING</h3><p>The gate and what each suite proves.</p></a>
-      <a class="feat doc-card" href="https://github.com/oernster/Inkquirer/blob/main/REQUIREMENTS.md"><h3>REQUIREMENTS</h3><p>What it does, baselined.</p></a>
-      <a class="feat doc-card" href="https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md"><h3>SETUP</h3><p>Preparing the tablet: developer mode, SSH, xovi and AppLoad.</p></a>
     </div>
   </section>
 </div>
@@ -265,6 +115,11 @@ cd Inkquirer
         <span>Inkquirer</span>
       </a>
       <nav class="footer-links">
+        <a href="./">Home</a>
+        <a href="features.html">The paper</a>
+        <a href="backup.html">Back up</a>
+        <a href="install.html">Install</a>
+        <a href="documents.html">Documents</a>
         <a href="https://github.com/oernster/Inkquirer"><svg class="gh-mark" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
         <a href="https://github.com/oernster/InkBoard">InkBoard, the dashboard</a>
         <a href="https://github.com/oernster/Inkquirer/blob/main/LICENSE">Licence (GPL-3.0)</a>
