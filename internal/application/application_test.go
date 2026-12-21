@@ -20,7 +20,7 @@ import (
 var (
 	errDown     = errors.New("down")
 	fetchedAt   = time.Date(2026, 12, 21, 7, 15, 0, 0, time.UTC)
-	topStories  = news.Category{Name: "Top stories", Feeds: []news.Feed{{Name: "Sample", URL: "https://example.com/top"}}}
+	topStories  = news.Category{Name: "Top stories", Feeds: []news.Feed{{Name: "Sample", URL: "https://example.com/top", Publisher: "Sample Press"}}}
 	science     = news.Category{Name: "Science", Feeds: []news.Feed{{Name: "One", URL: "https://example.com/one"}, {Name: "Two", URL: "https://example.com/two"}}}
 	theSections = []news.Category{topStories, science}
 )
@@ -46,10 +46,12 @@ func (l logLines) Printf(format string, args ...any) {
 type fakeSource struct {
 	stories map[string][]domain.Story
 	asked   *[]string
+	given   *[]time.Duration
 }
 
-func (f fakeSource) Stories(_ context.Context, url string) ([]domain.Story, error) {
+func (f fakeSource) Stories(ctx context.Context, url string) ([]domain.Story, error) {
 	*f.asked = append(*f.asked, url)
+	*f.given = append(*f.given, timeGiven(ctx))
 	s, ok := f.stories[url]
 	if !ok {
 		return nil, errDown
@@ -74,14 +76,35 @@ func (f fakeStore) Save(e domain.Edition) error {
 type fakePictures struct {
 	refused map[string]bool
 	asked   *[]string
+	given   *[]time.Duration
 }
 
-func (f fakePictures) Picture(_ context.Context, link string) (image.Image, error) {
+func (f fakePictures) Picture(ctx context.Context, link string) (image.Image, error) {
 	*f.asked = append(*f.asked, link)
+	*f.given = append(*f.given, timeGiven(ctx))
 	if f.refused[link] {
 		return nil, errDown
 	}
 	return image.NewRGBA(image.Rect(0, 0, 1, 1)), nil
+}
+
+// timeGiven is how long a fetch was given; zero when it was given no limit.
+func timeGiven(ctx context.Context) time.Duration {
+	if d, ok := ctx.Deadline(); ok {
+		return time.Until(d)
+	}
+	return 0
+}
+
+// boundedBy fails the test unless every fetch was given a limit no longer than
+// FetchTimeout (NFR-NET-001).
+func boundedBy(t *testing.T, given []time.Duration) {
+	t.Helper()
+	for _, d := range given {
+		if d <= 0 || d > FetchTimeout {
+			t.Fatalf("a fetch was given %v, want at most %v", d, FetchTimeout)
+		}
+	}
 }
 
 func sample(title, link, publisher string, hour int, pics ...domain.Offer) domain.Story {
@@ -95,16 +118,20 @@ func sample(title, link, publisher string, hour int, pics ...domain.Offer) domai
 // failed feed is logged and keeps its last stories; the edition is kept.
 func TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds(t *testing.T) {
 	t.Parallel()
-	asked, saved, log := []string{}, domain.Edition{}, newLog()
+	asked, given, saved, log := []string{}, []time.Duration{}, domain.Edition{}, newLog()
 	twice := append(theSections, news.Category{Name: "Again", Feeds: science.Feeds[:1]})
 	last := domain.Edition{}.Next([]domain.Fetch{{URL: science.Feeds[1].URL, Stories: []domain.Story{sample("old", "o", "", 0)}}}, fetchedAt)
 	src := fakeSource{stories: map[string][]domain.Story{
 		topStories.Feeds[0].URL: {sample("top", "t", "", 1)},
 		science.Feeds[0].URL:    {sample("one", "1", "", 1)},
-	}, asked: &asked}
+	}, asked: &asked, given: &given}
 	next := Refresh(context.Background(), src, fakeStore{saved: &saved}, log, twice, last, fetchedAt.Add(time.Hour))
 	if len(asked) != 3 {
 		t.Fatalf("asked %q, want each feed once", asked)
+	}
+	boundedBy(t, given)
+	if top := next.Section(topStories.Feeds); top[0].Publisher != "Sample Press" {
+		t.Fatalf("a catalogue feed gave its story the publisher %q", top[0].Publisher)
 	}
 	if got := next.Section(science.Feeds); len(got) != 2 || got[0].Title != "one" || got[1].Title != "old" {
 		t.Fatalf("science %+v", got)
@@ -120,7 +147,7 @@ func TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds(t *testing.T) {
 func TestAnEditionThatCannotBeKeptIsLogged(t *testing.T) {
 	t.Parallel()
 	saved, log := domain.Edition{}, newLog()
-	Refresh(context.Background(), fakeSource{asked: new([]string)}, fakeStore{saved: &saved, saveErr: errDown}, log, nil, domain.Edition{}, fetchedAt)
+	Refresh(context.Background(), fakeSource{asked: new([]string), given: new([]time.Duration)}, fakeStore{saved: &saved, saveErr: errDown}, log, nil, domain.Edition{}, fetchedAt)
 	if len(*log.lines) != 1 || !strings.Contains((*log.lines)[0], "keeping") {
 		t.Fatalf("log %q", *log.lines)
 	}
@@ -200,11 +227,13 @@ func TestAPictureFallsBackToTheNamedSize(t *testing.T) {
 	named := domain.Offer{URL: "b240", Width: 240}
 	guess := domain.Offer{URL: "b1536", Width: 1536, Guessed: true}
 	s := sample("lead", "l", "BBC News", 0, named, guess)
+	given := []time.Duration{}
 	asked, log := []string{}, newLog()
-	pics := fakePictures{refused: map[string]bool{"b1536": true}, asked: &asked}
+	pics := fakePictures{refused: map[string]bool{"b1536": true}, asked: &asked, given: &given}
 	if _, ok := Picture(context.Background(), pics, log, s, 1240); !ok || !reflect.DeepEqual(asked, []string{"b1536", "b240"}) {
 		t.Fatalf("ok %v, asked %q", ok, asked)
 	}
+	boundedBy(t, given)
 	if len(*log.lines) != 1 || !strings.Contains((*log.lines)[0], "b1536") {
 		t.Fatalf("log %q", *log.lines)
 	}

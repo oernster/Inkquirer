@@ -2,6 +2,7 @@ package domain
 
 import (
 	"errors"
+	"fmt"
 	"reflect"
 	"testing"
 	"time"
@@ -115,6 +116,73 @@ func TestThePictureIsTheSmallestThatFills(t *testing.T) {
 	}
 	if _, ok := Choose(nil, 600); ok {
 		t.Error("a story with no picture offered one")
+	}
+}
+
+// FR-022: a BBC picture the feed names at 240 px is also offered, guessed,
+// at 800, 1024 and 1536, its address changed in that one place; the lead at
+// 1240 px takes 1536 and a 200 px column the named 240. Nothing else is
+// widened: another host, a width the BBC was not measured at, an address
+// with no width.
+func TestABBCPictureIsOfferedAtItsLargerWidths(t *testing.T) {
+	t.Parallel()
+	const at = "https://ichef.bbci.co.uk/ace/standard/%d/cpsprodpb/c84d/live/sample.jpg"
+	named := Offer{URL: fmt.Sprintf(at, 240), Width: 240}
+	offers := Widen([]Offer{named})
+	want := []Offer{named}
+	for _, w := range []int{800, 1024, 1536} {
+		want = append(want, Offer{URL: fmt.Sprintf(at, w), Width: w, Guessed: true})
+	}
+	if !reflect.DeepEqual(offers, want) {
+		t.Fatalf("widened to %+v", offers)
+	}
+	if lead, _ := Choose(offers, 1240); lead.Width != 1536 {
+		t.Errorf("the lead took %+v", lead)
+	}
+	if column, _ := Choose(offers, 200); column != named {
+		t.Errorf("a column took %+v", column)
+	}
+	// The width-by-height form keeps the named proportion (measured to answer
+	// at each size, 2026-12-21).
+	const by = "https://ichef.bbci.co.uk/images/ic/%s/p0ptfyc9.jpg"
+	got := Widen([]Offer{{URL: fmt.Sprintf(by, "240x135")}})
+	want = []Offer{{URL: fmt.Sprintf(by, "240x135")}}
+	for _, s := range []struct {
+		w    int
+		size string
+	}{{800, "800x450"}, {1024, "1024x576"}, {1536, "1536x864"}} {
+		want = append(want, Offer{URL: fmt.Sprintf(by, s.size), Width: s.w, Guessed: true})
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("the width-by-height form widened to %+v", got)
+	}
+	for _, o := range []Offer{
+		{URL: "https://example.com/ace/standard/240/a.jpg", Width: 240},
+		{URL: fmt.Sprintf(at, 300), Width: 300},
+		{URL: "https://ichef.bbci.co.uk/images/a.jpg", Width: 240},
+		{URL: "https://ichef.bbci.co.uk/ace/standard/wide/a.jpg"},
+		{URL: "https://ichef.bbci.co.uk/ace/standard/240x135/a.jpg"},
+		{URL: fmt.Sprintf(by, "240")},
+		{URL: fmt.Sprintf(by, "240x0")},
+		{URL: fmt.Sprintf(by, "240xtall")},
+		{URL: fmt.Sprintf(by, "300x169")},
+	} {
+		if got := Widen([]Offer{o}); len(got) != 1 {
+			t.Errorf("%s was widened to %+v", o.URL, got)
+		}
+	}
+}
+
+// FR-018: the catalogue's name for a feed's publisher replaces the feed's own
+// title; with none named, the title stands.
+func TestACatalogueFeedIsCreditedByItsPublishersName(t *testing.T) {
+	t.Parallel()
+	own := []Story{{Publisher: "Science | Sample"}}
+	if got := Credited(own, "Sample"); got[0].Publisher != "Sample" || own[0].Publisher != "Science | Sample" {
+		t.Fatalf("credited %+v, the feed's own stories now %+v", got, own)
+	}
+	if got := Credited(own, ""); got[0].Publisher != "Science | Sample" {
+		t.Fatalf("with no name, %+v", got)
 	}
 }
 

@@ -17,7 +17,8 @@ sharing or notebooks, which it leaves alone.
 
 ## Status
 
-Phase 1 of 4 is built: the newspaper's rules, tested to 100%. Fetching, the
+Phases 1 and 2 of 4 are built: the newspaper's rules, tested to 100%;
+fetching the stories, their pictures and the edition kept on the tablet. The
 pages and the tablet follow; [ARCHITECTURE.md](ARCHITECTURE.md) lists the
 phases.
 

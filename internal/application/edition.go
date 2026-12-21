@@ -12,6 +12,9 @@ import (
 	"inkquirer/internal/domain"
 )
 
+// FetchTimeout bounds each fetch, a feed or a picture (NFR-NET-001).
+const FetchTimeout = 20 * time.Second
+
 // Kept is the edition kept on the tablet, drawn at start before the first
 // fetch (FR-016). An edition that cannot be read is logged and the paper
 // starts empty.
@@ -38,11 +41,11 @@ func Refresh(ctx context.Context, src StorySource, store EditionStore, log loggi
 				continue
 			}
 			seen[f.URL] = true
-			stories, err := src.Stories(ctx, f.URL)
+			stories, err := fetchStories(ctx, src, f.URL)
 			if err != nil {
 				log.Printf("feed %s: %v", f.Name, err)
 			}
-			fetches = append(fetches, domain.Fetch{URL: f.URL, Stories: stories, Err: err})
+			fetches = append(fetches, domain.Fetch{URL: f.URL, Stories: domain.Credited(stories, f.Publisher), Err: err})
 		}
 	}
 	next := last.Next(fetches, at)
@@ -59,7 +62,7 @@ func Refresh(ctx context.Context, src StorySource, store EditionStore, log loggi
 func Picture(ctx context.Context, pics story.Pictures, log logging.Logger, s domain.Story, width int) (img image.Image, ok bool) {
 	offer, ok := domain.Choose(s.Pictures, width)
 	for ok {
-		img, err := pics.Picture(ctx, offer.URL)
+		img, err := fetchPicture(ctx, pics, offer.URL)
 		if err == nil {
 			return img, true
 		}
@@ -67,4 +70,16 @@ func Picture(ctx context.Context, pics story.Pictures, log logging.Logger, s dom
 		offer, ok = domain.Fallback(s.Pictures, width, offer)
 	}
 	return nil, false
+}
+
+func fetchStories(ctx context.Context, src StorySource, url string) ([]domain.Story, error) {
+	ctx, cancel := context.WithTimeout(ctx, FetchTimeout)
+	defer cancel()
+	return src.Stories(ctx, url)
+}
+
+func fetchPicture(ctx context.Context, pics story.Pictures, link string) (image.Image, error) {
+	ctx, cancel := context.WithTimeout(ctx, FetchTimeout)
+	defer cancel()
+	return pics.Picture(ctx, link)
 }
