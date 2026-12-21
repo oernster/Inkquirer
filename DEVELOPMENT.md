@@ -1,9 +1,8 @@
 # Development
 
-How to work on the newspaper from source. Every command is PowerShell, run
-from the repository root unless it says otherwise. The program builds for
-the tablet; the build and deploy scripts that put it there arrive with
-phase 4 (see [ARCHITECTURE.md](ARCHITECTURE.md), section 5).
+How to work on the newspaper from source and put it on the tablet. Every
+command is PowerShell, run from the repository root unless it says
+otherwise.
 
 ## Tools
 
@@ -11,16 +10,18 @@ phase 4 (see [ARCHITECTURE.md](ARCHITECTURE.md), section 5).
 |---|---|---|
 | Go 1.26 | building and testing | https://go.dev/dl/ |
 | Git | getting the source | https://git-scm.com/ |
+| OpenSSH client (`ssh`, `scp`) | deploying to the tablet | built into Windows 10 and 11 |
 
 `staticcheck` needs no install: the gate fetches it through `go run` the first
-time, so that first run needs the network.
+time, so that first run needs the network. Deploying needs the tablet in
+developer mode with xovi and AppLoad 0.6.0, reachable over SSH by key.
 
 ## Getting the source
 
 The newspaper builds against the shared module, `remarkablepro-common`,
 which `go.mod` reaches through a `replace` directive pointing at
-`../reMarkablePro-common`; its gate script lives there too. Clone both into
-the same folder:
+`../reMarkablePro-common`; its gate, build and deploy scripts live there
+too. Clone both into the same folder:
 
 ```powershell
 git clone https://github.com/oernster/reMarkablePro-common.git
@@ -38,24 +39,158 @@ git clone https://github.com/oernster/Inkquirer.git
 
 [TESTING.md](TESTING.md) says what it runs and how to read the result.
 
-## Building for the tablet
+## The settings file
 
-The composition root is `cmd/inkquirer`. It runs only under AppLoad, which
-hands it the screen through the `QTFB_KEY` variable, so it does not run on
-the development machine. This checks that it builds for the tablet:
+The newspaper needs no settings: with none it shows the catalogue's seven
+sections. To add a "My feeds" section first among the tabs (FR-019), list
+your feeds under `feeds`, in the shape the dashboard's settings file uses;
+`settings.example.json` shows it. At most eight feeds, each with a name of
+up to 40 characters and an https address.
+
+A file that is not JSON or lists a feed that cannot be used does not stop
+the app: the screen names the file and what is wrong with it.
+
+## Building
 
 ```powershell
-$env:GOOS = 'linux'; $env:GOARCH = 'arm64'; go build -o inkquirer ./cmd/inkquirer; Remove-Item Env:GOOS, Env:GOARCH
+.\build.ps1
 ```
 
-On the tablet it keeps its files under the user's own folders, so no path
-is fixed in the code:
+The steps are the shared module's `build-app.ps1`, the one every
+reMarkablePro app runs. In order, it:
+
+1. Runs `test.ps1` (see [TESTING.md](TESTING.md)); a failure stops the build
+   with "The gate failed; nothing was built."
+2. Reads `VERSION`.
+3. Empties `build\inkquirer`.
+4. Builds `cmd/inkquirer` for `linux/arm64` with `CGO_ENABLED=0`,
+   `-trimpath` and `-ldflags "-s -w -X main.version=<VERSION>"` into
+   `build\inkquirer\inkquirer`.
+5. Draws the launcher icon with `cmd/genicon` into `build\inkquirer\icon.png`.
+6. Writes `build\inkquirer\external.manifest.json` from
+   `appload\external.manifest.json` plus the version.
+7. Lists the three files and prints "Built inkquirer <VERSION> in <folder>".
+
+Check it worked by the exit code, not the text:
+
+```powershell
+.\build.ps1; "BUILD=$LASTEXITCODE"
+```
+
+## Deploying
+
+A running binary cannot be replaced, so close the newspaper first, from its
+own menu (Close the newspaper) or over SSH:
+
+```powershell
+ssh root@<tablet address> 'pidof inkquirer && kill $(pidof inkquirer) || echo not running'
+```
+
+Then copy the build across:
+
+```powershell
+.\deploy.ps1 -Tablet <tablet address>
+```
+
+It copies the three files in `build\inkquirer` to
+`/home/root/xovi/exthome/appload/inkquirer/` (C-1), marks the binary
+executable and never touches the settings file. `-SettingsFile` uploads one
+to `/home/root/.config/inkquirer/settings.json`, replacing any there:
+
+```powershell
+.\deploy.ps1 -Tablet <tablet address> -SettingsFile <path to your settings.json>
+```
+
+To be sure the tablet runs what you built, compare the two hashes:
+
+```powershell
+(Get-FileHash build\inkquirer\inkquirer).Hash.ToLower()
+```
+
+```powershell
+ssh root@<tablet address> "sha256sum /home/root/xovi/exthome/appload/inkquirer/inkquirer"
+```
+
+Then open AppLoad on the tablet and start The Inkquirer.
+
+## Updating
+
+Close the newspaper, build, deploy without `-SettingsFile`, start it again.
+The kept edition stays where it is, so the paper opens on it before the
+first refresh lands (FR-016).
+
+## Running and the log
+
+There is no way to run it on Windows: the screen exists only inside AppLoad,
+which hands it over through the `QTFB_KEY` variable. On the tablet it keeps
+its files under the user's own folders, so no path is fixed in the code:
 
 | File | Where |
 |---|---|
-| The settings file (the owner's own feeds, optional) | `inkquirer/settings.json` in the config folder (`~/.config` on the tablet) |
-| The kept edition and its pictures | `inkquirer/edition/` in the cache folder (`~/.cache`) |
-| The log | `inkquirer/inkquirer.log` in the cache folder |
+| The settings file (optional) | `/home/root/.config/inkquirer/settings.json` |
+| The kept edition and its pictures | `/home/root/.cache/inkquirer/edition/` |
+| The log | `/home/root/.cache/inkquirer/inkquirer.log` |
+
+The log is capped as the dashboard's is, by the shared runtime
+(NFR-LOG-001):
+
+```powershell
+ssh root@<tablet address> "tail -n 40 /home/root/.cache/inkquirer/inkquirer.log"
+```
+
+Each run starts with "inkquirer <version> starting" and ends with
+"inkquirer stopping"; every failed feed, picture or story is logged with
+its reason.
+
+## Removing it
+
+These delete the app, then its settings, kept edition and log, from the
+tablet. They cannot be undone; keep a copy of your settings first if you
+want them.
+
+```powershell
+ssh root@<tablet address> "rm -r /home/root/xovi/exthome/appload/inkquirer"
+```
+
+```powershell
+ssh root@<tablet address> "rm -r /home/root/.config/inkquirer /home/root/.cache/inkquirer"
+```
+
+## When something goes wrong
+
+| What you see | Why | What to do |
+|---|---|---|
+| "Cannot reach <address> over SSH." | the tablet is asleep, off the network or the address changed | wake it, check its address, try `ssh root@<tablet address>` |
+| "Copying the app failed (is The Inkquirer still open on the tablet?)." | the binary is in use | close the newspaper, deploy again |
+| "Nothing built yet: run .\build.ps1 first." | `build\inkquirer` is empty | build first |
+| A test passes having run nothing | the anti-virus quarantined the test binary | see the top of [TESTING.md](TESTING.md) |
+| "Settings need attention" | the settings file is not JSON or lists a feed that cannot be used | the screen names the file and the fault; fix it and deploy with `-SettingsFile` |
+
+## The icon and the fonts
+
+The launcher icon is a small front page drawn by `cmd/genicon` at build
+time with the painter's own code (`paint.Icon`): the masthead "Ink", a red
+picture and lines of text, 512 by 512 on a transparent ground (the size
+AppLoad's own apps use, `screens.IconSize`). DejaVu Sans 2.37 and DejaVu
+Serif 2.37 are embedded from the shared module's `ui/canvas/fonts`, with
+their licence beside them.
+
+## Versioning
+
+`VERSION` holds the only version. The binary receives it through
+`-ldflags -X` against `var version` in `cmd/inkquirer/main.go` (`-X` cannot
+reach a `const`); the build also writes it into the manifest.
+
+## Cutting a release
+
+1. Bump `VERSION`.
+2. Write the release notes in `NOTES.md` (kept out of git).
+3. `.\build.ps1` and read the exit code.
+4. Deploy and check the change on the tablet.
+5. Commit, tag and push.
+
+There is no packaged download: a release is the tagged source, built as
+above.
 
 ## Standing rules
 
@@ -69,3 +204,5 @@ is fixed in the code:
 - A golden image is redrawn only for a deliberate change, then looked at
   against the mock-ups before it is kept ([TESTING.md](TESTING.md)).
 
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the layers and
+[TESTING.md](TESTING.md) for the gate.

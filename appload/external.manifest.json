@@ -1,0 +1,8 @@
+{
+  "id": "inkquirer",
+  "name": "The Inkquirer",
+  "description": "A newspaper from news feeds: a page per section, pictures and the full story a tap away.",
+  "application": "inkquirer",
+  "qtfb": true,
+  "supportsRotation": true
+}

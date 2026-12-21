@@ -1,11 +1,11 @@
 # Architecture
 
-Status: phases 1 to 3 of 4 built and gate-green: the newspaper's rules
+Status: all four phases built and gate-green: the newspaper's rules
 (domain), what it does with them (application); fetching the stories,
 their pictures and the edition kept on the tablet (infrastructure); the
 section pages in both layouts, the tabs, tap to read, the corner menu and
-turning with the tablet (ui). Putting it on the tablet is phase 4 (section
-5); what is still open is in section 6.
+turning with the tablet (ui); the AppLoad launcher with its build and
+deploy (section 5). What is still open is in section 6.
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md) (baselined,
 version 1, with amendment 1) and the approved page layouts in
@@ -62,6 +62,8 @@ internal/ui/
   app                       the run loop: draws, refreshes every 30 minutes,
                             loads the pictures, answers taps and turns
 cmd/inkquirer               the composition root
+cmd/genicon                 writes the launcher icon the painter draws
+appload/                    the AppLoad manifest: "The Inkquirer" (C-1)
 tests/structural            the shared guards over this tree
 tests/tabs                  the real catalogue's names against the tabs
 ```
@@ -145,6 +147,8 @@ falling due while a story or the menu is open still happen.
 | `ui/canvas` | drawing, with DejaVu Sans and DejaVu Serif (bold, italic) |
 | `ui/screens` | the menu, the story page, the menu control and its tap margin (`MenuHit`) |
 | `testkit` | the golden image check and the fake screen |
+| `infrastructure/genicon`, `ui/screens.IconSize` | writing the launcher icon at AppLoad's size |
+| `build-app.ps1`, `deploy-app.ps1` | the steps `build.ps1` and `deploy.ps1` run |
 | `archtest` | the structural guards |
 | `gate.ps1` | the gate `test.ps1` runs |
 
@@ -173,12 +177,16 @@ falling due while a story or the menu is open still happen.
    larger sizes and the edition kept on the tablet.
 3. The pages: the section pages in both layouts, the tabs, tap to read, the
    corner menu and turning with the tablet (this phase).
-4. On the tablet: the AppLoad launcher, deploying and the owner's check.
+4. On the tablet: the AppLoad launcher, deploying and the owner's check
+   (this phase).
 
 ## 6. Open
 
-- That the tablet's time zone is set, which the dates rely on, is checked
-  on the tablet in phase 4.
+- The dates and times follow the tablet's own zone, which was measured on
+  2026-12-21 as UTC (`/etc/localtime` is `Universal`; xochitl runs with no
+  `TZ`). That is right for the UK in winter and an hour behind in summer;
+  the dashboard has a `timeZone` setting for this. How the newspaper should
+  learn the owner's zone awaits the owner's ruling.
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;
 [DEVELOPMENT.md](DEVELOPMENT.md) says how to build it.

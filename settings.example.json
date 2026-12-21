@@ -1,0 +1,5 @@
+{
+  "feeds": [
+    { "name": "Example feed", "url": "https://example.com/feed.xml" }
+  ]
+}

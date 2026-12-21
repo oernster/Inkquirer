@@ -93,7 +93,7 @@ their names on one row and equal across two.
 `internal/ui/paint` draws the section page in each layout with pictures at
 hand, with none and with pictures still coming; the portrait page stale
 with "My feeds"; an empty section; the menu, a story page and the fault
-screen. Each frame must match its golden image in `testdata` pixel for
+screen; the launcher icon, its corners transparent. Each frame must match its golden image in `testdata` pixel for
 pixel (the shared `testkit.Golden`); the goldens were inspected against
 LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg when written. It also checks a
 picture cropped about its centre and a page drawn the same twice.
