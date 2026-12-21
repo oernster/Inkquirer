@@ -11,6 +11,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"syscall"
 	"time"
 
@@ -30,10 +31,6 @@ import (
 	"inkquirer/internal/ui/layout"
 	"inkquirer/internal/ui/paint"
 )
-
-// version is set at build time from the VERSION file (-ldflags -X); -X can
-// only reach a var.
-var version = "0.0.0-dev"
 
 const (
 	appName      = "inkquirer"
@@ -63,7 +60,7 @@ func run() int {
 	if err := log.KeepStderr(); err != nil {
 		log.Printf("keeping stderr: %v", err)
 	}
-	log.Printf("%s %s starting", appName, version)
+	log.Printf("%s %s starting", appName, strings.TrimSpace(inkquirer.Version))
 
 	// Without the key there is no window to say anything in, so the log is
 	// the only place this can be read.
@@ -80,7 +77,7 @@ func run() int {
 		return 1
 	}
 	defer screen.Close()
-	info, err := screens.NewInfo(inkquirer.Manifest, inkquirer.Logo, "", inkquirer.Licence, inkquirer.LicenceAddress)
+	info, err := screens.NewInfo(screens.Files{Manifest: inkquirer.Manifest, Logo: inkquirer.Logo, Subtitle: "", Version: inkquirer.Version, Licence: inkquirer.Licence, Address: inkquirer.LicenceAddress})
 	if err != nil {
 		log.Printf("about: %v", err)
 	}

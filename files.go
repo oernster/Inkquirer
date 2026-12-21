@@ -22,5 +22,11 @@ var Logo []byte
 //go:embed LICENSE
 var Licence string
 
+// Version is the VERSION file's text: the one place the app's version is
+// written, read here by About and the log alike.
+//
+//go:embed VERSION
+var Version string
+
 // LicenceAddress is where Licence is published.
 const LicenceAddress = "https://www.gnu.org/licenses/gpl-3.0.html"
