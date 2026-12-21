@@ -15,6 +15,9 @@ import (
 // FetchTimeout bounds each fetch, a feed or a picture (NFR-NET-001).
 const FetchTimeout = 20 * time.Second
 
+// RefreshEvery is the time between two editions (FR-014).
+const RefreshEvery = 30 * time.Minute
+
 // Kept is the edition kept on the tablet, drawn at start before the first
 // fetch (FR-016). An edition that cannot be read is logged and the paper
 // starts empty.

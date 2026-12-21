@@ -20,6 +20,8 @@ const (
 	CreditsPrefix = "Stories: "
 	CreditsSuffix = ". Pictures belong to their publishers."
 	creditsJoin   = ", "
+	// NoStories stands in for the lead on a section with no stories yet.
+	NoStories = "No stories in this section yet"
 )
 
 // Tab is one section's tab; Marked is the section on screen (FR-002).

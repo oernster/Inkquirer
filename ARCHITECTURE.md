@@ -1,10 +1,11 @@
 # Architecture
 
-Status: phases 1 and 2 of 4 built and gate-green: the newspaper's rules
+Status: phases 1 to 3 of 4 built and gate-green: the newspaper's rules
 (domain), what it does with them (application); fetching the stories,
-their pictures and the edition kept on the tablet (infrastructure). The
-pages and the tablet come in the phases listed in section 5; what is still
-open is in section 6.
+their pictures and the edition kept on the tablet (infrastructure); the
+section pages in both layouts, the tabs, tap to read, the corner menu and
+turning with the tablet (ui). Putting it on the tablet is phase 4 (section
+5); what is still open is in section 6.
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md) (baselined,
 version 1, with amendment 1) and the approved page layouts in
@@ -23,6 +24,9 @@ version 1, with amendment 1) and the approved page layouts in
 | I-6 | Code the dashboard already has is shared through `remarkablepro-common`, never copied (C-5) | review; the shared pieces are listed in section 3 |
 | I-7 | Every fetch, a feed or a picture, gives up after 20 s (NFR-NET-001) | `internal/application/application_test.go` (`boundedBy`, over every fetch the fakes see) |
 | I-8 | A tracking pixel is never fetched | `internal/infrastructure/stories/stories_test.go` (`TestThePictureIsLookedForInTurn`) |
+| I-9 | A panic while drawing, refreshing or loading pictures is logged and said on the screen; it never ends the paper | `internal/ui/app/loop_test.go` (`TestAFaultIsShownNotFatal`) |
+| I-10 | Every section name of the real catalogue fits its tab whole, in both layouts, with "My feeds" or without | `tests/tabs/tabs_test.go` |
+| I-11 | The section pages, the menu, a story page and the fault screen draw exactly as their goldens | `internal/ui/paint/paint_test.go`, through the shared `testkit.Golden` |
 
 ## 2. Layers
 
@@ -45,7 +49,21 @@ internal/infrastructure/
   keep                      EditionStore: the edition as one JSON file, its
                             pictures kept beside it; Pictures, the picture
                             source that reads a kept picture before fetching
+  settings                  SettingsStore: the owner's own feeds from the
+                            settings file
+internal/ui/
+  layout                    the page's geometry in each layout, from the
+                            mock-ups: masthead, tabs (TabCells), the lead,
+                            the story slots and the rules; the size table
+  paint                     the painter: the section page (Page, Tabs), the
+                            fault screen and Fit (a picture cropped to its
+                            space); the menu and story page are the shared
+                            screens' with the paper's labels
+  app                       the run loop: draws, refreshes every 30 minutes,
+                            loads the pictures, answers taps and turns
+cmd/inkquirer               the composition root
 tests/structural            the shared guards over this tree
+tests/tabs                  the real catalogue's names against the tabs
 ```
 
 ### 2.1 Where a story's picture comes from
@@ -89,6 +107,24 @@ Measured on 2026-12-21 over the whole catalogue with each section's lead at
 picture offered was drawn (48), 5.5 MB kept (NFR-STORE-001 allows 50 MiB);
 drawn again, none was fetched.
 
+### 2.3 The run loop
+
+`app.Run` reads the owner's feeds (a broken settings file is a fault screen
+that names it), draws the kept edition's front page at once (FR-004,
+FR-016), then refreshes straight away and every 30 minutes after (FR-014).
+One goroutine loads pictures: every section's in both layouts, the page on
+screen first, then its layout's other sections, then the other layout's. A
+picture arrives fitted to its space; the loop redraws when one belongs to
+the page on screen. Until then the space is held blank (FR-011), so a page
+never waits on the network. A picture that could not be had leaves its
+story without one and is tried again at the next refresh; one the edition
+no longer shows is let go.
+
+A tap is read against the layout on screen: the menu control (with the
+shared 24 px margin), then a tab, then a story's box, which opens the
+shared story screen until Back or its timeout (FR-012, FR-013). Refreshes
+falling due while a story or the menu is open still happen.
+
 ## 3. What comes from the shared module
 
 | Shared piece | Used for |
@@ -103,6 +139,12 @@ drawn again, none was fetched.
 | `infrastructure/markup` | finding a picture in an item's HTML |
 | `infrastructure/picture` | fetching a picture as sent (`Bytes`) and decoding it within the paper's own limits |
 | `infrastructure/atomic` | writing the edition file whole or not at all |
+| `infrastructure/feeds` (`Entry`, `Listed`) | the settings file's `feeds` key, in the dashboard's shape |
+| `infrastructure/article` | a story page's text (FR-012) |
+| `infrastructure/qtfb`, `infrastructure/runtime` | the screen, the log and the clock |
+| `ui/canvas` | drawing, with DejaVu Sans and DejaVu Serif (bold, italic) |
+| `ui/screens` | the menu, the story page, the menu control and its tap margin (`MenuHit`) |
+| `testkit` | the golden image check and the fake screen |
 | `archtest` | the structural guards |
 | `gate.ps1` | the gate `test.ps1` runs |
 
@@ -119,20 +161,25 @@ drawn again, none was fetched.
 | The lead | the first story with a picture, else the first story | always the newest story | FR-006; a page with no pictures still has a lead, its text taking the picture's space (FR-011) |
 | A repeated link | the newest copy kept | the first feed's copy | the section is newest first, so the copy kept is the one shown first |
 | A failed feed | keeps its last stories; a feed no section holds is dropped | the whole edition refused | FR-015; one broken feed must not blank a section |
+| Drawing and pictures | the page drawn at once, pictures loaded after on one goroutine, in memory | fetching a page's pictures before drawing it | a slow publisher must not hold the page; the kept files make the second load quick |
+| Text placement | measured off the mock-ups (`LeadTop`, `HeadTop`, `SummaryGap`, `Foot`) | baselines derived from the font sizes | the first goldens set the summary against the rule beneath it; the mock-ups leave 20 px |
+| The real catalogue in UI tests | a sample catalogue in the painter's tests; the real names checked from `tests/tabs` | importing the catalogue into the UI's tests | the UI never reads an adapter (I-1), tests included |
 
 ## 5. Phases
 
 1. The rules and what the paper does with them.
 2. Fetching: the stories with their pictures from each feed, the BBC's
-   larger sizes and the edition kept on the tablet (this phase).
+   larger sizes and the edition kept on the tablet.
 3. The pages: the section pages in both layouts, the tabs, tap to read, the
-   corner menu and turning with the tablet.
+   corner menu and turning with the tablet (this phase).
 4. On the tablet: the AppLoad launcher, deploying and the owner's check.
 
 ## 6. Open
 
-- A picture refused or not fetched is tried again each time its page is
-  drawn; phase 3 draws first and fetches after, so a page never waits on it.
+- The masthead's subtitle is 38 px, as both mock-ups set it, below
+  NFR-LEGIBLE-001's 52 px; it awaits the owner's ruling.
+- That the tablet's time zone is set, which the dates rely on, is checked
+  on the tablet in phase 4.
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;
 [DEVELOPMENT.md](DEVELOPMENT.md) says how to build it.

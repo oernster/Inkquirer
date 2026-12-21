@@ -17,10 +17,11 @@ sharing or notebooks, which it leaves alone.
 
 ## Status
 
-Phases 1 and 2 of 4 are built: the newspaper's rules, tested to 100%;
-fetching the stories, their pictures and the edition kept on the tablet. The
-pages and the tablet follow; [ARCHITECTURE.md](ARCHITECTURE.md) lists the
-phases.
+Phases 1 to 3 of 4 are built: the newspaper's rules, tested to 100%;
+fetching the stories, their pictures and the edition kept on the tablet; the
+section pages in both layouts, the tabs, tap to read, the corner menu and
+turning with the tablet, each checked against golden images. Putting it on
+the tablet follows; [ARCHITECTURE.md](ARCHITECTURE.md) lists the phases.
 
 ## Test
 

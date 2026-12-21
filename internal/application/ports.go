@@ -7,12 +7,20 @@ package application
 import (
 	"context"
 
+	"remarkablepro-common/domain/news"
+
 	"inkquirer/internal/domain"
 )
 
 // StorySource reads one feed's stories, each with its picture sizes on offer.
 type StorySource interface {
 	Stories(ctx context.Context, url string) ([]domain.Story, error)
+}
+
+// SettingsStore reads the owner's own feeds from the settings file (FR-019):
+// none when there is no file; an error names what is wrong with one.
+type SettingsStore interface {
+	OwnFeeds() ([]news.Feed, error)
 }
 
 // EditionStore keeps the latest edition on the tablet (FR-016).

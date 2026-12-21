@@ -21,7 +21,7 @@ newspaper uses it. Run both after changing the shared module.
 every reMarkablePro repository runs. It runs these in order, stopping at
 the first failure:
 
-1. `gofmt -l` over `internal` and `tests`: nothing may be listed.
+1. `gofmt -l` over `cmd`, `internal` and `tests`: nothing may be listed.
 2. `go vet ./...` on this machine.
 3. `go vet ./...` for `linux/arm64`, the tablet.
 4. `staticcheck` (fetched through `go run` on first use).
@@ -39,6 +39,7 @@ passed.
 | `internal/domain` | 100% | reachable with no network, no device and no clock |
 | `internal/application` | 100% | the same, through hand-written fakes of its ports |
 | `internal/infrastructure` | none | it needs an HTTP server and a disk; its suites use a local test server and a temporary folder; the lines left are failures a healthy disk does not give (the HTML parser failing on a string, a JSON encoding error, a pictures folder that cannot be listed) |
+| `internal/ui` | none | measured at 94.5% (`app`), 98.0% (`paint`) and 100% (`layout`); the run loop's lines left are a story page that fails to compose, the context ending while the settings fault shows and a picture load cancelled mid-batch, each a race the fake screen cannot time |
 
 ## What each suite proves
 
@@ -79,6 +80,39 @@ picture is looked for in: Media RSS, the full HTML, the description; a
 tracking pixel passed over for the picture after it; a video, an address
 that is not https or an unreadable width giving nothing.
 
+`internal/infrastructure/settings` reads the owner's feeds in the file's
+order, ignoring keys it does not read (FR-019); a missing file and one listing no
+feeds each give none without a fault; a file that is not JSON, lists a feed
+without an https address or cannot be read is an error naming the file.
+
+`internal/ui/layout` checks both geometries: every box inside the page and
+none overlapping, six story slots in landscape (four with a picture) and
+four in portrait, the size table against NFR-LEGIBLE-001, the tabs sized to
+their names on one row and equal across two.
+
+`internal/ui/paint` draws the section page in each layout with pictures at
+hand, with none and with pictures still coming; the portrait page stale
+with "My feeds"; an empty section; the menu, a story page and the fault
+screen. Each frame must match its golden image in `testdata` pixel for
+pixel (the shared `testkit.Golden`); the goldens were inspected against
+LAYOUT-MOCKUP.svg and PORTRAIT-MOCKUP.svg when written. It also checks a
+picture cropped about its centre and a page drawn the same twice.
+
+`internal/ui/app` runs the paper on the shared fake screen with a painter
+that writes what it drew: the kept edition shown first, then the fetched
+one, the next refresh in 30 minutes (FR-004, FR-014, FR-016); a tab showing
+its section (FR-003); the lead and a further story opening their story
+pages, Back returning (FR-012, FR-013); the menu's Back and Close (FR-017);
+a turn redrawing in portrait with taps read against it (FR-020); a picture
+pending, then drawn, one that cannot be had leaving its story without
+(FR-011); a broken settings file shown with the menu still closing; a panic
+drawing or loading pictures shown, not fatal; the run ending with the
+window, the context or the menu.
+
+`tests/tabs` lays the real catalogue's section names, with "My feeds" and
+without, into the tabs of both layouts: each fits whole, landscape on one
+row (FR-002, FR-021).
+
 `internal/infrastructure/keep` keeps an edition and reads the same edition
 back; starts empty without a fault when nothing is kept; refuses another
 format; fetches a picture once, then reads it from the folder; fetches
@@ -100,7 +134,12 @@ never looked in, a video taken for a picture, any image taken for a picture,
 kept picture never written, the standard limits used in place of the
 paper's; after amendment 1 NPR's sizes never added, NPR asked for wider than
 the original, the original's width not read from the address, the exact
-mark not required, the byte limit back at 2 MiB) and the test that covers it was seen to fail. `tests/structural` was seen to fail with a domain file taking
+mark not required, the byte limit back at 2 MiB; in phase 3 a tab tap ignored, Close on the
+menu not closing, a turn not redrawing, the lead not tappable, arriving
+pictures not drawn, the picture loader's recover removed, a missing
+settings file taken as a fault, the tabs measured at half their width, the
+summary's foot margin dropped) and the test that covers it was seen to
+fail. `tests/structural` was seen to fail with a domain file taking
 `time.Now` as a value.
 
 ## What the tests never do
@@ -109,6 +148,16 @@ They never reach the network, the tablet or the clock: times are fixed in
 each test and the owner's zone is London's. The infrastructure suites talk
 to a server on this machine (the shared `testkit`) and write only to a
 temporary folder.
+
+## Golden images
+
+A deliberate change to a page is drawn again with `-update`, then each
+image in `internal/ui/paint/testdata` is looked at against the mock-ups
+before it is kept:
+
+```powershell
+go test ./internal/ui/paint/ -update
+```
 
 ## Running part of the suite
 

@@ -1,9 +1,9 @@
 # Development
 
 How to work on the newspaper from source. Every command is PowerShell, run
-from the repository root unless it says otherwise. There is nothing to put
-on a tablet yet: the build and deploy scripts arrive with phase 4 (see
-[ARCHITECTURE.md](ARCHITECTURE.md), section 5).
+from the repository root unless it says otherwise. The program builds for
+the tablet; the build and deploy scripts that put it there arrive with
+phase 4 (see [ARCHITECTURE.md](ARCHITECTURE.md), section 5).
 
 ## Tools
 
@@ -38,6 +38,25 @@ git clone https://github.com/oernster/Inkquirer.git
 
 [TESTING.md](TESTING.md) says what it runs and how to read the result.
 
+## Building for the tablet
+
+The composition root is `cmd/inkquirer`. It runs only under AppLoad, which
+hands it the screen through the `QTFB_KEY` variable, so it does not run on
+the development machine. This checks that it builds for the tablet:
+
+```powershell
+$env:GOOS = 'linux'; $env:GOARCH = 'arm64'; go build -o inkquirer ./cmd/inkquirer; Remove-Item Env:GOOS, Env:GOARCH
+```
+
+On the tablet it keeps its files under the user's own folders, so no path
+is fixed in the code:
+
+| File | Where |
+|---|---|
+| The settings file (the owner's own feeds, optional) | `inkquirer/settings.json` in the config folder (`~/.config` on the tablet) |
+| The kept edition and its pictures | `inkquirer/edition/` in the cache folder (`~/.cache`) |
+| The log | `inkquirer/inkquirer.log` in the cache folder |
+
 ## Standing rules
 
 - A rule the paper follows is written as a requirement in REQUIREMENTS.md
@@ -47,3 +66,6 @@ git clone https://github.com/oernster/Inkquirer.git
   shared, never copied.
 - The domain and application layers stay at 100% coverage; each new rule
   gets a test, then the rule is taken out to see the test fail.
+- A golden image is redrawn only for a deliberate change, then looked at
+  against the mock-ups before it is kept ([TESTING.md](TESTING.md)).
+
