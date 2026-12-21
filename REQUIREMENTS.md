@@ -1,9 +1,9 @@
 # Inkquirer: Requirements
 
 Status: baselined 2026-12-21, version 1, with amendment 1 (2026-12-21;
-Appendix D) and amendment 2 (choosing sources, approved by the owner
-2026-12-21). OQ-7 is open. A change from here on arrives as a
-numbered amendment with its reason.
+Appendix D), amendment 2 (choosing sources, approved by the owner
+2026-12-21) and amendment 3 (more feeds, approved by the owner 2026-12-21).
+A change from here on arrives as a numbered amendment with its reason.
 
 ## 1. Introduction
 
@@ -339,9 +339,10 @@ the line.
 The newspaper shall fill each section from the feeds of chosen sources only
 (narrowing FR-005) and give a tab only to a section with at least one such
 feed.
-Acceptance: with The Guardian off, World draws on BBC and NPR, Technology
-and Sport on BBC alone; with BBC off, Top stories has no tab and Technology
-and Sport draw on The Guardian alone.
+Acceptance: with The Guardian off, World draws on BBC, NPR and The
+Independent, Sport on BBC and The Independent; with BBC and The Guardian
+off, Top stories draws on The Independent and NPR, UK on The Independent
+alone. With every source but NASA off, only Science has a tab.
 
 **FR-029 Fetching a source turned on** (Must; added by amendment 2)
 The newspaper shall fetch only the feeds of chosen sources; when the owner
@@ -454,12 +455,10 @@ for at the width they fill, falling back to the width the feed names
 (FR-022, FR-023, formerly OQ-6); New Scientist's pictures are taken up
 to 4 MiB and NPR's are asked for at the size they fill (amendment 1).
 
-Open:
+Open: none.
 
-- OQ-7 (owner; raised by amendment 2): Top stories draws on BBC News alone,
-  so turning BBC off takes the front page away (FR-028). Should front-page
-  feeds of other publishers join the shared catalogue, each measured as
-  dashboard FR-042 requires before it goes in?
+- OQ-7 (raised by amendment 2) is closed by amendment 3: front-page feeds
+  of other publishers joined the catalogue, each measured first.
 
 ## Appendix C: Traceability
 
@@ -497,3 +496,18 @@ drawn from the BBC alone.
 - 1.3: choosing feed by feed is out of scope.
 - 3.4: the settings file holds the sources turned off, written by the app.
 - OQ-7 raised: front-page feeds beyond the BBC's.
+
+### Amendment 3: more feeds (approved by the owner 2026-12-21)
+
+Reason: with BBC and The Guardian off, Top stories had no feed and Sport
+and Technology none either (OQ-7). Thirty-five candidate feeds were
+measured through the paper's own story, picture and article readers; eight
+from publishers already in the catalogue passed and were added: the front
+pages of The Guardian, The Independent and NPR to Top stories; The
+Independent to World, Technology, Sport and Business; NPR to Technology.
+New publishers that passed (iNews, Metro, the Mirror, the Evening
+Standard, Wired) wait, since the sources screen shows eight choices and
+the catalogue's six publishers with My feeds take seven.
+
+- FR-028: acceptance restated for the wider catalogue.
+- OQ-7 closed.
