@@ -68,8 +68,11 @@ type Deps struct {
 	Log       logging.Logger
 	Painters  Painters
 	Screen    Screen
-	// After waits; time.After in production.
+	// After waits, waking a tablet that sleeps; awake.Keeper's After in
+	// production.
 	After func(time.Duration) <-chan time.Time
+	// Awake keeps the tablet from sleeping until release is called.
+	Awake func() (release func())
 	// Info is what the menu's About and Licence show (FR-017 amendment 8).
 	Info screens.Info
 }
@@ -107,6 +110,7 @@ func (a *App) Run(ctx context.Context) {
 	a.draw()
 	a.load(ctx)
 	refresh := func() <-chan time.Time {
+		defer a.d.Awake()()
 		a.guard(func() {
 			a.ed = application.Refresh(ctx, a.d.Stories, a.d.Store, a.d.Log, a.sections, a.ed, a.d.Now())
 		})
@@ -201,6 +205,7 @@ func (a *App) storyAt(g layout.Geometry, p image.Point) (domain.Story, bool) {
 // (FR-012, FR-013); refreshes due meanwhile still happen.
 func (a *App) read(ctx context.Context, s domain.Story, next <-chan time.Time, refresh func() <-chan time.Time) (bool, <-chan time.Time) {
 	full := func() story.View {
+		defer a.d.Awake()()
 		v, err := story.Compose(ctx, a.d.Articles, a.d.StoryPictures, a.d.Local, s.Headline)
 		if err != nil {
 			a.d.Log.Printf("story %s: %v", s.Link, err)

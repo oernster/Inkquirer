@@ -234,6 +234,7 @@ func start(t *testing.T, options ...func(*Deps)) *rig {
 			r.waits <- d
 			return r.ticks
 		},
+		Awake: (&testkit.Holds{}).Hold,
 	}
 	for _, o := range options {
 		o(&d)

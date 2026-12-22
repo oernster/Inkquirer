@@ -285,7 +285,10 @@ Acceptance: from a Sport story, Back shows the Sport page with Sport marked.
 
 **FR-014 Refresh** (Must; interval decided 2026-12-21)
 The newspaper shall fetch a new edition at start and then every 30 minutes,
-drawing it once every section is fetched.
+drawing it once every section is fetched. The tablet sleeps within seconds of
+the last touch, which stops the newspaper; so it is woken for each edition that
+falls due and kept awake while an edition, a picture or a story is fetched
+(Decision, 2026-12-22).
 Acceptance: a run of two hours fetches four editions after the first.
 
 **FR-015 Failed feed** (Must)
@@ -513,7 +516,7 @@ Tests named "common" live in the `reMarkablePro-common` module.
 | FR-011 | `TestAPageHoldsTheLeadAndAsManyMoreAsFit` (`internal/domain/domain_test.go`); `TestAPictureThatCannotBeHadOrKept` (`internal/infrastructure/keep/keep_test.go`); `TestPicturesArriveAfterThePage` (`internal/ui/app/loop_test.go`); `TestANewLeadGetsItsPictureWhenASourceTurnsOff` (`internal/ui/app/sources_test.go`) |
 | FR-012 | `TestTappingAStoryOpensItAndBackReturns` (`internal/ui/app/loop_test.go`); `TestAFurtherStoryOpensFromItsSlot` (`internal/ui/app/loop_test.go`); `TestTheMenuStoryAndFaultMatchTheirGoldens` (`internal/ui/paint/paint_test.go`) |
 | FR-013 | `TestTappingAStoryOpensItAndBackReturns` (`internal/ui/app/loop_test.go`) |
-| FR-014 | `TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds` (`internal/application/application_test.go`); `TestThePaperOpensOnTheKeptEditionThenRefreshes` (`internal/ui/app/loop_test.go`) |
+| FR-014 | `TestTheTabletIsHeldAwakeWhileFetching` (`internal/ui/app/awake_test.go`); `TestAWaitWakesTheTablet` (common `infrastructure/awake/awake_test.go`); `TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds` (`internal/application/application_test.go`); `TestThePaperOpensOnTheKeptEditionThenRefreshes` (`internal/ui/app/loop_test.go`) |
 | FR-015 | `TestRefreshFetchesEachFeedOnceAndKeepsFailedFeeds` (`internal/application/application_test.go`); `TestAFailedFeedKeepsItsLastStories` (`internal/domain/domain_test.go`) |
 | FR-016 | `TestTheKeptEditionIsReadAtStart` (`internal/application/application_test.go`); `TestAnOldSectionIsMarkedStale` (`internal/application/application_test.go`); `TestAFailedFeedKeepsItsLastStories` (`internal/domain/domain_test.go`); `TestTheKeptEditionIsTheOneSaved` (`internal/infrastructure/keep/keep_test.go`); `TestPicturesAreKeptWhileTheEditionOffersThem` (`internal/infrastructure/keep/keep_test.go`); `TestThePaperOpensOnTheKeptEditionThenRefreshes` (`internal/ui/app/loop_test.go`); `TestPicturesArriveAfterThePage` (`internal/ui/app/loop_test.go`) |
 | FR-017 | `TestTheMenuGoesBackOrClosesThePaper` (`internal/ui/app/loop_test.go`); `TestTheMenuShowsAboutAndLicence` (`internal/ui/app/loop_test.go`); `TestTheMenuStoryAndFaultMatchTheirGoldens` (`internal/ui/paint/paint_test.go`); `TestEveryMenuLabelFitsItsButton` (`internal/ui/paint/paint_test.go`) |

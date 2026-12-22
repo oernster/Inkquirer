@@ -92,12 +92,14 @@ func (a *App) load(ctx context.Context) {
 		}
 	}
 	ctx, a.stop = context.WithCancel(ctx)
-	go a.fetch(ctx, todo, a.loaded)
+	go a.fetch(ctx, todo, a.loaded, a.d.Awake())
 }
 
-// fetch loads each group's pictures and hands them over a group at a time.
-// A panic is handed over as a fault, so it reaches the screen.
-func (a *App) fetch(ctx context.Context, groups [][]job, out chan<- batch) {
+// fetch loads each group's pictures and hands them over a group at a time,
+// then lets the tablet sleep. A panic is handed over as a fault, so it reaches
+// the screen.
+func (a *App) fetch(ctx context.Context, groups [][]job, out chan<- batch, release func()) {
+	defer release()
 	defer func() {
 		if p := recover(); p != nil {
 			select {

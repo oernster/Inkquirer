@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"remarkablepro-common/infrastructure/article"
+	"remarkablepro-common/infrastructure/awake"
 	"remarkablepro-common/infrastructure/feeds"
 	"remarkablepro-common/infrastructure/picture"
 	"remarkablepro-common/infrastructure/qtfb"
@@ -95,6 +96,7 @@ func run() int {
 	client := &http.Client{Timeout: application.FetchTimeout}
 	store := keep.New(filepath.Join(cacheDir, editionDir))
 	clock := runtime.SystemClock{}
+	keeper := awake.New(appName, log)
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
 	app.New(app.Deps{
@@ -110,7 +112,8 @@ func run() int {
 		Log:           log,
 		Painters:      app.Painters{Landscape: landscape, Portrait: portrait},
 		Screen:        screen,
-		After:         time.After,
+		After:         keeper.After,
+		Awake:         keeper.Hold,
 		Info:          info,
 	}).Run(ctx)
 	log.Printf("%s stopping", appName)

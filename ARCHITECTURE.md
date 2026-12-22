@@ -124,7 +124,8 @@ drawn again, none was fetched.
 
 `app.Run` reads the settings (a broken file is a fault screen that names
 it) and keeps the sections of the sources on (FR-028), then draws the kept edition's front page at once (FR-004,
-FR-016), then refreshes straight away and every 30 minutes after (FR-014).
+FR-016), then refreshes straight away and every 30 minutes after (FR-014),
+waking the tablet when it sleeps and keeping it awake while it fetches.
 One goroutine loads pictures: every section's in both layouts, the page on
 screen first, then its layout's other sections, then the other layout's. A
 picture arrives fitted to its space; the loop redraws when one belongs to
@@ -166,6 +167,7 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | `infrastructure/feeds` (`Entry`, `Listed`) | the settings file's `feeds` key, in the dashboard's shape |
 | `infrastructure/jsonkey` | saving `sourcesOff` while keeping every other key, as the dashboard saves its feed |
 | `infrastructure/article` | a story page's text (FR-012) |
+| `infrastructure/awake` | waking the tablet for a refresh, keeping it awake while fetching |
 | `infrastructure/qtfb`, `infrastructure/runtime` | the screen, the log and the clock |
 | `ui/theme` | the colours, `On` choosing black or white on each |
 | `ui/canvas` | drawing, `Fit` cropping a picture to its space, with DejaVu Sans and DejaVu Serif (bold, italic) |
