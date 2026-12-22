@@ -44,37 +44,6 @@ func TestTheSourcesAreListedInTheOrderFirstNamed(t *testing.T) {
 	}
 }
 
-// FR-026, FR-027: a tap turns a source off, a second turns it on; the last
-// source on cannot be turned off.
-func TestASourceTurnsOffAndOnButTheLastStaysOn(t *testing.T) {
-	t.Parallel()
-	off, refused := Toggle(sampleNames, nil, "Gamma")
-	if refused || !slices.Equal(off, []string{"Gamma"}) {
-		t.Fatalf("turning Gamma off gave %v, refused %v", off, refused)
-	}
-	off, _ = Toggle(sampleNames, off, "Alpha")
-	if !slices.Equal(off, []string{"Alpha", "Gamma"}) {
-		t.Errorf("the choice is not kept in screen order: %v", off)
-	}
-	on, refused := Toggle(sampleNames, off, "Gamma")
-	if refused || !slices.Equal(on, []string{"Alpha"}) {
-		t.Errorf("turning Gamma on gave %v, refused %v", on, refused)
-	}
-	if none, _ := Toggle(sampleNames, on, "Alpha"); none != nil {
-		t.Errorf("every source on is %#v, want none", none)
-	}
-	if !slices.Equal(off, []string{"Alpha", "Gamma"}) {
-		t.Errorf("turning on changed the choice it was given: %v", off)
-	}
-	last := []string{"Alpha", "Beta", "Gamma"}
-	if got, refused := Toggle(sampleNames, last, ownName); !refused || !slices.Equal(got, last) {
-		t.Errorf("turning off the last source gave %v, refused %v", got, refused)
-	}
-	if got := On(sampleNames, last); !slices.Equal(got, []bool{false, false, false, true}) {
-		t.Errorf("on %v", got)
-	}
-}
-
 // FR-028: sections hold only feeds of sources on; a section left empty goes.
 func TestSectionsHoldOnlyTheSourcesOn(t *testing.T) {
 	t.Parallel()
@@ -93,24 +62,5 @@ func TestSectionsHoldOnlyTheSourcesOn(t *testing.T) {
 	}
 	if got := Chosen(sampleSections, ownName, nil); len(got) != len(sampleSections) || len(got[1].Feeds) != 2 {
 		t.Errorf("with every source on: %v", got)
-	}
-}
-
-// FR-031: a saved choice the sections cannot use is dropped and said.
-func TestASavedChoiceThatCannotBeUsedIsDropped(t *testing.T) {
-	t.Parallel()
-	off, ignored := Usable(sampleNames, []string{"Gamma", "Example Times", "Alpha", "Gamma"})
-	if !slices.Equal(off, []string{"Alpha", "Gamma"}) || !slices.Equal(ignored, []string{"Example Times", "Gamma"}) {
-		t.Errorf("off %v, ignored %v", off, ignored)
-	}
-	all := []string{ownName, "Gamma", "Beta", "Alpha"}
-	if off, ignored := Usable(sampleNames, all); off != nil || !slices.Equal(ignored, all) {
-		t.Errorf("every source off gave off %v, ignored %v", off, ignored)
-	}
-	if off, ignored := Usable(sampleNames, nil); off != nil || ignored != nil {
-		t.Errorf("nothing saved gave off %v, ignored %v", off, ignored)
-	}
-	if off, _ := Usable(nil, []string{"Alpha"}); off != nil {
-		t.Errorf("with no sources at all: %v", off)
 	}
 }

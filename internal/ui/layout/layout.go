@@ -40,7 +40,6 @@ const (
 	// PublisherPx names a story's publisher on the rule above it, the size
 	// of the credits it repeats (amendment 6).
 	PublisherPx = CreditsPx
-	FaultPx     = 64
 )
 
 // The masthead's baselines, the same in both layouts. With the subtitle at
@@ -80,13 +79,6 @@ const PictureGap = 20
 const (
 	TabGap      = 12
 	TabBaseline = 58
-)
-
-// FaultTitleY is the fault screen's title baseline; its detail follows at
-// most FaultLines lines.
-const (
-	FaultTitleY = 600
-	FaultLines  = 6
 )
 
 // Rule is a straight line across the page.

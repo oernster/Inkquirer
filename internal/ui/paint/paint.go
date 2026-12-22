@@ -6,16 +6,11 @@ package paint
 
 import (
 	"image"
-	"image/draw"
 	"slices"
 
-	xdraw "golang.org/x/image/draw"
-
 	"remarkablepro-common/application/story"
-	"remarkablepro-common/domain/text"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
-	"remarkablepro-common/ui/theme"
 
 	"inkquirer/internal/application"
 	"inkquirer/internal/ui/layout"
@@ -100,38 +95,8 @@ func (p *Painter) StoryPages(v story.View) int { return p.screens.StoryPages(v) 
 // Fault draws a screen that states a problem in words, so a failure is never
 // a blank or frozen page. The menu button stays, so the paper can be closed.
 func (p *Painter) Fault(title, detail string) *image.RGBA {
-	c := p.newFrame()
-	mid := p.g.Width / 2
-	c.Text(title, mid, layout.FaultTitleY, layout.FaultPx, true, theme.Black, canvas.Middle)
-	lines := text.WrapWords(detail, c.Fits(p.g.Width-2*p.g.Margin, layout.ReadingPx, false), layout.FaultLines)
-	for i, line := range lines {
-		c.Text(line, mid, layout.FaultTitleY+(i+2)*layout.SummaryStep, layout.ReadingPx, false, theme.Black, canvas.Middle)
-	}
-	screens.MenuControl(c, p.g.MenuControl)
-	return c.Img
+	return p.screens.Fault(title, detail, p.g.MenuControl)
 }
 
 // newFrame starts a white frame the size of the painter's layout.
 func (p *Painter) newFrame() canvas.Canvas { return canvas.NewWhite(p.fonts, p.g.Width, p.g.Height) }
-
-// Fit is img cut to size's shape about its centre and scaled to size: a
-// picture filling its space on the page, as a newspaper crops one. An empty
-// picture gives a white one.
-func Fit(img image.Image, size image.Point) *image.RGBA {
-	out := image.NewRGBA(image.Rectangle{Max: size})
-	draw.Draw(out, out.Bounds(), image.NewUniform(theme.White), image.Point{}, draw.Src)
-	b := img.Bounds()
-	if b.Empty() || size.X <= 0 || size.Y <= 0 {
-		return out
-	}
-	crop := b
-	if b.Dx()*size.Y > b.Dy()*size.X {
-		w := b.Dy() * size.X / size.Y
-		crop = image.Rect(b.Min.X+(b.Dx()-w)/2, b.Min.Y, b.Min.X+(b.Dx()-w)/2+w, b.Max.Y)
-	} else {
-		h := b.Dx() * size.Y / size.X
-		crop = image.Rect(b.Min.X, b.Min.Y+(b.Dy()-h)/2, b.Max.X, b.Min.Y+(b.Dy()-h)/2+h)
-	}
-	xdraw.BiLinear.Scale(out, out.Bounds(), img, crop, draw.Over, nil)
-	return out
-}

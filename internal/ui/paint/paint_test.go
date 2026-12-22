@@ -128,7 +128,7 @@ func atHand(s domain.Story, size image.Point) Picture {
 	if !s.HasPicture() {
 		return Picture{}
 	}
-	return Picture{Image: Fit(picture, size)}
+	return Picture{Image: canvas.Fit(picture, size)}
 }
 
 func pending(s domain.Story, _ image.Point) Picture { return Picture{Pending: s.HasPicture()} }
@@ -182,30 +182,6 @@ func TestTheSourcesScreenMatchesItsGoldens(t *testing.T) {
 	}
 	for name, g := range layouts {
 		testkit.Golden(t, "sources-"+name, painterIn(t, g).Toggles(application.SourcesTitle, labels, on, application.KeepOneNote))
-	}
-}
-
-// A picture is cut to its space's shape about its centre: a picture four
-// columns wide fitted to a square keeps its two middle columns.
-func TestAPictureIsCroppedAboutItsCentre(t *testing.T) {
-	t.Parallel()
-	cols := []color.RGBA{{255, 0, 0, 255}, {0, 255, 0, 255}, {0, 0, 255, 255}, {255, 255, 0, 255}}
-	wide := image.NewRGBA(image.Rect(0, 0, 400, 100))
-	for x := range 400 {
-		for y := range 100 {
-			wide.Set(x, y, cols[x/100])
-		}
-	}
-	got := Fit(wide, image.Pt(100, 100))
-	if l, r := got.RGBAAt(5, 50), got.RGBAAt(94, 50); l.G < 200 || r.B < 200 {
-		t.Errorf("kept %v at the left and %v at the right", l, r)
-	}
-	tall := Fit(image.NewRGBA(image.Rect(0, 0, 100, 400)), image.Pt(200, 100))
-	if tall.Rect.Size() != image.Pt(200, 100) {
-		t.Errorf("a tall picture fitted to %v", tall.Rect)
-	}
-	if blank := Fit(image.NewRGBA(image.Rectangle{}), image.Pt(10, 10)); blank.RGBAAt(5, 5) != (color.RGBA{255, 255, 255, 255}) {
-		t.Error("an empty picture was not white")
 	}
 }
 

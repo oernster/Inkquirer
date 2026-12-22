@@ -94,7 +94,7 @@ func Draw(ctx context.Context, d Deps) ([]Shot, error) {
 				return
 			}
 			if img, ok := application.Picture(ctx, d.Pictures, d.Log, s, space.Dx()); ok {
-				fitted[s.Title] = redact(fonts, paint.Fit(img, space.Size()))
+				fitted[s.Title] = redact(fonts, canvas.Fit(img, space.Size()))
 			}
 		}
 		if v.Page.HasLead {

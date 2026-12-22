@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"remarkablepro-common/domain/news"
+	"remarkablepro-common/infrastructure/kept"
 	"remarkablepro-common/infrastructure/picture"
 
 	"inkquirer/internal/domain"
@@ -134,8 +135,8 @@ func TestPicturesAreKeptWhileTheEditionOffersThem(t *testing.T) {
 	if len(asked) != 1 {
 		t.Fatalf("fetched %q, want once", asked)
 	}
-	kept := filepath.Join(s.dir, picturesDir, pictureName("https://example.com/240.jpg"))
-	if err := os.WriteFile(kept, []byte("damaged"), 0o644); err != nil {
+	file := filepath.Join(s.dir, picturesDir, kept.Name("https://example.com/240.jpg"))
+	if err := os.WriteFile(file, []byte("damaged"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := pics.Picture(context.Background(), "https://example.com/240.jpg"); err != nil || len(asked) != 2 {
@@ -148,7 +149,7 @@ func TestPicturesAreKeptWhileTheEditionOffersThem(t *testing.T) {
 		t.Fatal(err)
 	}
 	left, _ := os.ReadDir(filepath.Join(s.dir, picturesDir))
-	if len(left) != 1 || left[0].Name() != pictureName("https://example.com/240.jpg") {
+	if len(left) != 1 || left[0].Name() != kept.Name("https://example.com/240.jpg") {
 		t.Fatalf("kept after the save: %v", left)
 	}
 	if len(lines) != 0 {

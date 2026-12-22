@@ -3,6 +3,7 @@ package application
 import (
 	"remarkablepro-common/application/catalogue"
 	"remarkablepro-common/application/logging"
+	"remarkablepro-common/domain/choice"
 	"remarkablepro-common/domain/news"
 
 	"inkquirer/internal/domain"
@@ -31,7 +32,7 @@ type Sources struct {
 func LoadSources(st Settings, cat []news.Category, log logging.Logger) Sources {
 	all := catalogue.Categories(st.Own, cat)
 	names := domain.SourceNames(all, catalogue.OwnFeeds)
-	off, ignored := domain.Usable(names, st.SourcesOff)
+	off, ignored := choice.Usable(names, st.SourcesOff)
 	if len(ignored) > 0 {
 		log.Printf("settings: sources turned off but ignored: %v", ignored)
 	}
@@ -44,7 +45,7 @@ func (s Sources) Sections() []news.Category {
 }
 
 // On reports, in screen order, whether each source is on.
-func (s Sources) On() []bool { return domain.On(s.Names, s.Off) }
+func (s Sources) On() []bool { return choice.On(s.Names, s.Off) }
 
 // Tap answers a tap on source i of the screen: the source turned on or off
 // and the choice saved (FR-026); the last source on left on (FR-027); a
@@ -56,7 +57,7 @@ func (s Sources) Tap(store SettingsStore, log logging.Logger, i int) (next Sourc
 	if i < 0 || i >= len(s.Names) {
 		return next, false
 	}
-	off, refused := domain.Toggle(s.Names, s.Off, s.Names[i])
+	off, refused := choice.Toggle(s.Names, s.Off, s.Names[i])
 	if refused {
 		next.Note = KeepOneNote
 		return next, false

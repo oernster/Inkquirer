@@ -4,7 +4,9 @@ import (
 	"context"
 	"fmt"
 	"image"
+
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/canvas"
 
 	"inkquirer/internal/application"
 	"inkquirer/internal/domain"
@@ -113,7 +115,7 @@ func (a *App) fetch(ctx context.Context, groups [][]job, out chan<- batch) {
 			}
 			b.pics[j.key] = nil
 			if ok {
-				b.pics[j.key] = paint.Fit(img, j.key.size)
+				b.pics[j.key] = canvas.Fit(img, j.key.size)
 			}
 		}
 		select {

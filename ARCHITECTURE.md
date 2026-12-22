@@ -40,8 +40,8 @@ internal/domain             the rules: Story and its picture Offers, Choose and
                             Merge (a section), Arrange (the lead and the
                             stories after it), Credits, Edition (each feed's
                             last stories) and Next, Section, Updated, Stale;
-                            the sources (SourceNames, Toggle, Usable,
-                            Chosen: the sections from sources on)
+                            the sources (SourceNames, Chosen: the sections
+                            from sources on)
 internal/application        what the paper does: Refresh (fetch an edition,
                             keep it), Kept (the edition at start), Picture
                             (fetch a picture, falling back), ComposePage (a
@@ -63,9 +63,8 @@ internal/ui/
                             mock-ups: masthead, tabs (TabCells), the lead,
                             the story slots and the rules; the size table
   paint                     the painter: the section page (Page, Tabs), the
-                            fault screen and Fit (a picture cropped to its
-                            space); the menu, the sources screen and the
-                            story page are the shared screens' with the
+                            fault screen; the menu, the sources screen and
+                            the story page are the shared screens' with the
                             paper's labels
   app                       the run loop: draws, refreshes every 30 minutes,
                             loads the pictures, answers taps and turns
@@ -153,6 +152,7 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | Shared piece | Used for |
 |---|---|
 | `domain/news` | `Feed` (with the catalogue's publisher), `Category`, `Headline` and `NewestFirstBy`, the order a section's stories take |
+| `domain/choice` | which sources are on: the choice as saved, a tap on one, the last one staying (FR-027, FR-031) |
 | `domain/freshness` | when the masthead's "Updated" time turns red (FR-016), by the rule the dashboard uses |
 | `application/catalogue` | the sections: "My feeds" first, then the catalogue's categories (FR-002, FR-019) |
 | `application/stamp` | the masthead's date and its "Updated" line |
@@ -161,12 +161,14 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | `infrastructure/feeds` | the RSS parser (`FetchChannel`, `Headline`) and the catalogue |
 | `infrastructure/markup` | finding a picture in an item's HTML |
 | `infrastructure/picture` | fetching a picture as sent (`Bytes`) and decoding it within the paper's own limits |
+| `infrastructure/kept` | the kept pictures: read from the folder before the network, those no longer offered removed |
 | `infrastructure/atomic` | writing the edition file whole or not at all |
 | `infrastructure/feeds` (`Entry`, `Listed`) | the settings file's `feeds` key, in the dashboard's shape |
 | `infrastructure/jsonkey` | saving `sourcesOff` while keeping every other key, as the dashboard saves its feed |
 | `infrastructure/article` | a story page's text (FR-012) |
 | `infrastructure/qtfb`, `infrastructure/runtime` | the screen, the log and the clock |
-| `ui/canvas` | drawing, with DejaVu Sans and DejaVu Serif (bold, italic) |
+| `ui/theme` | the colours, `On` choosing black or white on each |
+| `ui/canvas` | drawing, `Fit` cropping a picture to its space, with DejaVu Sans and DejaVu Serif (bold, italic) |
 | `ui/screens` | the menu, the toggle screen (`Toggles`, `Session.Toggle`), the story page, About and Licence, whose Back returns to the menu (`Session.MenuWith`, FR-017 amendment 8), the menu control and its tap margin (`MenuHit`) |
 | `testkit` | the golden image check and the fake screen |
 | `infrastructure/genicon`, `ui/screens.IconSize` | the logo scaled into the launcher icon at AppLoad's size |
