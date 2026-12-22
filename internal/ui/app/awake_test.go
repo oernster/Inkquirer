@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"image"
 	"testing"
 	"time"
 
@@ -12,7 +13,22 @@ import (
 	"inkquirer/internal/domain"
 )
 
-// heldStories and heldArticles note how many holds there are when asked.
+// heldPictures, heldStories and heldArticles note how many holds there are
+// when asked.
+type heldPictures struct {
+	fakePictures
+	holds *testkit.Holds
+	seen  chan int
+}
+
+func (h heldPictures) Picture(ctx context.Context, link string) (image.Image, error) {
+	select {
+	case h.seen <- h.holds.Held():
+	default: // the first picture asked for has said it
+	}
+	return h.fakePictures.Picture(ctx, link)
+}
+
 type heldStories struct {
 	application.StorySource
 	holds *testkit.Holds
@@ -52,17 +68,17 @@ func letGo(t *testing.T, holds *testkit.Holds, after string) {
 func TestTheTabletIsHeldAwakeWhileFetching(t *testing.T) {
 	t.Parallel()
 	holds, gate := &testkit.Holds{}, make(chan struct{})
-	feeds, texts := make(chan int, 1), make(chan int, 1)
+	pics, feeds, texts := make(chan int, 1), make(chan int, 1), make(chan int, 1)
 	r := start(t, func(d *Deps) {
 		d.Awake = holds.Hold
 		d.Store.(*store).kept = kept(storyOf("Kept", true))
-		d.Pictures = fakePictures{gate: gate}
+		d.Pictures = heldPictures{fakePictures{gate: gate}, holds, pics}
 		d.Stories = heldStories{StorySource: d.Stories, holds: holds, seen: feeds}
 		d.Articles = heldArticles{holds, texts}
 	})
 	r.expect(t, "page:Top stories:Kept:0:1")
-	if holds.Held() == 0 {
-		t.Error("asleep while a picture is fetched")
+	if held := <-pics; held != 1 {
+		t.Errorf("%d holds while a picture is fetched", held)
 	}
 	close(gate)
 	r.expect(t, "page:Top stories:Kept:1:0")
