@@ -5,8 +5,8 @@ Status: all four phases built and gate-green: the newspaper's rules
 their pictures and the edition kept on the tablet (infrastructure); the
 section pages in both layouts, the tabs, tap to read, the corner menu and
 turning with the tablet (ui); the AppLoad launcher with its build and
-deploy (section 5); choosing the sources by publisher (amendment 2). What
-is still open is in section 6.
+deploy (section 5); choosing the sources by publisher (amendment 2). How
+the tablet's time zone is kept is in section 6.
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md) (baselined,
 version 1, with amendment 1) and the approved page layouts in
@@ -202,7 +202,7 @@ story a section's lead, whose picture was fetched only at a smaller size.
 4. On the tablet: the AppLoad launcher, deploying and the check by hand
    (this phase).
 
-## 6. Open
+## 6. The time zone
 
 - The dates and times follow the tablet's own zone, read by Go from
   `/etc/localtime` (xochitl runs with no `TZ`). Decision
@@ -210,7 +210,8 @@ story a section's lead, whose picture was fetched only at a smaller size.
   Measured that day: the zone was UTC by default; once set, a Go program
   on the tablet read 1 July noon UTC as 13:00 BST. `/etc` on the Paper Pro
   is an overlay held in memory, so the zone is lost at reboot until a
-  xovi pre-start script sets it again (DEVELOPMENT.md, "The time zone").
+  xovi pre-start script sets it again (DEVELOPMENT.md, "The time zone");
+  with the shared module's autostart that happens by itself.
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;
 [DEVELOPMENT.md](DEVELOPMENT.md) says how to build it.
