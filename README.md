@@ -78,6 +78,11 @@ cd Inkquirer
 ./deploy.sh <tablet address>
 ```
 
+After a reMarkable software update, AppLoad does not come back until xovi is
+set up again:
+[After a reMarkable software update](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#after-a-remarkable-software-update)
+gives the steps.
+
 ## Test
 
 ```powershell
