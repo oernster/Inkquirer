@@ -17,7 +17,7 @@ newspaper uses it. Run both after changing the shared module.
 .\test.ps1
 ```
 
-On Linux and macOS, `./test.sh` runs the same gate through `gate.sh`.
+On macOS and Linux, `./test.sh` runs the same gate through `gate.sh`.
 
 `test.ps1` runs the shared module's `gate.ps1` over this tree, the gate
 every reMarkablePro repository runs. It runs these in order, stopping at
@@ -41,12 +41,12 @@ passed.
 | `internal/domain` | 100% | reachable with no network, no device and no clock |
 | `internal/application` | 100% | the same, through hand-written fakes of its ports |
 | `internal/infrastructure` | none | it needs an HTTP server and a disk; its suites use a local test server and a temporary folder; the lines left are failures a healthy disk does not give (the HTML parser failing on a string, a JSON encoding error, a pictures folder that cannot be listed) |
-| `internal/ui` | none | measured at 94.5% (`app`), 98.0% (`paint`) and 100% (`layout`); the run loop's lines left are a story page that fails to compose, the context ending while the settings fault shows and a picture load cancelled mid-batch, each a race the fake screen cannot time |
+| `internal/ui` | none | measured at 97.0% (`app`), 94.7% (`paint`) and 100% (`layout`); the run loop's lines left are a story page that fails to compose, the context ending while the settings fault shows and a picture load cancelled mid-batch, each a race the fake screen cannot time |
 
 ## What each suite proves
 
-`internal/domain` holds each requirement's acceptance example: a section
-the feeds taking turns, newest first within each, with a repeated link once (FR-005); stories with no link
+`internal/domain` holds each requirement's acceptance example: a section's
+feeds taking turns, newest first within each, with a story told twice shown once (FR-005); stories with no link
 never taken for one another; the first story with a picture leading, the
 first story leading when none has one, at most the room given after it
 (FR-006, FR-007, FR-011); each publisher credited once, in order (FR-018);

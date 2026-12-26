@@ -2,7 +2,7 @@
 
 How to work on the newspaper from source and put it on the tablet. Every
 command is PowerShell, run from the repository root unless it says
-otherwise. Every script also has a twin for Linux and macOS, run from a terminal:
+otherwise. Every script also has a twin for macOS and Linux, run from a terminal:
 `test.sh`, `build.sh`, `deploy.sh <tablet address> [settings file]` and
 `common.sh --check`. Each runs the same steps as its `.ps1` and builds the
 same binary; the shared module's `gate.sh`, `build-app.sh` and
@@ -65,7 +65,7 @@ server whether it exists, without cloning.
 
 ## The settings file
 
-The newspaper needs no settings: with none it shows the catalogue's seven
+The newspaper needs no settings: with none it shows the catalogue's eight
 sections. To add a "My feeds" section first among the tabs (FR-019), list
 your feeds under `feeds`, in the shape the dashboard's settings file uses;
 `settings.example.json` shows it. At most eight feeds, each with a name of

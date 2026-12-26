@@ -40,7 +40,7 @@ Out of scope (decided, not deferred):
 |---|---|
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
-| Section | One of the dashboard catalogue's categories (Top stories, UK, World, Technology, Science, Sport, Business), plus "My feeds" when the user lists any |
+| Section | One of the dashboard catalogue's categories (Top stories, UK, World, Technology, Science, Environment, Sport, Business), plus "My feeds" when the user lists any |
 | Section page | The page showing one section's stories |
 | Lead story | The first story on a section page, drawn largest with its picture |
 | Edition | One fetch of every section's feeds and their pictures, kept until the next |
@@ -339,7 +339,7 @@ credits with "BBC, New Scientist".
 Where the settings file lists feeds of the user's (as the dashboard's
 `feeds` key), the newspaper shall add a "My feeds" section, first among the
 tabs.
-Acceptance: a settings file listing two feeds shows eight tabs, My feeds
+Acceptance: a settings file listing two feeds shows nine tabs, My feeds
 first.
 
 **FR-025 Sources screen** (Must; added by amendment 2)
@@ -348,8 +348,8 @@ list every publisher in the catalogue, in the order the catalogue first
 names them, then "My feeds" where the user lists feeds (FR-019), each
 marked as chosen or not, followed by Back.
 Acceptance: with nothing turned off and no feeds of the user's, the screen
-lists BBC, The Guardian, The Independent, NPR, New Scientist and NASA, all
-marked chosen, then Back.
+lists the catalogue's eleven publishers, BBC first, all marked chosen, then
+Back.
 
 **FR-026 Turning a source on or off** (Must; added by amendment 2)
 When the user taps a source on the sources screen, the newspaper shall
@@ -370,8 +370,8 @@ The newspaper shall fill each section from the feeds of chosen sources only
 feed.
 Acceptance: with The Guardian off, World draws on BBC, NPR and The
 Independent, Sport on BBC and The Independent; with BBC and The Guardian
-off, Top stories draws on The Independent and NPR, UK on The Independent
-alone. With every source but NASA off, only Science has a tab.
+off, Top stories draws on The Independent and NPR, UK on The Independent, The i
+Paper, Metro, The Mirror and The Standard. With every source but NASA off, only Science has a tab.
 
 **FR-029 Fetching a source turned on** (Must; added by amendment 2)
 The newspaper shall fetch only the feeds of chosen sources; when the user
@@ -440,7 +440,7 @@ measured 3.3 MB on 2026-12-21.
 
 ### 3.3 External interfaces
 
-- The dashboard's feed catalogue: 18 RSS feeds in seven categories, each
+- The dashboard's feed catalogue: 33 RSS feeds in eight categories, each
   measured on 2026-12-21 to give headlines with links and readable article
   text.
 - The publishers' article pages, read as the dashboard reads them.
@@ -528,8 +528,8 @@ Tests named "common" live in the `reMarkablePro-common` module.
 | FR-018 | `TestASectionPageIsWorded` (`internal/application/application_test.go`); `TestCreditsNameEachPublisherOnce` (`internal/domain/domain_test.go`); `TestACatalogueFeedIsCreditedByItsPublishersName` (`internal/domain/domain_test.go`); `TestASectionPageMatchesItsGolden` (`internal/ui/paint/paint_test.go`) |
 | FR-019 | `TestThePaperOpensOnTopStories` (`internal/application/application_test.go`); `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestTheUsersFeedsAreRead` (`internal/infrastructure/settings/settings_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
 | FR-025 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestTheSourcesAreListedInTheOrderFirstNamed` (`internal/domain/sources_test.go`); `TestTheSourcesScreenMatchesItsGoldens` (`internal/ui/paint/paint_test.go`); `TestEverySourceNameFitsItsButton` (`tests/tabs/tabs_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
-| FR-026 | `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`); `TestASourceTurnsOffAndOnButTheLastStaysOn` (`internal/domain/sources_test.go`); `TestTheSourcesTurnedOffAreSavedAndReadBack` (`internal/infrastructure/settings/settings_test.go`); `TestTheSavedChoiceIsTheOneThePaperStartsWith` (`internal/ui/app/sources_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
-| FR-027 | `TestTheLastSourceStaysOn` (`internal/application/sources_test.go`); `TestASourceTurnsOffAndOnButTheLastStaysOn` (`internal/domain/sources_test.go`); `TestTheSourcesScreenMatchesItsGoldens` (`internal/ui/paint/paint_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
+| FR-026 | `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`); `TestANameTurnsOffAndOnButTheLastStaysOn` (common `domain/choice/choice_test.go`); `TestTheSourcesTurnedOffAreSavedAndReadBack` (`internal/infrastructure/settings/settings_test.go`); `TestTheSavedChoiceIsTheOneThePaperStartsWith` (`internal/ui/app/sources_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
+| FR-027 | `TestTheLastSourceStaysOn` (`internal/application/sources_test.go`); `TestANameTurnsOffAndOnButTheLastStaysOn` (common `domain/choice/choice_test.go`); `TestTheSourcesScreenMatchesItsGoldens` (`internal/ui/paint/paint_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
 | FR-028 | `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`); `TestSectionsHoldOnlyTheSourcesOn` (`internal/domain/sources_test.go`); `TestANewLeadGetsItsPictureWhenASourceTurnsOff` (`internal/ui/app/sources_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
 | FR-029 | `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
 | FR-030 | `TestAChoiceThatCannotBeSavedIsKeptAndSaid` (`internal/application/sources_test.go`) |

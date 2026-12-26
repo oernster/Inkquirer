@@ -9,7 +9,7 @@ deploy (section 5); choosing the sources by publisher (amendment 2). How
 the tablet's time zone is kept is in section 6.
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md) (baselined,
-version 1, with amendment 1) and the approved page layouts in
+version 1, with its amendments) and the approved page layouts in
 [LAYOUT-MOCKUP.svg](LAYOUT-MOCKUP.svg) (landscape) and
 [PORTRAIT-MOCKUP.svg](PORTRAIT-MOCKUP.svg) (portrait).
 
@@ -173,7 +173,7 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | `ui/canvas` | drawing, `Fit` cropping a picture to its space, with DejaVu Sans and DejaVu Serif (bold, italic) |
 | `ui/screens` | the menu, the toggle screen (`Toggles`, `Session.Toggle`), the story page, About and Licence, whose Back returns to the menu (`Session.MenuWith`, FR-017 amendment 8), the menu control and its tap margin (`MenuHit`) |
 | `testkit` | the golden image check and the fake screen |
-| `infrastructure/genicon`, `ui/screens.IconSize` | the logo scaled into the launcher icon at AppLoad's size |
+| `infrastructure/genicon`, `ui/screens` (`IconSize`) | the logo scaled into the launcher icon at AppLoad's size |
 | `build-app.ps1`, `deploy-app.ps1` and their `.sh` twins | the steps `build.ps1` and `deploy.ps1` (or `build.sh` and `deploy.sh`) run |
 | `archtest` | the structural guards |
 | `gate.ps1`, `gate.sh` | the gate `test.ps1` (or `test.sh`) runs |
@@ -189,7 +189,7 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | Telling feeds apart | `Feed.Same`, by name and address | comparing whole feeds | the dashboard saves a choice by name and address; with the publisher added, a whole comparison would no longer find it |
 | A kept picture | the bytes as sent, read again through the same limits | the decoded picture encoded again | no quality lost; a file grown or damaged on disk is refused like a bad download |
 | The lead | the first story with a picture, else the first story | always the newest story | FR-006; a page with no pictures still has a lead, its text taking the picture's space (FR-011) |
-| A repeated link | the copy taken first kept | every copy shown | the feeds take turns (FR-005 amendment 7), so the copy kept is the one shown first; a copy already taken does not spend its feed's turn |
+| A repeated story (FR-005 amendment 13) | the copy taken first kept | every copy shown | the feeds take turns (FR-005 amendment 7), so the copy kept is the one shown first; a copy already taken does not spend its feed's turn |
 | A failed feed | keeps its last stories; a feed no section holds is dropped | the whole edition refused | FR-015; one broken feed must not blank a section |
 | Drawing and pictures | the page drawn at once, pictures loaded after on one goroutine, in memory | fetching a page's pictures before drawing it | a slow publisher must not hold the page; the kept files make the second load quick |
 | The subtitle | 52 px like all reading text, the masthead's baselines moved up to make room (shared by both layouts) | the mock-ups' 38 px | NFR-LEGIBLE-001 exempts only credits and captions; decided 2026-12-21: 52 px, with the mock-ups brought in line |
@@ -202,9 +202,8 @@ story a section's lead, whose picture was fetched only at a smaller size.
 2. Fetching: the stories with their pictures from each feed, the BBC's
    larger sizes and the edition kept on the tablet.
 3. The pages: the section pages in both layouts, the tabs, tap to read, the
-   corner menu and turning with the tablet (this phase).
-4. On the tablet: the AppLoad launcher, deploying and the check by hand
-   (this phase).
+   corner menu and turning with the tablet.
+4. On the tablet: the AppLoad launcher, deploying and the check by hand.
 
 ## 6. The time zone
 

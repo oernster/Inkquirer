@@ -8,12 +8,19 @@ page, drawn by the app's own painter with
 blurred and marked; on the tablet they show in full. Held the other way
 round, the tablet shows the [portrait page](docs/inkquirer-portrait.png).*
 
-An RSS based newspaper for the reMarkable Paper Pro. It reads 32 feeds from
+An RSS based newspaper for the reMarkable Paper Pro. It reads 33 feeds from
 11 publishers (BBC, The Guardian, The Independent, The i Paper, Metro, The
 Mirror, The Standard, NPR, Wired, New Scientist and NASA) and mixes them on
 every page: a front page plus seven sections, with pictures in colour and
 the full text of any story a tap away. Each story carries its publisher's
-name; any publisher can be turned off from the corner menu.
+name and appears once on a page; any publisher can be turned off from the corner menu.
+
+> **Commercial licences available.** Inkquirer is free and open source under
+> GPL-3.0. If those terms do not suit what you are building, such as a
+> closed-source product, a commercial licence can be bought from me separately.
+> It covers my own code; third-party libraries, the stories and the pictures keep
+> their own terms. See
+> [commercial licensing](https://ernster.dev/commercial-licensing.html).
 
 **For:** anyone with a reMarkable Paper Pro in developer mode, with xovi
 and AppLoad, who wants a paper to read rather than a list of headlines.
@@ -43,7 +50,7 @@ AppLoad. In outline:
 3. Install xovi and AppLoad with remagic, a community installer, built from
    a fork at a fixed commit:
    [SETUP.md step 6](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#6-install-xovi-and-appload)
-   gives the commands for Windows, Linux and macOS.
+   gives the commands for Windows, macOS and Linux.
 4. Clone this repository and run its build and deploy scripts. The shared
    module, [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common),
    is fetched beside it automatically the first time.
@@ -69,7 +76,7 @@ Set-Location Inkquirer
 .\deploy.ps1 -Tablet <tablet address>
 ```
 
-On Linux and macOS:
+On macOS and Linux:
 
 ```sh
 git clone https://github.com/oernster/Inkquirer.git
@@ -100,6 +107,16 @@ gives the steps.
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 
+## Supporting the project
+
+Inkquirer is free and stays free: no paid tier, no licence key and nothing held
+back behind a donation. If you enjoy it, a drink for the author supports the work
+on this and the other free apps.
+
+<a href="https://www.paypal.com/ncp/payment/M7XJUDDW6MMA8"><img src="docs/donate-large.png" alt="Donate to Inkquirer" width="120"></a>
+
 ## Licence
 
-GPL-3.0; see [LICENSE](LICENSE).
+GPL-3.0; see [LICENSE](LICENSE). A commercial licence for my own code is also
+available, separately from the open-source licence: see
+[commercial licensing](https://ernster.dev/commercial-licensing.html).
