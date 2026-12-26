@@ -203,6 +203,11 @@ feed's stories go newest first; the feeds go in the order of their newest
 story; each turn takes every feed's next story not already taken.
 Acceptance: given a feed with stories at 10:00, 09:00 and 08:00 and another
 at 02:00 and 01:00, the page lists 10:00, 02:00, 09:00, 01:00, 08:00.
+Amendment 13: a story counts as already on the page when it has the link or
+the description of one there; so it does when it has the title of one
+published less than 12 hours from it. Capitals and spacing are ignored.
+Acceptance: two stories with different links and titles but one description
+appear once; two episodes of a programme, one title a week apart, both appear.
 
 **FR-006 Lead story** (Must)
 The newspaper shall draw the first story with a picture as the lead story:
@@ -504,7 +509,7 @@ Tests named "common" live in the `reMarkablePro-common` module.
 | FR-002 | `TestASectionPageIsWorded` (`internal/application/application_test.go`); `TestTabsAreSizedToTheirNamesInEachRow` (`internal/ui/layout/layout_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
 | FR-003 | `TestATabShowsItsSection` (`internal/ui/app/loop_test.go`) |
 | FR-004 | `TestThePaperOpensOnTopStories` (`internal/application/application_test.go`); `TestThePaperOpensOnTheKeptEditionThenRefreshes` (`internal/ui/app/loop_test.go`); `TestTheSavedChoiceIsTheOneThePaperStartsWith` (`internal/ui/app/sources_test.go`) |
-| FR-005 | `TestASectionIsNewestFirstWithEachLinkOnce` (`internal/domain/domain_test.go`); `TestFeedsTakeTurns` (`internal/domain/domain_test.go`) |
+| FR-005 | `TestASectionIsNewestFirstWithEachLinkOnce` (`internal/domain/domain_test.go`); `TestFeedsTakeTurns` (`internal/domain/domain_test.go`); `TestAStoryToldTwiceIsOnThePageOnce` (`internal/domain/domain_test.go`); `TestWhatCountsAsARepeat` (common `domain/news/repeats_test.go`) |
 | FR-006 | `TestASectionPageIsWorded` (`internal/application/application_test.go`); `TestTheFirstStoryWithAPictureLeads` (`internal/domain/domain_test.go`) |
 | FR-007 | `TestAPageHoldsTheLeadAndAsManyMoreAsFit` (`internal/domain/domain_test.go`); `TestEachLayoutHoldsTheStoriesItsMockUpDraws` (`internal/ui/layout/layout_test.go`) |
 | FR-008 | `TestEachLayoutHoldsTheStoriesItsMockUpDraws` (`internal/ui/layout/layout_test.go`) |
@@ -686,3 +691,12 @@ the space; each edition removes the pictures it no longer offers, so the
 folder does not grow from one to the next. A whole edition measured 5.5 MB.
 
 - NFR-STORE-001: retired. NFR-PIC-001 still bounds each picture.
+
+### Amendment 13: a story told twice (2026-12-26)
+
+Reason: a feed was measured publishing one story twice, under two links and
+two titles with one description, so matching links alone let both through. A
+title alone is not enough: a BBC programme's episodes share its name.
+
+- FR-005: a repeated description counts as the same story; so does a title
+  repeated within 12 hours.

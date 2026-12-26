@@ -61,6 +61,26 @@ func TestStoriesWithoutALinkAreNeverTakenForOneAnother(t *testing.T) {
 	}
 }
 
+// FR-005 amendment 13: one story published twice under two addresses and two
+// titles, its description the same, is on the page once; so is one two feeds
+// give the same title. The feed's turn goes to its next story.
+func TestAStoryToldTwiceIsOnThePageOnce(t *testing.T) {
+	t.Parallel()
+	told := func(s Story, description string) Story {
+		s.Description = description
+		return s
+	}
+	first := []Story{
+		told(story("storm: villages cut off", 5, "https://example.com/1"), "Eleven villages cut off"),
+		told(story("storm: roads shut", 4, "https://example.com/2"), "Eleven villages cut off"),
+		story("museum opens", 1, "https://example.com/3"),
+	}
+	second := []Story{story("Museum opens", 3, "https://example.org/4"), story("crabs march", 2, "https://example.org/5")}
+	if got, want := titles(Merge(first, second)), []string{"storm: villages cut off", "Museum opens", "crabs march"}; !reflect.DeepEqual(got, want) {
+		t.Fatalf("section %q, want %q", got, want)
+	}
+}
+
 // FR-006: the newest story has no picture and the second has one, so the
 // second leads and the first follows.
 func TestTheFirstStoryWithAPictureLeads(t *testing.T) {

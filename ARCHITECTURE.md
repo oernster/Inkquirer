@@ -152,7 +152,7 @@ story a section's lead, whose picture was fetched only at a smaller size.
 
 | Shared piece | Used for |
 |---|---|
-| `domain/news` | `Feed` (with the catalogue's publisher), `Category`, `Headline` and `NewestFirstBy`, the order a section's stories take |
+| `domain/news` | `Feed` (with the catalogue's publisher), `Category`, `Headline`, `NewestFirstBy`, the order a section's stories take; `Told`, which keeps a story from being on a page twice |
 | `domain/choice` | which sources are on: the choice as saved, a tap on one, the last one staying (FR-027, FR-031) |
 | `domain/freshness` | when the masthead's "Updated" time turns red (FR-016), by the rule the dashboard uses |
 | `application/catalogue` | the sections: "My feeds" first, then the catalogue's categories (FR-002, FR-019) |

@@ -2,7 +2,6 @@ package domain
 
 import (
 	"slices"
-	"strings"
 	"time"
 
 	"remarkablepro-common/domain/news"
@@ -13,36 +12,25 @@ import (
 // stories rather than whichever posted last. Each feed's stories go newest
 // first; the feeds go in the order of their newest story, those published
 // together keeping their given order; then each turn takes the next story of
-// every feed in that order. A story whose link has already been taken is
-// counted once. Stories without a link are never taken for one another.
+// every feed in that order. A story already taken is passed over, by the rule
+// the dashboard shares (news.Told).
 func Merge(feeds ...[]Story) []Story {
 	published := func(s Story) time.Time { return s.Published }
 	var queues [][]Story
 	for _, f := range feeds {
 		if len(f) > 0 {
-			queues = append(queues, news.NewestFirstBy(f, published, len(f)))
+			queues = append(queues, news.NewestFirstBy(f, published))
 		}
 	}
 	slices.SortStableFunc(queues, func(a, b []Story) int { return b[0].Published.Compare(a[0].Published) })
-	seen := map[string]bool{}
-	taken := func(s Story) bool {
-		link := strings.TrimSpace(s.Link)
-		if link == "" {
-			return false
-		}
-		if seen[link] {
-			return true
-		}
-		seen[link] = true
-		return false
-	}
+	var told news.Told
 	next := make([]int, len(queues))
 	var out []Story
 	for {
 		took := false
 		for i, q := range queues {
 			// A story already taken does not spend the feed's turn.
-			for next[i] < len(q) && taken(q[next[i]]) {
+			for next[i] < len(q) && told.Repeats(q[next[i]].Headline) {
 				next[i]++
 			}
 			if next[i] < len(q) {

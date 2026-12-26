@@ -32,7 +32,7 @@ var (
 
 // storyOf is a story with a link; it offers a picture when picture is set.
 func storyOf(title string, picture bool) domain.Story {
-	s := domain.Story{Headline: news.Headline{Title: title, Description: "summary", Link: "https://example.com/" + title, Published: now}}
+	s := domain.Story{Headline: news.Headline{Title: title, Description: "about " + title, Link: "https://example.com/" + title, Published: now}}
 	if picture {
 		s.Pictures = []domain.Offer{{URL: "https://example.com/" + title + ".jpg", Width: 1536}}
 	}
