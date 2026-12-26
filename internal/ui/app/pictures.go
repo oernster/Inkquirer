@@ -45,13 +45,15 @@ type batch struct {
 // pictures are the run loop's pictures: those at hand by key, with the
 // loader filling them in. Only the run loop's goroutine touches the map.
 type pictures struct {
-	pics   map[picKey]image.Image
+	pics map[picKey]image.Image
+	// loaded is the load under way's own, with room for every batch, so the
+	// loading never waits for a loop that is busy with a story or the menu.
 	loaded chan batch
 	stop   context.CancelFunc
 }
 
 func newPictures() pictures {
-	return pictures{pics: map[picKey]image.Image{}, loaded: make(chan batch)}
+	return pictures{pics: map[picKey]image.Image{}}
 }
 
 // picture is what a story's space holds now: its picture at hand, else
@@ -91,21 +93,19 @@ func (a *App) load(ctx context.Context) {
 			delete(a.pics, k)
 		}
 	}
+	a.loaded = make(chan batch, len(todo))
 	ctx, a.stop = context.WithCancel(ctx)
 	go a.fetch(ctx, todo, a.loaded, a.d.Awake())
 }
 
 // fetch loads each group's pictures and hands them over a group at a time,
-// then lets the tablet sleep. A panic is handed over as a fault, so it reaches
-// the screen.
+// then lets the tablet sleep. A panic is handed over in place of its group, as a
+// fault, so it reaches the screen.
 func (a *App) fetch(ctx context.Context, groups [][]job, out chan<- batch, release func()) {
 	defer release()
 	defer func() {
 		if p := recover(); p != nil {
-			select {
-			case out <- batch{fault: fmt.Sprint(p)}:
-			case <-ctx.Done():
-			}
+			out <- batch{fault: fmt.Sprint(p)}
 		}
 	}()
 	for _, g := range groups {
@@ -120,11 +120,7 @@ func (a *App) fetch(ctx context.Context, groups [][]job, out chan<- batch, relea
 				b.pics[j.key] = canvas.Fit(img, j.key.size)
 			}
 		}
-		select {
-		case out <- b:
-		case <-ctx.Done():
-			return
-		}
+		out <- b
 	}
 }
 

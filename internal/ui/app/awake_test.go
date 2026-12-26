@@ -97,3 +97,24 @@ func TestTheTabletIsHeldAwakeWhileFetching(t *testing.T) {
 	r.expect(t, "story:Fresh:0:")
 	letGo(t, holds, "the story")
 }
+
+// FR-014, FR-016: the pictures are fetched to the last and the tablet let go
+// while a story, whose loop takes no answers, is being read.
+func TestPicturesAreFetchedBehindAStory(t *testing.T) {
+	t.Parallel()
+	holds, gate := &testkit.Holds{}, make(chan struct{})
+	r := start(t, func(d *Deps) {
+		d.Awake = holds.Hold
+		d.Store.(*store).kept = kept(storyOf("Kept", true))
+		d.Pictures = fakePictures{gate: gate}
+	})
+	r.expect(t, "page:Top stories:Kept:0:1")
+	r.screen.Tap(centre(geo.Lead()))
+	r.expect(t, "story:Kept:0:"+story.Fetching)
+	r.expect(t, "story:Kept:0:")
+	close(gate)
+	letGo(t, holds, "the pictures")
+	r.screen.Tap(centre(geo.StoryBack))
+	r.expect(t, "page:Top stories:Kept:0:1")
+	r.expect(t, "page:Top stories:Kept:1:0")
+}

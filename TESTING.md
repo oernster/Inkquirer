@@ -41,7 +41,7 @@ passed.
 | `internal/domain` | 100% | reachable with no network, no device and no clock |
 | `internal/application` | 100% | the same, through hand-written fakes of its ports |
 | `internal/infrastructure` | none | it needs an HTTP server and a disk; its suites use a local test server and a temporary folder; the lines left are failures a healthy disk does not give (the HTML parser failing on a string, a JSON encoding error, a pictures folder that cannot be listed) |
-| `internal/ui` | none | measured at 97.0% (`app`), 94.7% (`paint`) and 100% (`layout`); the run loop's lines left are a story page that fails to compose, the context ending while the settings fault shows and a picture load cancelled mid-batch, each a race the fake screen cannot time |
+| `internal/ui` | none | measured at 97.5% (`app`), 94.7% (`paint`) and 100% (`layout`); the run loop's lines left are a story page that fails to compose, the context ending while the settings fault shows and a picture load cancelled mid-batch, each a race the fake screen cannot time |
 
 ## What each suite proves
 
@@ -125,7 +125,8 @@ lead by a source turned off getting its picture once the screen closes
 (FR-011); the saved choice
 the paper starts with, one turning every source off dropped (FR-031); a
 broken settings file shown with the menu still closing; a panic
-drawing or loading pictures shown, not fatal; the run ending with the
+drawing or loading pictures shown, not fatal; every picture fetched and the
+tablet let go while a story is open (FR-014, FR-016); the run ending with the
 window, the context or the menu.
 
 `tests/tabs` lays the real catalogue's section names, with "My feeds" and

@@ -129,8 +129,9 @@ waking the tablet when it sleeps and keeping it awake while it fetches.
 One goroutine loads pictures: every section's in both layouts, the page on
 screen first, then its layout's other sections, then the other layout's. A
 picture arrives fitted to its space; the loop redraws when one belongs to
-the page on screen. Until then the space is held blank (FR-011), so a page
-never waits on the network. A picture that could not be had leaves its
+the page on screen. Its channel has room for every page's pictures, so the
+loading goes on to the end while a story or the menu is open. Until a picture
+comes its space is held blank (FR-011), so a page never waits on the network. A picture that could not be had leaves its
 story without one and is tried again at the next refresh; one the edition
 no longer shows is let go.
 
