@@ -13,6 +13,7 @@ import (
 	"remarkablepro-common/application/logging"
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/news"
+	"remarkablepro-common/ui/atlas/shots"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -21,12 +22,6 @@ import (
 	"inkquirer/internal/ui/layout"
 	"inkquirer/internal/ui/paint"
 )
-
-// Shot is one picture and the file name it is saved under.
-type Shot struct {
-	Name  string
-	Image *image.RGBA
-}
 
 // Deps are what a shot needs: the app's own ports.
 type Deps struct {
@@ -67,7 +62,7 @@ func pick(sections []news.Category, name string) (int, error) {
 // named (the front page when none is) in the landscape layout and the portrait
 // one, in that order, each with its stories' pictures fetched for their spaces
 // and redacted.
-func Draw(ctx context.Context, d Deps) ([]Shot, error) {
+func Draw(ctx context.Context, d Deps) ([]shots.Shot, error) {
 	sections := application.LoadSources(application.Settings{SourcesOff: d.Off}, d.Catalogue, d.Log).Sections()
 	at, err := pick(sections, d.Section)
 	if err != nil {
@@ -78,7 +73,7 @@ func Draw(ctx context.Context, d Deps) ([]Shot, error) {
 	if err != nil {
 		return nil, err
 	}
-	var out []Shot
+	var out []shots.Shot
 	for _, l := range []struct {
 		name string
 		g    layout.Geometry
@@ -108,7 +103,7 @@ func Draw(ctx context.Context, d Deps) ([]Shot, error) {
 		page := p.Page(v, func(s domain.Story, _ image.Point) paint.Picture {
 			return paint.Picture{Image: fitted[s.Title]}
 		})
-		out = append(out, Shot{Name: l.name, Image: page})
+		out = append(out, shots.Shot{Name: l.name, Image: page})
 	}
 	return out, nil
 }
