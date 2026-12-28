@@ -57,10 +57,7 @@ Out of scope (decided, not deferred):
 - The layout supplied on 2026-12-21: a newspaper front page on an
   e-reader, with a masthead, a row of section tabs, a lead story with a large
   photograph and further stories in columns beside it
-- PORTRAIT-MOCKUP.svg, the portrait section page, approved on
-  2026-12-21
-- LAYOUT-MOCKUP.svg, the landscape section page, approved on
-  2026-12-21
+- The approved screens, one per layout: the golden images in `internal/ui/paint/testdata`
 
 ## 2. Overall description
 
@@ -417,7 +414,7 @@ a surface 1620 wide by 2160 high: the masthead, the section tabs in two rows
 (each tab sized to its name in its row; amendment 5), the lead story with its picture across the full width, then the
 further stories in two columns.
 Acceptance: inspection of the portrait golden image against
-PORTRAIT-MOCKUP.svg; nothing overlapping and
+the portrait drawing; nothing overlapping and
 nothing outside the surface. The tabs take two rows because the seven labels
 measure 1556 px in DejaVu Sans Bold at 52 px, more than the 1540 px between
 the margins.
@@ -483,8 +480,8 @@ Settled on 2026-12-21 and written into the requirements: the
 front page is Top stories (FR-004); the refresh is every 30 minutes
 (FR-014); the shared module is the `reMarkablePro-common` repository (C-5);
 the newspaper turns with the tablet (FR-020); the portrait section page is
-PORTRAIT-MOCKUP.svg (FR-021); the landscape section page is
-LAYOUT-MOCKUP.svg, its tabs in two rows and three stories in its right-hand
+the portrait drawing (FR-021); the landscape section page is
+the landscape drawing, its tabs in two rows and three stories in its right-hand
 column since amendment 5; a page holds five further stories in landscape and
 four in portrait (FR-007, formerly OQ-3); the paper
 is called "The Inkquirer" (FR-001, formerly OQ-1); BBC pictures are asked

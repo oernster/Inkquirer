@@ -5,7 +5,7 @@ import (
 	"remarkablepro-common/ui/screens"
 )
 
-// Portrait is the page of PORTRAIT-MOCKUP.svg, 1620 by 2160: the tabs in two
+// Portrait is the page of the portrait drawing, 1620 by 2160: the tabs in two
 // rows, the lead's picture across the full width, then four stories in two
 // columns of two, each with a small picture (FR-021).
 var Portrait = portrait()

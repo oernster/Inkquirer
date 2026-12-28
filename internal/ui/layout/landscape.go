@@ -5,7 +5,7 @@ import (
 	"remarkablepro-common/ui/screens"
 )
 
-// Landscape is the page of LAYOUT-MOCKUP.svg, 2160 by 1620, as amendment 5
+// Landscape is the page of the landscape drawing, 2160 by 1620, as amendment 5
 // changed it: the tabs in two rows, the lead on the left with two stories
 // under it, three stories in a right-hand column, each with a small picture
 // (FR-007, FR-008).

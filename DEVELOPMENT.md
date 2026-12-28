@@ -277,7 +277,7 @@ above.
 - The domain and application layers stay at 100% coverage; each new rule
   gets a test, then the rule is taken out to see the test fail.
 - A golden image is redrawn only for a deliberate change, then looked at
-  against the mock-ups before it is kept ([TESTING.md](TESTING.md)).
+  by eye before it is kept ([TESTING.md](TESTING.md)).
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the layers and
 [TESTING.md](TESTING.md) for the gate.

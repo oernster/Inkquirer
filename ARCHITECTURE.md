@@ -9,9 +9,8 @@ deploy (section 5); choosing the sources by publisher (amendment 2). How
 the tablet's time zone is kept is in section 6.
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md) (baselined,
-version 1, with its amendments) and the approved page layouts in
-[LAYOUT-MOCKUP.svg](LAYOUT-MOCKUP.svg) (landscape) and
-[PORTRAIT-MOCKUP.svg](PORTRAIT-MOCKUP.svg) (portrait).
+version 1, with its amendments) and the approved pages are the
+golden images in `internal/ui/paint/testdata`.
 
 ## 1. Invariants
 
@@ -60,7 +59,7 @@ internal/infrastructure/
                             only "sourcesOff", keeping the rest
 internal/ui/
   layout                    the page's geometry in each layout, from the
-                            mock-ups: masthead, tabs (TabCells), the lead,
+                            approved drawings: masthead, tabs (TabCells), the lead,
                             the story slots and the rules; the size table
   paint                     the painter: the section page (Page, Tabs), the
                             fault screen; the menu, the sources screen and
@@ -193,8 +192,8 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | A repeated story (FR-005 amendment 13) | the copy taken first kept | every copy shown | the feeds take turns (FR-005 amendment 7), so the copy kept is the one shown first; a copy already taken does not spend its feed's turn |
 | A failed feed | keeps its last stories; a feed no section holds is dropped | the whole edition refused | FR-015; one broken feed must not blank a section |
 | Drawing and pictures | the page drawn at once, pictures loaded after on one goroutine, in memory | fetching a page's pictures before drawing it | a slow publisher must not hold the page; the kept files make the second load quick |
-| The subtitle | 52 px like all reading text, the masthead's baselines moved up to make room (shared by both layouts) | the mock-ups' 38 px | NFR-LEGIBLE-001 exempts only credits and captions; decided 2026-12-21: 52 px, with the mock-ups brought in line |
-| Text placement | measured off the mock-ups (`LeadTop`, `HeadTop`, `SummaryGap`, `Foot`) | baselines derived from the font sizes | the first goldens set the summary against the rule beneath it; the mock-ups leave 20 px |
+| The subtitle | 52 px like all reading text, the masthead's baselines moved up to make room (shared by both layouts) | the approved drawings' 38 px | NFR-LEGIBLE-001 exempts only credits and captions; decided 2026-12-21: 52 px, with the mock-ups brought in line |
+| Text placement | measured off the approved drawings (`LeadTop`, `HeadTop`, `SummaryGap`, `Foot`) | baselines derived from the font sizes | the first goldens set the summary against the rule beneath it; the mock-ups leave 20 px |
 | The real catalogue in UI tests | a sample catalogue in the painter's tests; the real names checked from `tests/tabs` | importing the catalogue into the UI's tests | the UI never reads an adapter (I-1), tests included |
 
 ## 5. Phases
