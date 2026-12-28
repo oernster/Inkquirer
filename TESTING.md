@@ -29,8 +29,8 @@ order. Any failure fails the gate:
 3. `go vet ./...` for `linux/arm64`, the tablet.
 4. `staticcheck` (fetched through `go run` on first use).
 5. `go test ./...`: every suite.
-6. Coverage of the domain and application layers, failing below the floor
-   and naming every function short of it.
+6. Coverage of the domain and application layers, failing below the floor or where a
+   statement was run by no test; it names each.
 
 Read the exit code, never the text: `$LASTEXITCODE` is 0 when every step
 passed.
