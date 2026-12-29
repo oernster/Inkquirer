@@ -130,9 +130,14 @@ drawing or loading pictures shown, not fatal; every picture fetched and the
 tablet let go while a story is open (FR-014, FR-016); the run ending with the
 window, the context or the menu.
 
+`internal/ui/shot` checks the pictures `cmd/screenshot` writes: the front
+page when no section is named, a section the sources on do not have refused,
+both layouts drawn even with every feed down and each photo blurred with its
+mark across the middle.
+
 `tests/tabs` lays the real catalogue's section names, with "My feeds" and
-without, into the tabs of both layouts: each fits whole, landscape on one
-row (FR-002, FR-021). It also lays the real catalogue's sources with "My
+without, into the tabs of both layouts, two rows in each: every name fits
+whole (FR-002, FR-021). It also lays the real catalogue's sources with "My
 feeds" on the sources screen of both layouts: each has a button and its
 name fits whole beside the box (FR-025).
 

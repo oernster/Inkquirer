@@ -93,7 +93,7 @@ Measured on 2026-12-21 for this document, with the user agent the app sends
 | NASA | every item | the first image in the item's full HTML (`content:encoded`; amendment 1) | up to fifteen sizes in its `srcset`, 28 to 5472 px wide |
 | NPR World, NPR Business | about six items in ten (amendment 1) | an image in the item's full HTML, beside a tracking pixel | one size, 2570 to 8152 px wide, WebP |
 
-Every picture fetched was JPEG. The Guardian refused PowerShell's default user
+Every picture fetched but NPR's was JPEG. The Guardian refused PowerShell's default user
 agent with HTTP 403 and served Go's; the reason is not known.
 
 The BBC's feed pictures can be had larger by changing the width in their
@@ -185,8 +185,8 @@ amendment 2)
 When the newspaper starts, it shall show the first of the catalogue's
 sections that has a tab (FR-028), else My feeds.
 Acceptance: starting the app shows the Top stories page, with or without
-My feeds; with BBC turned off it shows the UK page, Top stories having no
-tab; with only My feeds on it shows My feeds.
+My feeds; with BBC, The Guardian, The Independent and NPR turned off it shows
+the UK page, Top stories having no tab; with only My feeds on it shows My feeds.
 
 **FR-005 Section stories** (Must)
 The newspaper shall fill a section page from every feed of that section,
@@ -270,7 +270,7 @@ only and the pixel is never fetched.
 **FR-011 No picture** (Must)
 If a story has no picture (none named, none fetched, none decoded), then the
 newspaper shall draw the story without one, its text taking the space.
-Acceptance: an NPR story is drawn as text only; a picture answering HTTP 404
+Acceptance: an NPR story naming no picture is drawn as text only; a picture answering HTTP 404
 leaves its story drawn as text only and the failure logged.
 
 **FR-012 Tap to read** (Must)
@@ -329,8 +329,8 @@ under it, above the logo, in both layouts.
 
 **FR-018 Credits** (Must)
 Each section page shall name the publishers whose stories it shows.
-Acceptance: a Science page drawn from BBC and New Scientist stories ends its
-credits with "BBC, New Scientist".
+Acceptance: a page drawn from BBC and New Scientist stories credits
+"Stories: BBC, New Scientist. Pictures belong to their publishers."
 
 **FR-019 Own feeds** (Should)
 Where the settings file lists feeds of the user's (as the dashboard's
@@ -441,7 +441,7 @@ measured 3.3 MB on 2026-12-21.
   measured on 2026-12-21 to give headlines with links and readable article
   text.
 - The publishers' article pages, read as the dashboard reads them.
-- The publishers' picture servers, JPEG as measured.
+- The publishers' picture servers, JPEG as measured but for NPR's WebP.
 - AppLoad's qtfb protocol, as the dashboard uses it.
 
 ### 3.4 Data requirements
@@ -531,7 +531,7 @@ Tests named "common" live in the `reMarkablePro-common` module.
 | FR-029 | `TestATapTurnsASourceOffThenOnAndSavesIt` (`internal/application/sources_test.go`); `TestSourcesAreTurnedOffAndOnFromTheMenu` (`internal/ui/app/sources_test.go`) |
 | FR-030 | `TestAChoiceThatCannotBeSavedIsKeptAndSaid` (`internal/application/sources_test.go`) |
 | FR-032 | `TestASectionPageMatchesItsGolden` (`internal/ui/paint/paint_test.go`) |
-| FR-031 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestASavedChoiceThatCannotBeUsedIsDropped` (`internal/domain/sources_test.go`); `TestTheSavedChoiceIsTheOneThePaperStartsWith` (`internal/ui/app/sources_test.go`) |
+| FR-031 | `TestTheSourcesComeFromTheCatalogueAndTheUsersFeeds` (`internal/application/sources_test.go`); `TestASavedChoiceThatCannotBeUsedIsDropped` (common `domain/choice/choice_test.go`); `TestTheSavedChoiceIsTheOneThePaperStartsWith` (`internal/ui/app/sources_test.go`) |
 | FR-020 | `TestATurnRedrawsAndTapsFollowTheNewLayout` (`internal/ui/app/loop_test.go`) |
 | FR-021 | `TestEveryPlaceFitsThePageWithoutOverlapping` (`internal/ui/layout/layout_test.go`); `TestASectionPageMatchesItsGolden` (`internal/ui/paint/paint_test.go`); `TestEveryTabNameFitsItsCell` (`tests/tabs/tabs_test.go`) |
 | NFR-LEGIBLE-001 | `TestNoReadingTextIsSmallerThanTheReadingSize` (`internal/ui/layout/layout_test.go`) |

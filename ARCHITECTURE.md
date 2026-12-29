@@ -10,7 +10,9 @@ the tablet's time zone is kept is in section 6.
 
 The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md) (baselined,
 version 1, with its amendments) and the approved pages are the
-golden images in `internal/ui/paint/testdata`.
+golden images in `internal/ui/paint/testdata`. What was chosen over what
+and what it costs, in plain words, is in
+[DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md).
 
 ## 1. Invariants
 
@@ -67,7 +69,10 @@ internal/ui/
                             paper's labels
   app                       the run loop: draws, refreshes every 30 minutes,
                             loads the pictures, answers taps and turns
+  shot                      one section drawn in both layouts for the README
+                            and the site, each photo blurred and marked
 cmd/inkquirer               the composition root
+cmd/screenshot              writes shot's pictures from a live edition
 files.go                    the files built in from the repository's root for About
                             and Licence: the manifest, assets/app-icon.png and LICENSE
                             (a package can embed only files at or below its folder;
@@ -168,7 +173,9 @@ story a section's lead, whose picture was fetched only at a smaller size.
 | `infrastructure/jsonkey` | saving `sourcesOff` while keeping every other key, as the dashboard saves its feed |
 | `infrastructure/article` | a story page's text (FR-012) |
 | `infrastructure/awake` | waking the tablet for a refresh, keeping it awake while fetching |
-| `infrastructure/qtfb`, `infrastructure/runtime` | the screen, the log and the clock |
+| `infrastructure/qtfb`, `infrastructure/runtime`, `infrastructure/launch` | the screen, the log and the clock; the app's folders |
+| `domain/surface`, `domain/text` | the two layouts; cutting text at a word |
+| `infrastructure/pngfile`, `ui/atlas/shots` | writing `cmd/screenshot`'s pictures |
 | `ui/theme` | the colours, `On` choosing black or white on each |
 | `ui/canvas` | drawing, `Fit` cropping a picture to its space, with DejaVu Sans and DejaVu Serif (bold, italic) |
 | `ui/screens` | the menu, the toggle screen (`Toggles`, `Session.Toggle`), the story page, About and Licence, whose Back returns to the menu (`Session.MenuWith`, FR-017 amendment 8), the menu control and its tap margin (`MenuHit`) |
