@@ -88,6 +88,12 @@ After a reMarkable software update, AppLoad has to be
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 
+## Room on the tablet
+
+Inkquirer takes about 13 MB. InkFoundry keeps the old copy until an update is in place, so an update needs about twice that for a moment.
+
+It keeps one edition with its pictures, about 12 MB when measured, until the next takes its place; nothing older is kept. It does not watch the room left, so about 50 MB free is a sensible amount.
+
 ## Supporting the project
 
 Inkquirer is free and stays free: no paid tier, no licence key and nothing held
