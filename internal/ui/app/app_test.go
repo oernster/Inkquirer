@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"image"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -94,7 +95,14 @@ func (p fakePainter) Shared() screens.Geometry  { return p.g.Geometry }
 func (p fakePainter) Fault(title, detail string) *image.RGBA {
 	return p.frame("fault:" + title + ":" + detail)
 }
-func (p fakePainter) Menu() *image.RGBA { return p.frame("menu") }
+
+// Menu frames read "menu", else what is wrong with the page under it.
+func (p fakePainter) Menu(under *image.RGBA) *image.RGBA {
+	if kind := string(under.Pix); under.Rect.Size() != image.Pt(p.g.Width, p.g.Height) || strings.HasPrefix(kind, "menu") {
+		return p.frame("over " + kind)
+	}
+	return p.frame("menu")
+}
 
 func (p fakePainter) Licence(v story.View, page int) *image.RGBA {
 	return p.frame(fmt.Sprintf("licence:%s:%d", v.Title, page))

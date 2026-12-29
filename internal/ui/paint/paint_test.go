@@ -154,7 +154,7 @@ func TestASectionPageMatchesItsGolden(t *testing.T) {
 // paper's own labels.
 func TestTheMenuStoryAndFaultMatchTheirGoldens(t *testing.T) {
 	p := painterIn(t, layout.Landscape)
-	testkit.Golden(t, "menu", p.Menu())
+	testkit.Golden(t, "menu", p.Menu(p.newFrame().Img))
 	v := story.View{Title: sampleStory(2, false).Title, Published: "Monday 21 December 2026 07:00",
 		Body: []story.Block{{Text: sampleStory(2, false).Description}, {Picture: picture, Caption: "A generated picture."}}}
 	testkit.Golden(t, "story", p.Story(v, 0))
@@ -202,7 +202,7 @@ func TestEveryMenuLabelFitsItsButton(t *testing.T) {
 		p := painterIn(t, g)
 		c := canvas.New(p.fonts, 1, 1)
 		for i, label := range p.menuLabels() {
-			if w, r := c.TextWidth(label, screens.MenuPx, true), g.Menu[i]; w >= r.Dx() {
+			if w, r := c.TextWidth(label, screens.MenuPx, true), g.Menu[i]; w > screens.MenuRoom {
 				t.Errorf("%s: %q is %d wide in a %d button", name, label, w, r.Dx())
 			}
 		}

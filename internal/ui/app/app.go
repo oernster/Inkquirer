@@ -88,6 +88,7 @@ type App struct {
 	ed       domain.Edition
 	view     application.PageView
 	pictures
+	shown screens.Showing // the page the menu opens over
 }
 
 // New builds the run loop.
@@ -148,7 +149,7 @@ func (a *App) tap(ctx context.Context, p image.Point, next <-chan time.Time, ref
 	painter := a.painter()
 	if screens.MenuHit(painter.Geometry().MenuControl, p) {
 		var c int
-		c, next = a.session().MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, next, refresh)
+		c, next = a.shown.Over(a.draw)(a.session()).MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, next, refresh)
 		switch c {
 		case screens.Gone:
 			return true, next
@@ -232,7 +233,7 @@ func (a *App) faulted(ctx context.Context, detail string) {
 			if !screens.MenuHit(a.painter().Geometry().MenuControl, p) {
 				continue
 			}
-			c, _ := a.session().MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
+			c, _ := a.shown.Over(draw)(a.session()).MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
 			if c == screens.Gone || c == layout.MenuClose {
 				return
 			}
@@ -277,4 +278,4 @@ func (a *App) fault(detail string) {
 	a.show(a.painter().Fault(InternalFault, detail))
 }
 
-func (a *App) show(frame *image.RGBA) { a.session().Show(frame) }
+func (a *App) show(frame *image.RGBA) { a.shown.Show(a.session(), frame) }

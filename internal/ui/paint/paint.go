@@ -19,8 +19,8 @@ import (
 // StoryBackLabel is a story page's way back (FR-013).
 const StoryBackLabel = "Back to the paper"
 
-// menuButtons are the menu's buttons in their places (FR-017); Close is
-// named by menuLabels.
+// menuButtons are the menu's buttons in their places (FR-017) but for the last, Close,
+// which menuLabels names after the app.
 var menuButtons = []string{
 	layout.MenuSources: application.SourcesTitle, layout.MenuAbout: screens.AboutLabel, layout.MenuLicence: screens.LicenceLabel,
 	layout.MenuBack: screens.BackLabel,
@@ -28,9 +28,7 @@ var menuButtons = []string{
 
 // menuLabels are the menu's buttons in their places, Close naming the app.
 func (p *Painter) menuLabels() []string {
-	labels := slices.Clone(menuButtons)
-	labels[layout.MenuClose] = screens.CloseLabel(p.about.Title)
-	return labels
+	return append(slices.Clone(menuButtons), screens.CloseLabel(p.about.Title))
 }
 
 // Painter draws frames in one layout's geometry. It parses the embedded fonts
@@ -62,7 +60,7 @@ func (p *Painter) Geometry() layout.Geometry { return p.g }
 func (p *Painter) Shared() screens.Geometry { return p.g.Geometry }
 
 // Menu draws the corner menu (FR-017).
-func (p *Painter) Menu() *image.RGBA { return p.screens.Menu(p.menuLabels()) }
+func (p *Painter) Menu(under *image.RGBA) *image.RGBA { return p.screens.Menu(under, p.menuLabels()) }
 
 // About draws the About screen (FR-017 amendment 8).
 func (p *Painter) About(a screens.About) *image.RGBA { return p.screens.About(a) }

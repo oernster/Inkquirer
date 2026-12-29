@@ -322,6 +322,11 @@ Acceptance: About shows "The Inkquirer" above the logo; Licence opens on page
 1 of the GNU General Public License, version 3; Back on either shows the menu
 again; a minute with no tap on About (ten minutes on Licence, as on a story
 page) shows the page as it was.
+Amendment 14: the menu shall open as a panel over the lower right corner of the
+page showing, the rest of which stays in sight, with Back at its top and Close at
+its foot.
+Acceptance: the page shows round the menu in both layouts, also once the tablet
+is turned with it open.
 Amendment 11: About shall show the paper's subtitle, "An independent
 perspective", under its name, as the masthead does (FR-001).
 Acceptance: About shows "The Inkquirer" with "An independent perspective"
