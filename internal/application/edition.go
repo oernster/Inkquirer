@@ -16,7 +16,7 @@ import (
 const FetchTimeout = 20 * time.Second
 
 // RefreshEvery is the time between two editions (FR-014).
-const RefreshEvery = 30 * time.Minute
+const RefreshEvery = domain.RefreshInterval
 
 // Kept is the edition kept on the tablet, drawn at start before the first
 // fetch (FR-016). An edition that cannot be read is logged and the paper

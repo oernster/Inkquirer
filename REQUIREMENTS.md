@@ -510,7 +510,7 @@ Tests named "common" live in the `reMarkablePro-common` module.
 | FR-006 | `TestASectionPageIsWorded` (`internal/application/application_test.go`); `TestTheFirstStoryWithAPictureLeads` (`internal/domain/domain_test.go`) |
 | FR-007 | `TestAPageHoldsTheLeadAndAsManyMoreAsFit` (`internal/domain/domain_test.go`); `TestEachLayoutHoldsTheStoriesItsMockUpDraws` (`internal/ui/layout/layout_test.go`) |
 | FR-008 | `TestEachLayoutHoldsTheStoriesItsMockUpDraws` (`internal/ui/layout/layout_test.go`) |
-| FR-009 | `TestThePictureIsTheSmallestThatFills` (`internal/domain/domain_test.go`) |
+| FR-009 | `TestThePictureIsTheSmallestThatFills` (`internal/domain/domain_test.go`); `ui/app`: `TestANewLeadGetsItsPictureWhenASourceTurnsOff` |
 | FR-022 | `TestAPictureFallsBackToTheNamedSize` (`internal/application/application_test.go`); `TestThePictureIsTheSmallestThatFills` (`internal/domain/domain_test.go`); `TestABBCPictureIsOfferedAtItsLargerWidths` (`internal/domain/domain_test.go`) |
 | FR-024 | `TestAnNPRPictureIsOfferedAtSmallerWidths` (`internal/domain/domain_test.go`) |
 | FR-023 | `TestAPictureFallsBackToTheNamedSize` (`internal/application/application_test.go`); `TestAFailedGuessFallsBackToTheNamedSize` (`internal/domain/domain_test.go`) |

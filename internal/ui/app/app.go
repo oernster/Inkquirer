@@ -163,7 +163,7 @@ func (a *App) tap(ctx context.Context, p image.Point, next <-chan time.Time, ref
 			if wanted {
 				next = refresh()
 			} else {
-				a.load(ctx) // a new lead's picture, at the lead's size (FR-011)
+				a.load(ctx) // a new lead's picture, at the lead's size (FR-009)
 			}
 		}
 		a.draw()

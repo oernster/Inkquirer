@@ -85,7 +85,7 @@ func TestTheSavedChoiceIsTheOneThePaperStartsWith(t *testing.T) {
 	all.expect(t, "page:Top stories::0:0")
 }
 
-// FR-011, FR-028: a source turned off can make another story a section's lead;
+// FR-009, FR-028: a source turned off can make another story a section's lead;
 // its picture, never fetched at the lead's size, is fetched once the sources
 // screen closes rather than held blank until the next refresh.
 func TestANewLeadGetsItsPictureWhenASourceTurnsOff(t *testing.T) {
